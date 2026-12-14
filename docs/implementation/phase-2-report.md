@@ -18,7 +18,7 @@
 
 ## Pemeriksaan yang benar-benar dilakukan
 
-- `npm test`: 44 tests lulus — 13 validasi domain, 5 mesin kalender, 3 integrasi database PGlite, 5 uji almanak, 2 registry agen, 2 literasi lintas generasi, 1 kapsul, 3 sesi audio/katalog komposisi, 5 percakapan umum, 2 memori chat, 2 routing model lokal, dan 1 PWA offline.
+- `npm test`: 46 tests lulus — 13 validasi domain, 5 mesin kalender, 2 kisi hari-pekan kalender, 3 integrasi database PGlite, 5 uji almanak, 2 registry agen, 2 literasi lintas generasi, 1 kapsul, 3 sesi audio/katalog komposisi, 5 percakapan umum, 2 memori chat, 2 routing model lokal, dan 1 PWA offline.
 - `npm run typecheck:test`: lulus.
 - `npm run build`: lulus; chunk Scene3D 856.72 kB (~231.92 kB gzip) dan runtime WebLLM lazy-loaded sekitar 6.14 MB (~2.17 MB gzip); warning bundler >500 kB tetap ada.
 - `npm run test:db-contract`: 8 static contract tests lulus.

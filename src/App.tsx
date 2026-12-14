@@ -1,6 +1,6 @@
 import { Component, ErrorInfo, ReactNode, useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react'
 import SceneRenderer, { SceneMode } from './components/SceneRenderer'
-import CalendarPdfView from './components/CalendarPdfView'
+import Calendar2027Page from './components/Calendar2027Page'
 import AlmanacLibrary from './components/AlmanacLibrary'
 import AlmanacObservatory from './components/AlmanacObservatory'
 import ReflectionAudioSession from './components/ReflectionAudioSession'
@@ -132,7 +132,7 @@ function AppContent() {
 
       <main className="pb-24 md:pb-8">
         {view === 'gerbang' && <Gerbang onZone={onZone} night={night} autoRotate={autoRotate} sceneMode={sceneMode} selected={selected} setSelected={setSelected} />}
-        {view === 'kalender' && <CalendarPdfView />}
+        {view === 'kalender' && <Calendar2027Page />}
         {view === 'perpustakaan' && (
           <AlmanacLibrary
             selectedThreadId={selectedAlmanacThread}
