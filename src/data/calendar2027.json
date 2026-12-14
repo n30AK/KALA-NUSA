@@ -1,0 +1,6003 @@
+{
+  "provenance": {
+    "file": "kalender 2027.pdf",
+    "judul": "KALENDER 1448 - 1449 H",
+    "footer": "Ditjen Bimbingan Masyarakat Islam RI",
+    "sumberPenyimpanan": "PDF terlampir pengguna, disalin apa adanya ke public/sumber/kalender-2027.pdf",
+    "catatan": "Nilai tanggal Hijriah, penanggalan Jawa, pasaran, dan agenda ditranskripsi dari halaman kalender terkait; bukan hasil koneksi API.",
+    "jumlahHalaman": 13,
+    "metadataCreator": "CorelDRAW 2025",
+    "metadataTanggal": "18-09-2026",
+    "metadataPenulis": "nbace"
+  },
+  "catatanTranskripsi": [
+    "Pada PDF, angka Hijriah 9–11 Agustus tercetak 6, 6, 8. Nilai dipertahankan seperti pada dokumen, tidak dikoreksi diam-diam."
+  ],
+  "dates": {
+    "2027-01-01": {
+      "hijriah": {
+        "tanggal": 23,
+        "bulan": "Rajab",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 22,
+        "pasaran": "Pon",
+        "bulan": "Rejeb",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Tahun Baru 2027 Masehi",
+          "halaman": 2
+        }
+      ],
+      "halaman": 2
+    },
+    "2027-01-02": {
+      "hijriah": {
+        "tanggal": 24,
+        "bulan": "Rajab",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 23,
+        "pasaran": "Wage",
+        "bulan": "Rejeb",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-03": {
+      "hijriah": {
+        "tanggal": 25,
+        "bulan": "Rajab",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 24,
+        "pasaran": "Kliwon",
+        "bulan": "Rejeb",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-04": {
+      "hijriah": {
+        "tanggal": 26,
+        "bulan": "Rajab",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 25,
+        "pasaran": "Legi",
+        "bulan": "Rejeb",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-05": {
+      "hijriah": {
+        "tanggal": 27,
+        "bulan": "Rajab",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 26,
+        "pasaran": "Pahing",
+        "bulan": "Rejeb",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Isra Mikraj Nabi Muhammad SAW 1448 H",
+          "halaman": 2
+        }
+      ],
+      "halaman": 2
+    },
+    "2027-01-06": {
+      "hijriah": {
+        "tanggal": 28,
+        "bulan": "Rajab",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 27,
+        "pasaran": "Pon",
+        "bulan": "Rejeb",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-07": {
+      "hijriah": {
+        "tanggal": 29,
+        "bulan": "Rajab",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 28,
+        "pasaran": "Wage",
+        "bulan": "Rejeb",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-08": {
+      "hijriah": {
+        "tanggal": 30,
+        "bulan": "Rajab",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 29,
+        "pasaran": "Kliwon",
+        "bulan": "Rejeb",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-09": {
+      "hijriah": {
+        "tanggal": 1,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 30,
+        "pasaran": "Legi",
+        "bulan": "Rejeb",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-10": {
+      "hijriah": {
+        "tanggal": 2,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 1,
+        "pasaran": "Pahing",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-11": {
+      "hijriah": {
+        "tanggal": 3,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 2,
+        "pasaran": "Pon",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-12": {
+      "hijriah": {
+        "tanggal": 4,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 3,
+        "pasaran": "Wage",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-13": {
+      "hijriah": {
+        "tanggal": 5,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 4,
+        "pasaran": "Kliwon",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-14": {
+      "hijriah": {
+        "tanggal": 6,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 5,
+        "pasaran": "Legi",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-15": {
+      "hijriah": {
+        "tanggal": 7,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 6,
+        "pasaran": "Pahing",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-16": {
+      "hijriah": {
+        "tanggal": 8,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 7,
+        "pasaran": "Pon",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-17": {
+      "hijriah": {
+        "tanggal": 9,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 8,
+        "pasaran": "Wage",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-18": {
+      "hijriah": {
+        "tanggal": 10,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 9,
+        "pasaran": "Kliwon",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-19": {
+      "hijriah": {
+        "tanggal": 11,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 10,
+        "pasaran": "Legi",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-20": {
+      "hijriah": {
+        "tanggal": 12,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 11,
+        "pasaran": "Pahing",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-21": {
+      "hijriah": {
+        "tanggal": 13,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 12,
+        "pasaran": "Pon",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-22": {
+      "hijriah": {
+        "tanggal": 14,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 13,
+        "pasaran": "Wage",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-23": {
+      "hijriah": {
+        "tanggal": 15,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 14,
+        "pasaran": "Kliwon",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-24": {
+      "hijriah": {
+        "tanggal": 16,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 15,
+        "pasaran": "Legi",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-25": {
+      "hijriah": {
+        "tanggal": 17,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 16,
+        "pasaran": "Pahing",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-26": {
+      "hijriah": {
+        "tanggal": 18,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 17,
+        "pasaran": "Pon",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-27": {
+      "hijriah": {
+        "tanggal": 19,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 18,
+        "pasaran": "Wage",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-28": {
+      "hijriah": {
+        "tanggal": 20,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 19,
+        "pasaran": "Kliwon",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-29": {
+      "hijriah": {
+        "tanggal": 21,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 20,
+        "pasaran": "Legi",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-30": {
+      "hijriah": {
+        "tanggal": 22,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 21,
+        "pasaran": "Pahing",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-01-31": {
+      "hijriah": {
+        "tanggal": 23,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 22,
+        "pasaran": "Pon",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 2
+    },
+    "2027-02-01": {
+      "hijriah": {
+        "tanggal": 24,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 23,
+        "pasaran": "Wage",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-02": {
+      "hijriah": {
+        "tanggal": 25,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 24,
+        "pasaran": "Kliwon",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-03": {
+      "hijriah": {
+        "tanggal": 26,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 25,
+        "pasaran": "Legi",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-04": {
+      "hijriah": {
+        "tanggal": 27,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 26,
+        "pasaran": "Pahing",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-05": {
+      "hijriah": {
+        "tanggal": 28,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 27,
+        "pasaran": "Pon",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Cuti Bersama Imlek 2578 Kongzili",
+          "halaman": 3
+        }
+      ],
+      "halaman": 3
+    },
+    "2027-02-06": {
+      "hijriah": {
+        "tanggal": 29,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 28,
+        "pasaran": "Wage",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Tahun Baru Imlek 2578 Kongzili",
+          "halaman": 3
+        }
+      ],
+      "halaman": 3
+    },
+    "2027-02-07": {
+      "hijriah": {
+        "tanggal": 30,
+        "bulan": "Syakban",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 29,
+        "pasaran": "Kliwon",
+        "bulan": "Ruwah",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-08": {
+      "hijriah": {
+        "tanggal": 1,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 1,
+        "pasaran": "Legi",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-09": {
+      "hijriah": {
+        "tanggal": 2,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 2,
+        "pasaran": "Pahing",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-10": {
+      "hijriah": {
+        "tanggal": 3,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 3,
+        "pasaran": "Pon",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-11": {
+      "hijriah": {
+        "tanggal": 4,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 4,
+        "pasaran": "Wage",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-12": {
+      "hijriah": {
+        "tanggal": 5,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 5,
+        "pasaran": "Kliwon",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-13": {
+      "hijriah": {
+        "tanggal": 6,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 6,
+        "pasaran": "Legi",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-14": {
+      "hijriah": {
+        "tanggal": 7,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 7,
+        "pasaran": "Pahing",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-15": {
+      "hijriah": {
+        "tanggal": 8,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 8,
+        "pasaran": "Pon",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-16": {
+      "hijriah": {
+        "tanggal": 9,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 9,
+        "pasaran": "Wage",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-17": {
+      "hijriah": {
+        "tanggal": 10,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 10,
+        "pasaran": "Kliwon",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-18": {
+      "hijriah": {
+        "tanggal": 11,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 11,
+        "pasaran": "Legi",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-19": {
+      "hijriah": {
+        "tanggal": 12,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 12,
+        "pasaran": "Pahing",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-20": {
+      "hijriah": {
+        "tanggal": 13,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 13,
+        "pasaran": "Pon",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-21": {
+      "hijriah": {
+        "tanggal": 14,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 14,
+        "pasaran": "Wage",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-22": {
+      "hijriah": {
+        "tanggal": 15,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 15,
+        "pasaran": "Kliwon",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-23": {
+      "hijriah": {
+        "tanggal": 16,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 16,
+        "pasaran": "Legi",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-24": {
+      "hijriah": {
+        "tanggal": 17,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 17,
+        "pasaran": "Pahing",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-25": {
+      "hijriah": {
+        "tanggal": 18,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 18,
+        "pasaran": "Pon",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-26": {
+      "hijriah": {
+        "tanggal": 19,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 19,
+        "pasaran": "Wage",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-27": {
+      "hijriah": {
+        "tanggal": 20,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 20,
+        "pasaran": "Kliwon",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-02-28": {
+      "hijriah": {
+        "tanggal": 21,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 21,
+        "pasaran": "Legi",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 3
+    },
+    "2027-03-01": {
+      "hijriah": {
+        "tanggal": 22,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 22,
+        "pasaran": "Pahing",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-02": {
+      "hijriah": {
+        "tanggal": 23,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 23,
+        "pasaran": "Pon",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-03": {
+      "hijriah": {
+        "tanggal": 24,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 24,
+        "pasaran": "Wage",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-04": {
+      "hijriah": {
+        "tanggal": 25,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 25,
+        "pasaran": "Kliwon",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-05": {
+      "hijriah": {
+        "tanggal": 26,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 26,
+        "pasaran": "Legi",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-06": {
+      "hijriah": {
+        "tanggal": 27,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 27,
+        "pasaran": "Pahing",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-07": {
+      "hijriah": {
+        "tanggal": 28,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 28,
+        "pasaran": "Pon",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-08": {
+      "hijriah": {
+        "tanggal": 29,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 29,
+        "pasaran": "Wage",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Hari Suci Nyepi (Tahun Baru Saka 1949)",
+          "halaman": 4
+        }
+      ],
+      "halaman": 4
+    },
+    "2027-03-09": {
+      "hijriah": {
+        "tanggal": 30,
+        "bulan": "Ramadan",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 30,
+        "pasaran": "Kliwon",
+        "bulan": "Poso",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Cuti Hari Raya Idul Fitri 1448 H",
+          "halaman": 4
+        }
+      ],
+      "halaman": 4
+    },
+    "2027-03-10": {
+      "hijriah": {
+        "tanggal": 1,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 1,
+        "pasaran": "Legi",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Hari Raya Idul Fitri 1448 H",
+          "halaman": 4
+        }
+      ],
+      "halaman": 4
+    },
+    "2027-03-11": {
+      "hijriah": {
+        "tanggal": 2,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 2,
+        "pasaran": "Pahing",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Hari Raya Idul Fitri 1448 H",
+          "halaman": 4
+        }
+      ],
+      "halaman": 4
+    },
+    "2027-03-12": {
+      "hijriah": {
+        "tanggal": 3,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 3,
+        "pasaran": "Pon",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Cuti Hari Raya Idul Fitri 1448 H",
+          "halaman": 4
+        }
+      ],
+      "halaman": 4
+    },
+    "2027-03-13": {
+      "hijriah": {
+        "tanggal": 4,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 4,
+        "pasaran": "Wage",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Cuti Hari Raya Idul Fitri 1448 H",
+          "halaman": 4
+        }
+      ],
+      "halaman": 4
+    },
+    "2027-03-14": {
+      "hijriah": {
+        "tanggal": 5,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 5,
+        "pasaran": "Kliwon",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Cuti Hari Raya Idul Fitri 1448 H",
+          "halaman": 4
+        }
+      ],
+      "halaman": 4
+    },
+    "2027-03-15": {
+      "hijriah": {
+        "tanggal": 6,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 6,
+        "pasaran": "Legi",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Cuti Hari Raya Idul Fitri 1448 H",
+          "halaman": 4
+        }
+      ],
+      "halaman": 4
+    },
+    "2027-03-16": {
+      "hijriah": {
+        "tanggal": 7,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 7,
+        "pasaran": "Pahing",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-17": {
+      "hijriah": {
+        "tanggal": 8,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 8,
+        "pasaran": "Pon",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-18": {
+      "hijriah": {
+        "tanggal": 9,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 9,
+        "pasaran": "Wage",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-19": {
+      "hijriah": {
+        "tanggal": 10,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 10,
+        "pasaran": "Kliwon",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-20": {
+      "hijriah": {
+        "tanggal": 11,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 11,
+        "pasaran": "Legi",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-21": {
+      "hijriah": {
+        "tanggal": 12,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 12,
+        "pasaran": "Pahing",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-22": {
+      "hijriah": {
+        "tanggal": 13,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 13,
+        "pasaran": "Pon",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-23": {
+      "hijriah": {
+        "tanggal": 14,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 14,
+        "pasaran": "Wage",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-24": {
+      "hijriah": {
+        "tanggal": 15,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 15,
+        "pasaran": "Kliwon",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-25": {
+      "hijriah": {
+        "tanggal": 16,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 16,
+        "pasaran": "Legi",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Cuti Wafat Yesus Kristus",
+          "halaman": 4
+        }
+      ],
+      "halaman": 4
+    },
+    "2027-03-26": {
+      "hijriah": {
+        "tanggal": 17,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 17,
+        "pasaran": "Pahing",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Wafat Yesus Kristus",
+          "halaman": 4
+        }
+      ],
+      "halaman": 4
+    },
+    "2027-03-27": {
+      "hijriah": {
+        "tanggal": 18,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 18,
+        "pasaran": "Pon",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-28": {
+      "hijriah": {
+        "tanggal": 19,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 19,
+        "pasaran": "Wage",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Kebangkitan Yesus Kristus (Paskah)",
+          "halaman": 4
+        }
+      ],
+      "halaman": 4
+    },
+    "2027-03-29": {
+      "hijriah": {
+        "tanggal": 20,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 20,
+        "pasaran": "Kliwon",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-30": {
+      "hijriah": {
+        "tanggal": 21,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 21,
+        "pasaran": "Legi",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-03-31": {
+      "hijriah": {
+        "tanggal": 22,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 22,
+        "pasaran": "Pahing",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 4
+    },
+    "2027-04-01": {
+      "hijriah": {
+        "tanggal": 23,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 23,
+        "pasaran": "Pon",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-02": {
+      "hijriah": {
+        "tanggal": 24,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 24,
+        "pasaran": "Wage",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-03": {
+      "hijriah": {
+        "tanggal": 25,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 25,
+        "pasaran": "Kliwon",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-04": {
+      "hijriah": {
+        "tanggal": 26,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 26,
+        "pasaran": "Legi",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-05": {
+      "hijriah": {
+        "tanggal": 27,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 27,
+        "pasaran": "Pahing",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-06": {
+      "hijriah": {
+        "tanggal": 28,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 28,
+        "pasaran": "Pon",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-07": {
+      "hijriah": {
+        "tanggal": 29,
+        "bulan": "Syawal",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 29,
+        "pasaran": "Wage",
+        "bulan": "Sawal",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-08": {
+      "hijriah": {
+        "tanggal": 1,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 1,
+        "pasaran": "Kliwon",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-09": {
+      "hijriah": {
+        "tanggal": 2,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 2,
+        "pasaran": "Legi",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-10": {
+      "hijriah": {
+        "tanggal": 3,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 3,
+        "pasaran": "Pahing",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-11": {
+      "hijriah": {
+        "tanggal": 4,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 4,
+        "pasaran": "Pon",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-12": {
+      "hijriah": {
+        "tanggal": 5,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 5,
+        "pasaran": "Wage",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-13": {
+      "hijriah": {
+        "tanggal": 6,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 6,
+        "pasaran": "Kliwon",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-14": {
+      "hijriah": {
+        "tanggal": 7,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 7,
+        "pasaran": "Legi",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-15": {
+      "hijriah": {
+        "tanggal": 8,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 8,
+        "pasaran": "Pahing",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-16": {
+      "hijriah": {
+        "tanggal": 9,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 9,
+        "pasaran": "Pon",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-17": {
+      "hijriah": {
+        "tanggal": 10,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 10,
+        "pasaran": "Wage",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-18": {
+      "hijriah": {
+        "tanggal": 11,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 11,
+        "pasaran": "Kliwon",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-19": {
+      "hijriah": {
+        "tanggal": 12,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 12,
+        "pasaran": "Legi",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-20": {
+      "hijriah": {
+        "tanggal": 13,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 13,
+        "pasaran": "Pahing",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-21": {
+      "hijriah": {
+        "tanggal": 14,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 14,
+        "pasaran": "Pon",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-22": {
+      "hijriah": {
+        "tanggal": 15,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 15,
+        "pasaran": "Wage",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-23": {
+      "hijriah": {
+        "tanggal": 16,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 16,
+        "pasaran": "Kliwon",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-24": {
+      "hijriah": {
+        "tanggal": 17,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 17,
+        "pasaran": "Legi",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-25": {
+      "hijriah": {
+        "tanggal": 18,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 18,
+        "pasaran": "Pahing",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-26": {
+      "hijriah": {
+        "tanggal": 19,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 19,
+        "pasaran": "Pon",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-27": {
+      "hijriah": {
+        "tanggal": 20,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 20,
+        "pasaran": "Wage",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-28": {
+      "hijriah": {
+        "tanggal": 21,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 21,
+        "pasaran": "Kliwon",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-29": {
+      "hijriah": {
+        "tanggal": 22,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 22,
+        "pasaran": "Legi",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-04-30": {
+      "hijriah": {
+        "tanggal": 23,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 23,
+        "pasaran": "Pahing",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 5
+    },
+    "2027-05-01": {
+      "hijriah": {
+        "tanggal": 24,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 24,
+        "pasaran": "Pon",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Hari Buruh Internasional",
+          "halaman": 6
+        }
+      ],
+      "halaman": 6
+    },
+    "2027-05-02": {
+      "hijriah": {
+        "tanggal": 25,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 25,
+        "pasaran": "Wage",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-03": {
+      "hijriah": {
+        "tanggal": 26,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 26,
+        "pasaran": "Kliwon",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-04": {
+      "hijriah": {
+        "tanggal": 27,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 27,
+        "pasaran": "Legi",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-05": {
+      "hijriah": {
+        "tanggal": 28,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 28,
+        "pasaran": "Pahing",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-06": {
+      "hijriah": {
+        "tanggal": 29,
+        "bulan": "Zulkaidah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 29,
+        "pasaran": "Pon",
+        "bulan": "Selo",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Kenaikan Yesus Kristus",
+          "halaman": 6
+        }
+      ],
+      "halaman": 6
+    },
+    "2027-05-07": {
+      "hijriah": {
+        "tanggal": 30,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 1,
+        "pasaran": "Wage",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-08": {
+      "hijriah": {
+        "tanggal": 1,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 1,
+        "pasaran": "Kliwon",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-09": {
+      "hijriah": {
+        "tanggal": 2,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 2,
+        "pasaran": "Legi",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-10": {
+      "hijriah": {
+        "tanggal": 3,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 3,
+        "pasaran": "Pahing",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-11": {
+      "hijriah": {
+        "tanggal": 4,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 4,
+        "pasaran": "Pon",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-12": {
+      "hijriah": {
+        "tanggal": 5,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 5,
+        "pasaran": "Wage",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-13": {
+      "hijriah": {
+        "tanggal": 6,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 6,
+        "pasaran": "Kliwon",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-14": {
+      "hijriah": {
+        "tanggal": 7,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 7,
+        "pasaran": "Legi",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-15": {
+      "hijriah": {
+        "tanggal": 8,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 8,
+        "pasaran": "Pahing",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-16": {
+      "hijriah": {
+        "tanggal": 9,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 9,
+        "pasaran": "Pon",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-17": {
+      "hijriah": {
+        "tanggal": 10,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 10,
+        "pasaran": "Wage",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Hari Raya Idul Adha 1448 H",
+          "halaman": 6
+        }
+      ],
+      "halaman": 6
+    },
+    "2027-05-18": {
+      "hijriah": {
+        "tanggal": 11,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 11,
+        "pasaran": "Kliwon",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Cuti Bersama Idul Adha 1448 H",
+          "halaman": 6
+        }
+      ],
+      "halaman": 6
+    },
+    "2027-05-19": {
+      "hijriah": {
+        "tanggal": 12,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 12,
+        "pasaran": "Legi",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Cuti Bersama Hari Raya Waisak 2571 BE",
+          "halaman": 6
+        }
+      ],
+      "halaman": 6
+    },
+    "2027-05-20": {
+      "hijriah": {
+        "tanggal": 13,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 13,
+        "pasaran": "Pahing",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Hari Raya Waisak 2571 BE",
+          "halaman": 6
+        }
+      ],
+      "halaman": 6
+    },
+    "2027-05-21": {
+      "hijriah": {
+        "tanggal": 14,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 14,
+        "pasaran": "Pon",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-22": {
+      "hijriah": {
+        "tanggal": 15,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 15,
+        "pasaran": "Wage",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-23": {
+      "hijriah": {
+        "tanggal": 16,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 16,
+        "pasaran": "Kliwon",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-24": {
+      "hijriah": {
+        "tanggal": 17,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 17,
+        "pasaran": "Legi",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-25": {
+      "hijriah": {
+        "tanggal": 18,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 18,
+        "pasaran": "Pahing",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-26": {
+      "hijriah": {
+        "tanggal": 19,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 19,
+        "pasaran": "Pon",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-27": {
+      "hijriah": {
+        "tanggal": 20,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 20,
+        "pasaran": "Wage",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-28": {
+      "hijriah": {
+        "tanggal": 21,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 21,
+        "pasaran": "Kliwon",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-29": {
+      "hijriah": {
+        "tanggal": 22,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 22,
+        "pasaran": "Legi",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-30": {
+      "hijriah": {
+        "tanggal": 23,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 23,
+        "pasaran": "Pahing",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-05-31": {
+      "hijriah": {
+        "tanggal": 24,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 24,
+        "pasaran": "Pon",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 6
+    },
+    "2027-06-01": {
+      "hijriah": {
+        "tanggal": 25,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 25,
+        "pasaran": "Wage",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [
+        {
+          "nama": "Hari Lahir Pancasila",
+          "halaman": 7
+        }
+      ],
+      "halaman": 7
+    },
+    "2027-06-02": {
+      "hijriah": {
+        "tanggal": 26,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 26,
+        "pasaran": "Kliwon",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-03": {
+      "hijriah": {
+        "tanggal": 27,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 27,
+        "pasaran": "Legi",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-04": {
+      "hijriah": {
+        "tanggal": 28,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 28,
+        "pasaran": "Pahing",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-05": {
+      "hijriah": {
+        "tanggal": 29,
+        "bulan": "Zulhijah",
+        "tahun": 1448
+      },
+      "jawa": {
+        "tanggal": 29,
+        "pasaran": "Pon",
+        "bulan": "Besar",
+        "tahun": 1960,
+        "windu": "Ba"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-06": {
+      "hijriah": {
+        "tanggal": 1,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 1,
+        "pasaran": "Wage",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [
+        {
+          "nama": "1 Muharram Tahun Baru Islam 1449 H",
+          "halaman": 7
+        }
+      ],
+      "halaman": 7
+    },
+    "2027-06-07": {
+      "hijriah": {
+        "tanggal": 2,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 2,
+        "pasaran": "Kliwon",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-08": {
+      "hijriah": {
+        "tanggal": 3,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 3,
+        "pasaran": "Legi",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-09": {
+      "hijriah": {
+        "tanggal": 4,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 4,
+        "pasaran": "Pahing",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-10": {
+      "hijriah": {
+        "tanggal": 5,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 5,
+        "pasaran": "Pon",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-11": {
+      "hijriah": {
+        "tanggal": 6,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 6,
+        "pasaran": "Wage",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-12": {
+      "hijriah": {
+        "tanggal": 7,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 7,
+        "pasaran": "Kliwon",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-13": {
+      "hijriah": {
+        "tanggal": 8,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 8,
+        "pasaran": "Legi",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-14": {
+      "hijriah": {
+        "tanggal": 9,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 9,
+        "pasaran": "Pahing",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-15": {
+      "hijriah": {
+        "tanggal": 10,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 10,
+        "pasaran": "Pon",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-16": {
+      "hijriah": {
+        "tanggal": 11,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 11,
+        "pasaran": "Wage",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-17": {
+      "hijriah": {
+        "tanggal": 12,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 12,
+        "pasaran": "Kliwon",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-18": {
+      "hijriah": {
+        "tanggal": 13,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 13,
+        "pasaran": "Legi",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-19": {
+      "hijriah": {
+        "tanggal": 14,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 14,
+        "pasaran": "Pahing",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-20": {
+      "hijriah": {
+        "tanggal": 15,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 15,
+        "pasaran": "Pon",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-21": {
+      "hijriah": {
+        "tanggal": 16,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 16,
+        "pasaran": "Wage",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-22": {
+      "hijriah": {
+        "tanggal": 17,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 17,
+        "pasaran": "Kliwon",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-23": {
+      "hijriah": {
+        "tanggal": 18,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 18,
+        "pasaran": "Legi",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-24": {
+      "hijriah": {
+        "tanggal": 19,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 19,
+        "pasaran": "Pahing",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-25": {
+      "hijriah": {
+        "tanggal": 20,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 20,
+        "pasaran": "Pon",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-26": {
+      "hijriah": {
+        "tanggal": 21,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 21,
+        "pasaran": "Wage",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-27": {
+      "hijriah": {
+        "tanggal": 22,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 22,
+        "pasaran": "Kliwon",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-28": {
+      "hijriah": {
+        "tanggal": 23,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 23,
+        "pasaran": "Legi",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-29": {
+      "hijriah": {
+        "tanggal": 24,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 24,
+        "pasaran": "Pahing",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-06-30": {
+      "hijriah": {
+        "tanggal": 25,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 25,
+        "pasaran": "Pon",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 7
+    },
+    "2027-07-01": {
+      "hijriah": {
+        "tanggal": 26,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 26,
+        "pasaran": "Wage",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-02": {
+      "hijriah": {
+        "tanggal": 27,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 27,
+        "pasaran": "Kliwon",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-03": {
+      "hijriah": {
+        "tanggal": 28,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 28,
+        "pasaran": "Legi",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-04": {
+      "hijriah": {
+        "tanggal": 29,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 29,
+        "pasaran": "Pahing",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-05": {
+      "hijriah": {
+        "tanggal": 30,
+        "bulan": "Muharam",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 30,
+        "pasaran": "Pon",
+        "bulan": "Suro",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-06": {
+      "hijriah": {
+        "tanggal": 1,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 1,
+        "pasaran": "Wage",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-07": {
+      "hijriah": {
+        "tanggal": 2,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 2,
+        "pasaran": "Kliwon",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-08": {
+      "hijriah": {
+        "tanggal": 3,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 3,
+        "pasaran": "Legi",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-09": {
+      "hijriah": {
+        "tanggal": 4,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 4,
+        "pasaran": "Pahing",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-10": {
+      "hijriah": {
+        "tanggal": 5,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 5,
+        "pasaran": "Pon",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-11": {
+      "hijriah": {
+        "tanggal": 6,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 6,
+        "pasaran": "Wage",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-12": {
+      "hijriah": {
+        "tanggal": 7,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 7,
+        "pasaran": "Kliwon",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-13": {
+      "hijriah": {
+        "tanggal": 8,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 8,
+        "pasaran": "Legi",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-14": {
+      "hijriah": {
+        "tanggal": 9,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 9,
+        "pasaran": "Pahing",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-15": {
+      "hijriah": {
+        "tanggal": 10,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 10,
+        "pasaran": "Pon",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-16": {
+      "hijriah": {
+        "tanggal": 11,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 11,
+        "pasaran": "Wage",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-17": {
+      "hijriah": {
+        "tanggal": 12,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 12,
+        "pasaran": "Kliwon",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-18": {
+      "hijriah": {
+        "tanggal": 13,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 13,
+        "pasaran": "Legi",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-19": {
+      "hijriah": {
+        "tanggal": 14,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 14,
+        "pasaran": "Pahing",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-20": {
+      "hijriah": {
+        "tanggal": 15,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 15,
+        "pasaran": "Pon",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-21": {
+      "hijriah": {
+        "tanggal": 16,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 16,
+        "pasaran": "Wage",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-22": {
+      "hijriah": {
+        "tanggal": 17,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 17,
+        "pasaran": "Kliwon",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-23": {
+      "hijriah": {
+        "tanggal": 18,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 18,
+        "pasaran": "Legi",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-24": {
+      "hijriah": {
+        "tanggal": 19,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 19,
+        "pasaran": "Pahing",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-25": {
+      "hijriah": {
+        "tanggal": 20,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 20,
+        "pasaran": "Pon",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-26": {
+      "hijriah": {
+        "tanggal": 21,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 21,
+        "pasaran": "Wage",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-27": {
+      "hijriah": {
+        "tanggal": 22,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 22,
+        "pasaran": "Kliwon",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-28": {
+      "hijriah": {
+        "tanggal": 23,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 23,
+        "pasaran": "Legi",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-29": {
+      "hijriah": {
+        "tanggal": 24,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 24,
+        "pasaran": "Pahing",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-30": {
+      "hijriah": {
+        "tanggal": 25,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 25,
+        "pasaran": "Pon",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-07-31": {
+      "hijriah": {
+        "tanggal": 26,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 26,
+        "pasaran": "Wage",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 8
+    },
+    "2027-08-01": {
+      "hijriah": {
+        "tanggal": 27,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 27,
+        "pasaran": "Kliwon",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-02": {
+      "hijriah": {
+        "tanggal": 28,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 28,
+        "pasaran": "Legi",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-03": {
+      "hijriah": {
+        "tanggal": 29,
+        "bulan": "Safar",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 29,
+        "pasaran": "Pahing",
+        "bulan": "Sapar",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-04": {
+      "hijriah": {
+        "tanggal": 1,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 1,
+        "pasaran": "Pon",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-05": {
+      "hijriah": {
+        "tanggal": 2,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 2,
+        "pasaran": "Wage",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-06": {
+      "hijriah": {
+        "tanggal": 3,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 3,
+        "pasaran": "Kliwon",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-07": {
+      "hijriah": {
+        "tanggal": 4,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 4,
+        "pasaran": "Legi",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-08": {
+      "hijriah": {
+        "tanggal": 5,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 5,
+        "pasaran": "Pahing",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-09": {
+      "hijriah": {
+        "tanggal": 6,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 6,
+        "pasaran": "Pon",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-10": {
+      "hijriah": {
+        "tanggal": 6,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 7,
+        "pasaran": "Wage",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-11": {
+      "hijriah": {
+        "tanggal": 8,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 8,
+        "pasaran": "Kliwon",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-12": {
+      "hijriah": {
+        "tanggal": 9,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 9,
+        "pasaran": "Legi",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-13": {
+      "hijriah": {
+        "tanggal": 10,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 10,
+        "pasaran": "Pahing",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-14": {
+      "hijriah": {
+        "tanggal": 11,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 11,
+        "pasaran": "Pon",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-15": {
+      "hijriah": {
+        "tanggal": 12,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 12,
+        "pasaran": "Wage",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [
+        {
+          "nama": "Maulid Nabi Muhammad SAW",
+          "halaman": 9
+        }
+      ],
+      "halaman": 9
+    },
+    "2027-08-16": {
+      "hijriah": {
+        "tanggal": 13,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 13,
+        "pasaran": "Kliwon",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-17": {
+      "hijriah": {
+        "tanggal": 14,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 14,
+        "pasaran": "Legi",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [
+        {
+          "nama": "Proklamasi Kemerdekaan",
+          "halaman": 9
+        }
+      ],
+      "halaman": 9
+    },
+    "2027-08-18": {
+      "hijriah": {
+        "tanggal": 15,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 15,
+        "pasaran": "Pahing",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-19": {
+      "hijriah": {
+        "tanggal": 16,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 16,
+        "pasaran": "Pon",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-20": {
+      "hijriah": {
+        "tanggal": 17,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 17,
+        "pasaran": "Wage",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-21": {
+      "hijriah": {
+        "tanggal": 18,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 18,
+        "pasaran": "Kliwon",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-22": {
+      "hijriah": {
+        "tanggal": 19,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 19,
+        "pasaran": "Legi",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-23": {
+      "hijriah": {
+        "tanggal": 20,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 20,
+        "pasaran": "Pahing",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-24": {
+      "hijriah": {
+        "tanggal": 21,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 21,
+        "pasaran": "Pon",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-25": {
+      "hijriah": {
+        "tanggal": 22,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 22,
+        "pasaran": "Wage",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-26": {
+      "hijriah": {
+        "tanggal": 23,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 23,
+        "pasaran": "Kliwon",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-27": {
+      "hijriah": {
+        "tanggal": 24,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 24,
+        "pasaran": "Legi",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-28": {
+      "hijriah": {
+        "tanggal": 25,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 25,
+        "pasaran": "Pahing",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-29": {
+      "hijriah": {
+        "tanggal": 26,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 26,
+        "pasaran": "Pon",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-30": {
+      "hijriah": {
+        "tanggal": 27,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 27,
+        "pasaran": "Wage",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-08-31": {
+      "hijriah": {
+        "tanggal": 28,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 28,
+        "pasaran": "Kliwon",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 9
+    },
+    "2027-09-01": {
+      "hijriah": {
+        "tanggal": 29,
+        "bulan": "Rabiulawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 29,
+        "pasaran": "Legi",
+        "bulan": "Mulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-02": {
+      "hijriah": {
+        "tanggal": 1,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 30,
+        "pasaran": "Pahing",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-03": {
+      "hijriah": {
+        "tanggal": 2,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 1,
+        "pasaran": "Pon",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-04": {
+      "hijriah": {
+        "tanggal": 3,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 2,
+        "pasaran": "Wage",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-05": {
+      "hijriah": {
+        "tanggal": 4,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 3,
+        "pasaran": "Kliwon",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-06": {
+      "hijriah": {
+        "tanggal": 5,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 4,
+        "pasaran": "Legi",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-07": {
+      "hijriah": {
+        "tanggal": 6,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 5,
+        "pasaran": "Pahing",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-08": {
+      "hijriah": {
+        "tanggal": 7,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 6,
+        "pasaran": "Pon",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-09": {
+      "hijriah": {
+        "tanggal": 8,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 7,
+        "pasaran": "Wage",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-10": {
+      "hijriah": {
+        "tanggal": 9,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 8,
+        "pasaran": "Kliwon",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-11": {
+      "hijriah": {
+        "tanggal": 10,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 9,
+        "pasaran": "Legi",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-12": {
+      "hijriah": {
+        "tanggal": 11,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 10,
+        "pasaran": "Pahing",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-13": {
+      "hijriah": {
+        "tanggal": 12,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 11,
+        "pasaran": "Pon",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-14": {
+      "hijriah": {
+        "tanggal": 13,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 12,
+        "pasaran": "Wage",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-15": {
+      "hijriah": {
+        "tanggal": 14,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 13,
+        "pasaran": "Kliwon",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-16": {
+      "hijriah": {
+        "tanggal": 15,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 14,
+        "pasaran": "Legi",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-17": {
+      "hijriah": {
+        "tanggal": 16,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 15,
+        "pasaran": "Pahing",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-18": {
+      "hijriah": {
+        "tanggal": 17,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 16,
+        "pasaran": "Pon",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-19": {
+      "hijriah": {
+        "tanggal": 18,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 17,
+        "pasaran": "Wage",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-20": {
+      "hijriah": {
+        "tanggal": 19,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 18,
+        "pasaran": "Kliwon",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-21": {
+      "hijriah": {
+        "tanggal": 20,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 19,
+        "pasaran": "Legi",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-22": {
+      "hijriah": {
+        "tanggal": 21,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 20,
+        "pasaran": "Pahing",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-23": {
+      "hijriah": {
+        "tanggal": 22,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 21,
+        "pasaran": "Pon",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-24": {
+      "hijriah": {
+        "tanggal": 23,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 22,
+        "pasaran": "Wage",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-25": {
+      "hijriah": {
+        "tanggal": 24,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 23,
+        "pasaran": "Kliwon",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-26": {
+      "hijriah": {
+        "tanggal": 25,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 24,
+        "pasaran": "Legi",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-27": {
+      "hijriah": {
+        "tanggal": 26,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 25,
+        "pasaran": "Pahing",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-28": {
+      "hijriah": {
+        "tanggal": 27,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 26,
+        "pasaran": "Pon",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-29": {
+      "hijriah": {
+        "tanggal": 28,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 27,
+        "pasaran": "Wage",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-09-30": {
+      "hijriah": {
+        "tanggal": 29,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 28,
+        "pasaran": "Kliwon",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 10
+    },
+    "2027-10-01": {
+      "hijriah": {
+        "tanggal": 30,
+        "bulan": "Rabiulakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 29,
+        "pasaran": "Legi",
+        "bulan": "Bakdomulud",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-02": {
+      "hijriah": {
+        "tanggal": 1,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 1,
+        "pasaran": "Pahing",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-03": {
+      "hijriah": {
+        "tanggal": 2,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 2,
+        "pasaran": "Pon",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-04": {
+      "hijriah": {
+        "tanggal": 3,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 3,
+        "pasaran": "Wage",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-05": {
+      "hijriah": {
+        "tanggal": 4,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 4,
+        "pasaran": "Kliwon",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-06": {
+      "hijriah": {
+        "tanggal": 5,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 5,
+        "pasaran": "Legi",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-07": {
+      "hijriah": {
+        "tanggal": 6,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 6,
+        "pasaran": "Pahing",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-08": {
+      "hijriah": {
+        "tanggal": 7,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 7,
+        "pasaran": "Pon",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-09": {
+      "hijriah": {
+        "tanggal": 8,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 8,
+        "pasaran": "Wage",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-10": {
+      "hijriah": {
+        "tanggal": 9,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 9,
+        "pasaran": "Kliwon",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-11": {
+      "hijriah": {
+        "tanggal": 10,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 10,
+        "pasaran": "Legi",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-12": {
+      "hijriah": {
+        "tanggal": 11,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 11,
+        "pasaran": "Pahing",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-13": {
+      "hijriah": {
+        "tanggal": 12,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 12,
+        "pasaran": "Pon",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-14": {
+      "hijriah": {
+        "tanggal": 13,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 13,
+        "pasaran": "Wage",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-15": {
+      "hijriah": {
+        "tanggal": 14,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 14,
+        "pasaran": "Kliwon",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-16": {
+      "hijriah": {
+        "tanggal": 15,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 15,
+        "pasaran": "Legi",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-17": {
+      "hijriah": {
+        "tanggal": 16,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 16,
+        "pasaran": "Pahing",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-18": {
+      "hijriah": {
+        "tanggal": 17,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 17,
+        "pasaran": "Pon",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-19": {
+      "hijriah": {
+        "tanggal": 18,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 18,
+        "pasaran": "Wage",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-20": {
+      "hijriah": {
+        "tanggal": 19,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 19,
+        "pasaran": "Kliwon",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-21": {
+      "hijriah": {
+        "tanggal": 20,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 20,
+        "pasaran": "Legi",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-22": {
+      "hijriah": {
+        "tanggal": 21,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 21,
+        "pasaran": "Pahing",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [
+        {
+          "nama": "Hari Santri Nasional",
+          "halaman": 11
+        }
+      ],
+      "halaman": 11
+    },
+    "2027-10-23": {
+      "hijriah": {
+        "tanggal": 22,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 22,
+        "pasaran": "Pon",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-24": {
+      "hijriah": {
+        "tanggal": 23,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 23,
+        "pasaran": "Wage",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-25": {
+      "hijriah": {
+        "tanggal": 24,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 24,
+        "pasaran": "Kliwon",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-26": {
+      "hijriah": {
+        "tanggal": 25,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 25,
+        "pasaran": "Legi",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-27": {
+      "hijriah": {
+        "tanggal": 26,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 26,
+        "pasaran": "Pahing",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-28": {
+      "hijriah": {
+        "tanggal": 27,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 27,
+        "pasaran": "Pon",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-29": {
+      "hijriah": {
+        "tanggal": 28,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 28,
+        "pasaran": "Wage",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-30": {
+      "hijriah": {
+        "tanggal": 29,
+        "bulan": "Jumadilawal",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 29,
+        "pasaran": "Kliwon",
+        "bulan": "Jumadilawal",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-10-31": {
+      "hijriah": {
+        "tanggal": 1,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 30,
+        "pasaran": "Legi",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 11
+    },
+    "2027-11-01": {
+      "hijriah": {
+        "tanggal": 2,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 1,
+        "pasaran": "Pahing",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-02": {
+      "hijriah": {
+        "tanggal": 3,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 2,
+        "pasaran": "Pon",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-03": {
+      "hijriah": {
+        "tanggal": 4,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 3,
+        "pasaran": "Wage",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-04": {
+      "hijriah": {
+        "tanggal": 5,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 4,
+        "pasaran": "Kliwon",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-05": {
+      "hijriah": {
+        "tanggal": 6,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 5,
+        "pasaran": "Legi",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-06": {
+      "hijriah": {
+        "tanggal": 7,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 6,
+        "pasaran": "Pahing",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-07": {
+      "hijriah": {
+        "tanggal": 8,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 7,
+        "pasaran": "Pon",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-08": {
+      "hijriah": {
+        "tanggal": 9,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 8,
+        "pasaran": "Wage",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-09": {
+      "hijriah": {
+        "tanggal": 10,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 9,
+        "pasaran": "Kliwon",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-10": {
+      "hijriah": {
+        "tanggal": 11,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 10,
+        "pasaran": "Legi",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-11": {
+      "hijriah": {
+        "tanggal": 12,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 11,
+        "pasaran": "Pahing",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-12": {
+      "hijriah": {
+        "tanggal": 13,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 12,
+        "pasaran": "Pon",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-13": {
+      "hijriah": {
+        "tanggal": 14,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 13,
+        "pasaran": "Wage",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-14": {
+      "hijriah": {
+        "tanggal": 15,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 14,
+        "pasaran": "Kliwon",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-15": {
+      "hijriah": {
+        "tanggal": 16,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 15,
+        "pasaran": "Legi",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-16": {
+      "hijriah": {
+        "tanggal": 17,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 16,
+        "pasaran": "Pahing",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-17": {
+      "hijriah": {
+        "tanggal": 18,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 17,
+        "pasaran": "Pon",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-18": {
+      "hijriah": {
+        "tanggal": 19,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 18,
+        "pasaran": "Wage",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-19": {
+      "hijriah": {
+        "tanggal": 20,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 19,
+        "pasaran": "Kliwon",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-20": {
+      "hijriah": {
+        "tanggal": 21,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 20,
+        "pasaran": "Legi",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-21": {
+      "hijriah": {
+        "tanggal": 22,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 21,
+        "pasaran": "Pahing",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-22": {
+      "hijriah": {
+        "tanggal": 23,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 22,
+        "pasaran": "Pon",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-23": {
+      "hijriah": {
+        "tanggal": 24,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 23,
+        "pasaran": "Wage",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-24": {
+      "hijriah": {
+        "tanggal": 25,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 24,
+        "pasaran": "Kliwon",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-25": {
+      "hijriah": {
+        "tanggal": 26,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 25,
+        "pasaran": "Legi",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-26": {
+      "hijriah": {
+        "tanggal": 27,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 26,
+        "pasaran": "Pahing",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-27": {
+      "hijriah": {
+        "tanggal": 28,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 27,
+        "pasaran": "Pon",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-28": {
+      "hijriah": {
+        "tanggal": 29,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 28,
+        "pasaran": "Wage",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-29": {
+      "hijriah": {
+        "tanggal": 30,
+        "bulan": "Jumadilakhir",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 29,
+        "pasaran": "Kliwon",
+        "bulan": "Jumadilakir",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-11-30": {
+      "hijriah": {
+        "tanggal": 1,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 1,
+        "pasaran": "Legi",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 12
+    },
+    "2027-12-01": {
+      "hijriah": {
+        "tanggal": 2,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 2,
+        "pasaran": "Pahing",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-02": {
+      "hijriah": {
+        "tanggal": 3,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 3,
+        "pasaran": "Pon",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-03": {
+      "hijriah": {
+        "tanggal": 4,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 4,
+        "pasaran": "Wage",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-04": {
+      "hijriah": {
+        "tanggal": 5,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 5,
+        "pasaran": "Kliwon",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-05": {
+      "hijriah": {
+        "tanggal": 6,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 6,
+        "pasaran": "Legi",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-06": {
+      "hijriah": {
+        "tanggal": 7,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 7,
+        "pasaran": "Pahing",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-07": {
+      "hijriah": {
+        "tanggal": 8,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 8,
+        "pasaran": "Pon",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-08": {
+      "hijriah": {
+        "tanggal": 9,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 9,
+        "pasaran": "Wage",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-09": {
+      "hijriah": {
+        "tanggal": 10,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 10,
+        "pasaran": "Kliwon",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-10": {
+      "hijriah": {
+        "tanggal": 11,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 11,
+        "pasaran": "Legi",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-11": {
+      "hijriah": {
+        "tanggal": 12,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 12,
+        "pasaran": "Pahing",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-12": {
+      "hijriah": {
+        "tanggal": 13,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 13,
+        "pasaran": "Pon",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-13": {
+      "hijriah": {
+        "tanggal": 14,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 14,
+        "pasaran": "Wage",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-14": {
+      "hijriah": {
+        "tanggal": 15,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 15,
+        "pasaran": "Kliwon",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-15": {
+      "hijriah": {
+        "tanggal": 16,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 16,
+        "pasaran": "Legi",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-16": {
+      "hijriah": {
+        "tanggal": 17,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 17,
+        "pasaran": "Pahing",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-17": {
+      "hijriah": {
+        "tanggal": 18,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 18,
+        "pasaran": "Pon",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-18": {
+      "hijriah": {
+        "tanggal": 19,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 19,
+        "pasaran": "Wage",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-19": {
+      "hijriah": {
+        "tanggal": 20,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 20,
+        "pasaran": "Kliwon",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-20": {
+      "hijriah": {
+        "tanggal": 21,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 21,
+        "pasaran": "Legi",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-21": {
+      "hijriah": {
+        "tanggal": 22,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 22,
+        "pasaran": "Pahing",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-22": {
+      "hijriah": {
+        "tanggal": 23,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 23,
+        "pasaran": "Pon",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-23": {
+      "hijriah": {
+        "tanggal": 24,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 24,
+        "pasaran": "Wage",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-24": {
+      "hijriah": {
+        "tanggal": 25,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 25,
+        "pasaran": "Kliwon",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [
+        {
+          "nama": "Cuti Kelahiran Yesus Kristus",
+          "halaman": 13
+        }
+      ],
+      "halaman": 13
+    },
+    "2027-12-25": {
+      "hijriah": {
+        "tanggal": 26,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 26,
+        "pasaran": "Legi",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [
+        {
+          "nama": "Kelahiran Yesus Kristus",
+          "halaman": 13
+        }
+      ],
+      "halaman": 13
+    },
+    "2027-12-26": {
+      "hijriah": {
+        "tanggal": 27,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 27,
+        "pasaran": "Pahing",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [
+        {
+          "nama": "Isra’ Mi’raj Nabi Muhammad SAW 1449 H",
+          "halaman": 13
+        }
+      ],
+      "halaman": 13
+    },
+    "2027-12-27": {
+      "hijriah": {
+        "tanggal": 28,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 28,
+        "pasaran": "Pon",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-28": {
+      "hijriah": {
+        "tanggal": 29,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 29,
+        "pasaran": "Wage",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-29": {
+      "hijriah": {
+        "tanggal": 1,
+        "bulan": "Rajab",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 30,
+        "pasaran": "Kliwon",
+        "bulan": "Rejeb",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-30": {
+      "hijriah": {
+        "tanggal": 2,
+        "bulan": "Syakban",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 1,
+        "pasaran": "Legi",
+        "bulan": "Rowah",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    },
+    "2027-12-31": {
+      "hijriah": {
+        "tanggal": 3,
+        "bulan": "Syakban",
+        "tahun": 1449
+      },
+      "jawa": {
+        "tanggal": 2,
+        "pasaran": "Pahing",
+        "bulan": "Rowah",
+        "tahun": 1961,
+        "windu": "Wawu"
+      },
+      "agenda": [],
+      "halaman": 13
+    }
+  }
+}

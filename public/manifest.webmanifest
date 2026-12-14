@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "KALA NUSA — Membaca Waktu, Memahami Kehidupan",
+  "short_name": "KALA NUSA",
+  "description": "Ruang belajar dan refleksi KALA NUSA, dengan audio lokal untuk sesi pilihan pengguna.",
+  "lang": "id-ID",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0A0F0D",
+  "theme_color": "#0A0F0D",
+  "icons": [
+    { "src": "/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

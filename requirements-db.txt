@@ -1,0 +1,4 @@
+# Tooling for local PostgreSQL schema migration (not required by the Web prototype).
+Alembic==1.14.1
+psycopg[binary]==3.2.4
+sqlparse==0.5.3
