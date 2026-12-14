@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase, supabaseConfigured } from '../lib/supabase'
+import PasswordField from './PasswordField'
 
 type RoomType = 'public' | 'direct'
 type Room = {
@@ -467,6 +468,30 @@ export default function CommunityRooms({ onOpenLibrary }: { onOpenLibrary: () =>
     setWorking(false)
   }
 
+  const sendPasswordReset = async () => {
+    const recipient = email.trim().toLowerCase()
+    if (!supabase) return
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)) {
+      setError('Masukkan email akun Anda yang valid terlebih dahulu.')
+      setAuthMessage('')
+      return
+    }
+    setAuthBusy(true)
+    setError('')
+    setAuthMessage('')
+    try {
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(recipient, {
+        redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}`,
+      })
+      if (resetError) setError(resetError.message)
+      else setAuthMessage('Jika email ini terdaftar, tautan untuk mengatur ulang kata sandi akan dikirim ke email tersebut. Periksa kotak masuk dan folder spam.')
+    } catch (cause) {
+      setError(errorText(cause))
+    } finally {
+      setAuthBusy(false)
+    }
+  }
+
   const signOut = async () => {
     if (!supabase) return
     const { error: signoutError } = await supabase.auth.signOut()
@@ -485,7 +510,7 @@ export default function CommunityRooms({ onOpenLibrary }: { onOpenLibrary: () =>
 
   if (booting) return <div className="rounded-2xl border border-white/10 bg-black/25 p-6 text-sm text-ivory/70">Memeriksa sesi Ruang Rukun…</div>
 
-  if (recoveryMode && session) return <section className="mx-auto max-w-md rounded-2xl border border-emerald-300/20 bg-[#0c261f] p-5"><h3 className="font-serif text-xl text-goldlight">Atur kata sandi baru</h3><p className="mt-2 text-xs text-ivory/65">Tautan pemulihan berhasil diverifikasi. Pilih kata sandi baru minimal 8 karakter.</p><form onSubmit={async event => { event.preventDefault(); if (!supabase || recoveryPassword.length < 8) { setError('Kata sandi minimal 8 karakter.'); return } setAuthBusy(true); setError(''); const { error: updateError } = await supabase.auth.updateUser({ password: recoveryPassword }); setAuthBusy(false); if (updateError) setError(updateError.message); else { setRecoveryMode(false); setRecoveryPassword(''); setAuthMessage('Kata sandi diperbarui. Anda sekarang dapat menggunakan Ruang Rukun.') } }} className="mt-4 space-y-3"><input required type="password" minLength={8} autoComplete="new-password" value={recoveryPassword} onChange={event => setRecoveryPassword(event.target.value)} className="w-full rounded-lg border border-white/15 bg-black/30 px-3 py-2.5 text-sm" placeholder="Kata sandi baru" /><button disabled={authBusy} className="w-full rounded-lg bg-emerald-600 px-3 py-2.5 text-sm font-semibold text-white">{authBusy ? 'Menyimpan…' : 'Simpan kata sandi'}</button></form>{error && <p role="alert" className="mt-3 text-xs text-rose-200">{error}</p>}{authMessage && <p role="status" className="mt-3 text-xs text-emerald-100">{authMessage}</p>}</section>
+  if (recoveryMode && session) return <section className="mx-auto max-w-md rounded-2xl border border-emerald-300/20 bg-[#0c261f] p-5"><h3 className="font-serif text-xl text-goldlight">Atur kata sandi baru</h3><p className="mt-2 text-xs text-ivory/65">Tautan pemulihan berhasil diverifikasi. Pilih kata sandi baru minimal 8 karakter.</p><form onSubmit={async event => { event.preventDefault(); if (!supabase || recoveryPassword.length < 8) { setError('Kata sandi minimal 8 karakter.'); return } setAuthBusy(true); setError(''); const { error: updateError } = await supabase.auth.updateUser({ password: recoveryPassword }); setAuthBusy(false); if (updateError) setError(updateError.message); else { setRecoveryMode(false); setRecoveryPassword(''); setAuthMessage('Kata sandi diperbarui. Anda sekarang dapat menggunakan Ruang Rukun.') } }} className="mt-4 space-y-3"><PasswordField id="recovery-password" label="Kata sandi baru" value={recoveryPassword} onChange={setRecoveryPassword} autoComplete="new-password" placeholder="Minimal 8 karakter" /><button disabled={authBusy} className="w-full rounded-lg bg-emerald-600 px-3 py-2.5 text-sm font-semibold text-white">{authBusy ? 'Menyimpan…' : 'Simpan kata sandi'}</button></form>{error && <p role="alert" className="mt-3 text-xs text-rose-200">{error}</p>}{authMessage && <p role="status" className="mt-3 text-xs text-emerald-100">{authMessage}</p>}</section>
 
   if (!session) {
     return (
@@ -512,20 +537,14 @@ export default function CommunityRooms({ onOpenLibrary }: { onOpenLibrary: () =>
             <label className="block text-xs text-ivory/75">Email
               <input required type="email" value={email} onChange={event => setEmail(event.target.value)} autoComplete="email" className="mt-1 block w-full rounded-lg border border-white/15 bg-black/30 px-3 py-2.5 text-sm" placeholder="nama@email.com" />
             </label>
-            <label className="block text-xs text-ivory/75">Kata sandi
-              <input required type="password" value={password} onChange={event => setPassword(event.target.value)} minLength={8} autoComplete={authMode === 'signup' ? 'new-password' : 'current-password'} className="mt-1 block w-full rounded-lg border border-white/15 bg-black/30 px-3 py-2.5 text-sm" placeholder="Minimal 8 karakter" />
-            </label>
+            <PasswordField id="community-auth-password" label="Kata sandi" value={password} onChange={setPassword} minLength={8} autoComplete={authMode === 'signup' ? 'new-password' : 'current-password'} placeholder="Minimal 8 karakter" />
             {authMode === 'signup' && <label className="flex items-start gap-2 rounded-lg border border-white/10 bg-black/20 p-3 text-[11px] leading-relaxed text-ivory/70"><input type="checkbox" checked={rulesAccepted} onChange={event => setRulesAccepted(event.target.checked)} className="mt-0.5 accent-emerald-400" /><span>Saya setuju menggunakan chat dengan santun. Username dan nama tampilan dapat dilihat pengguna terdaftar; pesan disimpan di server dan bukan pesan terenkripsi end-to-end. Saya tidak akan membagikan data sensitif.</span></label>}
             <button disabled={authBusy} className="w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-50">{authBusy ? 'Memproses…' : authMode === 'signup' ? 'Buat akun dan lanjut' : 'Masuk ke Ruang Rukun'}</button>
           </form>
-          {authMode === 'login' && <button type="button" onClick={async () => {
-            if (!supabase || !email.trim()) { setError('Masukkan email terlebih dahulu.'); return }
-            setAuthBusy(true); setError('')
-            const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), { redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}` })
-            setAuthBusy(false)
-            if (resetError) setError(resetError.message)
-            else setAuthMessage('Jika email terdaftar, tautan pemulihan akan dikirim. Periksa kotak masuk Anda.')
-          }} className="mt-3 text-xs text-emerald-200 underline">Lupa kata sandi?</button>}
+          {authMode === 'login' && <div className="mt-3 rounded-xl border border-white/10 bg-black/15 p-3">
+            <p className="text-[11px] text-ivory/60">Lupa kata sandi? Masukkan email akun Anda di atas, lalu minta tautan reset.</p>
+            <button type="button" disabled={authBusy} onClick={() => void sendPasswordReset()} className="mt-2 w-full rounded-lg border border-emerald-300/25 bg-emerald-950/50 px-3 py-2.5 text-xs font-semibold text-emerald-100 hover:bg-emerald-900/50 disabled:opacity-50">{authBusy ? 'Mengirim tautan…' : 'Kirim tautan reset ke email saya'}</button>
+          </div>}
           {error && <p role="alert" className="mt-3 rounded-lg border border-rose-300/20 bg-rose-950/40 p-3 text-xs text-rose-100">{error}</p>}
           {authMessage && <p role="status" className="mt-3 rounded-lg border border-sky-300/20 bg-sky-950/30 p-3 text-xs text-sky-100">{authMessage}</p>}
         </div>
