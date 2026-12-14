@@ -1,5 +1,6 @@
 import { getDayInfo, hitungJodoh, nilaiHariBisnis, formatID } from './calendarEngine'
-import { BERITA_SIMULASI, CUACA_SIMULASI, DOA_REFLEKSI } from '../data/content'
+import { CUACA_SIMULASI, DOA_REFLEKSI } from '../data/content'
+import type { OnlineReference } from './onlineResearch'
 
 export interface AgentReply {
   agen: string
@@ -10,6 +11,8 @@ export interface AgentReply {
   sumber: string
   waktu: string
   rumus?: string
+  references?: OnlineReference[]
+  researchTimestamp?: string
 }
 
 const now = () => new Intl.DateTimeFormat('id-ID', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date())
@@ -50,7 +53,7 @@ export function routeAgent(q: string): AgentReply {
     return { agen: 'bmkg', agenNama: 'Agen Cuaca BMKG', jenis: 'Simulasi', kepercayaan: 'SIMULASI — bukan data live', teks: 'Data cuaca berikut SIMULASI untuk prototipe: ' + CUACA_SIMULASI.map(c => `${c.kota} ${c.suhu} ${c.kondisi}`).join('; ') + '. Di produksi, hubungkan ke API BMKG resmi.', sumber: 'Simulasi — BMKG live belum terhubung', waktu: now() }
   }
   if (t.includes('berita') || t.includes('geopolitik') || t.includes('politik') || t.includes('kabari')) {
-    return { agen: 'berita', agenNama: 'Agen Berita & Geopolitik', jenis: 'Simulasi', kepercayaan: 'SIMULASI — bukan berita terverifikasi', teks: 'Saya tidak menampilkan rumor sebagai fakta. Item berikut SIMULASI: ' + BERITA_SIMULASI.map(b => b.judul).join(' | ') + '. Di produksi, hanya tampilkan sumber terverifikasi dengan tautan sitasi.', sumber: 'Simulasi redaksi', waktu: now() }
+    return { agen: 'berita', agenNama: 'Agen Berita & Geopolitik', jenis: 'Riset Akademik', kepercayaan: 'Indeks headline live tersedia; bukan verifikasi editorial atau peringatan resmi', teks: 'Untuk headline terbaru yang berkaitan dengan budaya, sejarah, arkeologi, warisan, paleontologi, iklim, dan kesiapsiagaan, buka Pusat Kendali → Berita. Tab tersebut mengambil metadata headline dari indeks GDELT saat online. Periksa isi di penerbit asal; headline bukan konfirmasi fakta atau alert keselamatan.', sumber: 'Indeks berita publik GDELT · tautan dan waktu deteksi ditampilkan di tab Berita', waktu: now() }
   }
   if (t.includes('naskah') || t.includes('manuskrip') || t.includes('lontar') || t.includes('pustaha') || t.includes('majapahit') || t.includes('sejarah') || t.includes('ramalan') || t.includes('nubuat') || t.includes('prophecy')) {
     return { agen: 'naskah', agenNama: 'Agen Naskah Nusantara', jenis: 'Sejarah', kepercayaan: 'Katalog sumber belum lengkap — tidak ada isi naskah yang diverifikasi', teks: 'Perpustakaan Almanak saat ini mencatat metadata PDF Kalender 2027 dan pertanyaan kajian, belum menyediakan katalog naskah primer yang terverifikasi. Untuk menilai suatu kutipan, perlu edisi/versi, teks persis, bahasa, tanggal dan locator yang dapat diperiksa. Saya tidak akan mengarang kutipan atau menyebut sebuah tafsir sebagai ramalan yang terbukti.', sumber: 'Status katalog Perpustakaan Almanak KALA NUSA (prototipe lokal)', waktu: now() }
@@ -73,7 +76,7 @@ export function routeAgent(q: string): AgentReply {
     const info = getDayInfo(d)
     return { agen: 'primbon', agenNama: 'Agen Primbon', jenis: 'Tradisi', kepercayaan: 'Keyakinan tradisional', teks: `${formatID(d)} = ${info.weton}, neptu ${info.neptuTotal}. Dalam tradisi, hari ini dibaca sebagai bahan pertimbangan budaya — bukan kepastian.`, sumber: 'Primbon Jawa (tradisi)', waktu: now() }
   }
-  return { agen: 'orchestrator', agenNama: 'Pendamping Kala', jenis: 'Percakapan Umum', kepercayaan: 'Belum ada jawaban lokal untuk topik ini', teks: 'Aku belum menemukan jawaban yang cukup tepercaya untuk pertanyaan itu dalam katalog offline saat ini. Jika model bahasa lokal opsional sudah dimuat, aku bisa menyusun draf umum yang tetap perlu diperiksa. Kamu juga bisa memperjelas pertanyaan atau mencoba topik kalender, pengetahuan dasar, dan percakapan sehari-hari.', sumber: 'Katalog dan aturan lokal KALA NUSA · tanpa pencarian web', waktu: now() }
+  return { agen: 'orchestrator', agenNama: 'Pendamping Kala', jenis: 'Percakapan Umum', kepercayaan: 'Belum ada jawaban lokal untuk topik ini', teks: 'Pengetahuan lokal KALA NUSA belum cukup untuk menjawab pertanyaan itu. Untuk pertanyaan faktual yang sesuai, aku mencoba mencari ringkasan sumber secara otomatis; jika sumber tak tersedia atau tak cukup, aku akan menjelaskan batasnya daripada mengarang jawaban. Kamu juga bisa memperjelas pertanyaan atau mencoba topik kalender, pengetahuan dasar, dan percakapan sehari-hari.', sumber: 'Katalog offline dan pencarian referensi otomatis bila pertanyaan memenuhi kriteria', waktu: now() }
 }
 
 export const QUICK_PROMPTS = ['Selamat pagi!', 'Apa kabar?', 'Beri saya motivasi', 'Apa itu fotosintesis?', 'Mengapa langit biru?', 'Apa itu AI?', 'Weton 2027-08-17', 'Jodoh 1995-05-10 dan 1996-08-17', 'Cuaca hari ini', 'Berita terverifikasi', 'Naskah Majapahit', 'Apakah primbon terbukti sains?']

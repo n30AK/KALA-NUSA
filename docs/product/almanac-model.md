@@ -30,7 +30,7 @@ Sasaran pengguna adalah pengetahuan yang dapat diregenerasi saat sumber berubah.
 4. Peninjau mengesahkan, menolak, atau meminta revisi. Perbedaan dan alasan tersimpan sebagai audit/revision history.
 5. Korpus dapat diperiksa serta diekspor; kegagalan, sumber tidak tersedia, atau lisensi yang belum jelas ditampilkan terbuka.
 
-Pada prototipe saat ini auto-ingestion/refresh **belum aktif**. Hanya sumber kalender PDF yang tersedia dan catatan observasi lokal yang pengguna masukkan. Semua sumber dari internet tidak tersedia otomatis; sumber baru perlu ditambahkan dan izin/keandalannya ditinjau.
+Auto-ingestion untuk korpus sejarah **belum aktif**. Ada retrieval terbatas: Wikipedia/Crossref untuk istilah topik pertanyaan faktual, serta indeks headline GDELT pada tab Berita. Ini hanya ringkasan sekunder/metadata/headline, bukan review editorial atau verifikasi fakta; akses jaringan/CORS produksi belum diuji menyeluruh. Sumber baru dalam Perpustakaan tetap harus ditambahkan dengan provenance, izin dan review manusia.
 
 ## Alur bukti yang dituju
 
@@ -43,16 +43,16 @@ Pada prototipe saat ini auto-ingestion/refresh **belum aktif**. Hanya sumber kal
 
 ## Contoh agenda riset pada prototipe
 
-Kartu di UI saat ini hanya berupa pertanyaan kajian, belum memiliki sumber penelitian/observasi yang ditautkan:
+Empat pertanyaan dasar mempunyai catatan sumber awal di `src/data/almanacThreads.ts`, ditampilkan pada kartu Literasi terpilih. Sebanyak 200 pertanyaan tambahan meliputi 20 ranah, dengan budaya, politik-kewargaan, relasi sosial, dan keamanan komunitas ditampilkan lebih dahulu. Kartu tambahan adalah agenda riset terbuka, belum dilengkapi bibliografi terverifikasi dan bukan temuan sejarah. Catatan sumber yang ada memberi judul, penulis/lembaga, tanggal, jenis, locator, URL, batas evidensial, serta konteks kutipan; ini bukan registri yang telah melalui review formal.
 
-- Kolomongso/pranata mangsa dibandingkan dengan indikator musim untuk wilayah tertentu, bukan dianggap satu aturan universal.
-- Gagasan “burung besi” dibandingkan dengan edisi/teks yang dapat diverifikasi, tanggal versi, sejarah penerbangan, dan tanggal kemunculan tafsir. Di UI ditegaskan bahwa ini contoh pertanyaan dari pengguna, bukan kutipan atau ramalan yang telah terbukti.
-- Pesan keagamaan/budaya dan kesiapsiagaan dibaca sesuai konteks; kelayakan tindakan dinilai terpisah dari makna iman/tradisi.
-- Catatan bencana/lingkungan dipakai untuk memahami paparan dan kesiapsiagaan; bukan untuk meramalkan tanggal/jam bencana.
+- **Kolomongso/pranata mangsa:** Almanak BMKG 2027 mendokumentasikan standardisasi kalender (bagian hlm. 58); artikel studi kasus Gunungkidul dan siaran pers BMKG 2021 memberi konteks perubahan musim dan batas penerapan. Kalender tradisional bukan prakiraan pasti universal.
+- **Gagasan “burung besi”:** Kompas 2024 menghubungkan laporan surat Kartini dan demo Küller di Surabaya; NASA merangkum penerbangan Wright 1903 dengan definisi yang tepat. Petikan surat Kartini hanya tercatat sebagai kutipan yang direproduksi Kompas, belum dicocokkan dengan naskah asli; finding aid ANRI yang diperiksa belum memastikan tanggal/teks yang dilaporkan. Kajian Perpusnas dan artikel Suyanto membahas genre, transmisi dan kontroversi atribusi Jangka Jayabaya. Tidak ada sumber yang ditautkan untuk membuktikan “burung besi”/“wesi mabur” sebagai ramalan pesawat.
+- **Pesan keagamaan/budaya dan kesiapsiagaan:** Kerangka Kementerian Agama dan panduan BNPB ditautkan untuk membedakan konteks tradisi dari prosedur keselamatan. Kutipan tradisi/kitab tidak ditambahkan tanpa edisi atau rujukan primer yang dapat diperiksa.
+- **Catatan bencana/lingkungan:** BNPB ditautkan sebagai panduan kesiapsiagaan keluarga, bukan bukti atas kejadian historis tertentu. Risiko masa kini harus menggunakan data serta peringatan resmi yang bertanggal dan sesuai wilayah.
 
 ## Implementasi prototipe yang tersedia
 
-- Perpustakaan menampilkan metadata PDF Kalender 2027 yang memang tersedia dan pertanyaan kajian dengan status “terbuka/belum ditautkan ke sumber”.
+- Perpustakaan menampilkan metadata PDF Kalender 2027 yang tersedia dan pertanyaan kajian terbuka; empat pertanyaan dasar menautkan catatan sumber kontekstual di panel Literasi terpilih.
 - Tombol pada kartu kajian membuka Observatorium dengan thread yang sama.
 - Observatorium menampilkan cuaca contoh bertanda **SIMULASI**, formulir catatan dengan sumber/metode wajib, status belum diverifikasi, penyimpanan localStorage, penghapusan per catatan, dan ekspor JSON.
 - Catatan yang dibuat pengguna tidak otomatis menaikkan klaim menjadi terverifikasi dan tidak menghasilkan prediksi.
@@ -63,5 +63,5 @@ Kartu di UI saat ini hanya berupa pertanyaan kajian, belum memiliki sumber penel
 ## Yang belum tersedia
 
 - Database/API sinkronisasi, multi-user, audit/revision history server-side, impor/validasi arsip, sumber live resmi, identitas/role, evaluasi statistik/backtesting, review ahli, dan UI sumber historis dengan transkripsi berlisensi.
-- Agenda “burung besi”, pranata mangsa, dan kesiapsiagaan belum mempunyai kutipan sumber/observasi yang diverifikasi. Konten tetap berstatus pertanyaan, bukan fakta.
+- Catatan sumber dasar bukan hasil review ahli; tautan web tidak berarti seluruh klaim di dalamnya telah disahkan. Atribusi dan kutipan Kartini tentang mesin terbang belum diverifikasi dengan naskah asli/edisi kritis, dan sumber yang ditinjau tidak membuktikan ungkapan “burung besi” atau “wesi mabur” sebagai teks primbon/Jangka Jayabaya yang berusia tua. Konten tetap berstatus pertanyaan, bukan fakta/ramalan terbukti.
 - Jangan mengisi kekosongan ini dengan dataset karangan. Tambahkan data hanya setelah provenance, izin, dan review tersedia.

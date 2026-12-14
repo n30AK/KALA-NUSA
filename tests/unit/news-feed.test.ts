@@ -1,0 +1,51 @@
+import { describe, expect, it, vi } from 'vitest'
+import { ALMANAC_THREADS } from '../../src/data/almanacThreads'
+import { fetchRelatedNews } from '../../src/lib/newsFeed'
+
+describe('feed berita terkini', () => {
+  it('mengirim kueri topik tetap, memvalidasi URL HTTPS, menormalkan tanggal indeks, dan mendeduplikasi artikel', async () => {
+    const fetcher = vi.fn(async (input: RequestInfo | URL) => {
+      const requestUrl = new URL(String(input))
+      expect(requestUrl.hostname).toBe('api.gdeltproject.org')
+      expect(requestUrl.searchParams.get('mode')).toBe('ArtList')
+      expect(requestUrl.searchParams.get('format')).toBe('json')
+      expect(requestUrl.searchParams.get('query')).toContain('cagar budaya')
+      expect(requestUrl.searchParams.get('query')).not.toContain('private')
+      return new Response(JSON.stringify({ articles: [
+        { title: 'Berita warisan budaya', url: 'https://news.example.id/artikel/1', domain: 'news.example.id', seendate: '20261213T031500Z', language: 'Indonesian' },
+        { title: 'Duplikat', url: 'https://news.example.id/artikel/1', domain: 'news.example.id', seendate: '20261213T031500Z', language: 'Indonesian' },
+        { title: 'Tautan tidak aman', url: 'http://news.example.id/artikel/2', domain: 'news.example.id', seendate: '20261213T031500Z', language: 'Indonesian' },
+        { title: 'Tanggal rusak', url: 'https://news.example.id/artikel/3', domain: 'news.example.id', seendate: 'not-a-date', language: 'Indonesian' },
+      ] }), { status: 200, headers: { 'Content-Type': 'application/json' } })
+    })
+
+    const result = await fetchRelatedNews(fetcher as typeof fetch)
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(result.source).toBe('GDELT')
+    expect(result.articles).toHaveLength(1)
+    expect(result.articles[0]).toMatchObject({
+      title: 'Berita warisan budaya',
+      url: 'https://news.example.id/artikel/1',
+      seenAt: '2026-12-13T03:15:00.000Z',
+    })
+  })
+
+  it('mengembalikan daftar kosong secara jujur dan melempar kegagalan HTTP', async () => {
+    const empty = await fetchRelatedNews(async () => new Response(JSON.stringify({ articles: [] }), { status: 200 }) as Response)
+    expect(empty.articles).toEqual([])
+    await expect(fetchRelatedNews(async () => new Response('', { status: 503 }) as Response)).rejects.toThrow('503')
+  })
+
+  it('semua rujukan literasi memiliki URL HTTPS yang valid dan dapat diarahkan ke sumber', () => {
+    const sources = ALMANAC_THREADS.flatMap(thread => thread.sourceNotes ?? [])
+    expect(sources.length).toBeGreaterThan(0)
+    for (const source of sources) {
+      const url = new URL(source.url)
+      expect(url.protocol, source.title).toBe('https:')
+      expect(url.hostname, source.title).toBeTruthy()
+      expect(url.username, source.title).toBe('')
+      expect(url.password, source.title).toBe('')
+    }
+    expect(sources.find(source => source.title.includes('Bergaya Bersama'))?.url).toBe('https://www.kompas.id/artikel/bergaya-bersama-burung-besi-pada-masa-hindia-belanda')
+  })
+})

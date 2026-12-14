@@ -30,7 +30,7 @@
 | Kronologi / TIME ATLAS | Ada ringkasan Tiga Era, belum ada model rentang/ketidakpastian, katalog bukti, peta/timeline berfilter | Belum memenuhi spesifikasi TIME ATLAS |
 | Pengetahuan/manuskrip | Katalog lokal placeholder | Bukan arsip atau transkripsi terverifikasi |
 | Agen | Perute aturan lokal dan dataset contoh | Bukan LLM, RAG, API, atau orkestrasi multi-agen nyata |
-| Lingkungan | Cuaca/berita contoh | Tidak live; tidak boleh diberi kesan koneksi sukses |
+| Lingkungan | Cuaca simulasi; feed berita memakai indeks headline GDELT saat online | Headline diberi waktu deteksi indeks dan tautan penerbit; bukan ringkasan/validasi editorial atau peringatan resmi |
 | Jagat Leluhur | Scene R3F, navigasi ruang/2D | Scene prototipe; belum 12 wilayah, first/third-person, player/NPC/streaming aset GLB |
 | Suara | Browser STT/TTS jika didukung | Adaptor perangkat; tidak ada persona suara/AI backend; audio mentah tidak disimpan |
 | Data pribadi | Profil, jurnal, pengingat, chat di localStorage | Demo lokal tanpa akun; bukan penyimpanan aman untuk produksi |

@@ -2,7 +2,7 @@
 
 **Metode:** STRIDE ringkas + data-classification review.
 **Status:** desain baseline; belum security audit dan belum ada backend.
-**Batas:** prototipe Web lokal, kalender/data publik lokal, aset PDF/gambar pengguna, browser speech API, localStorage pribadi. Tanpa auth/server/integrasi live.
+**Batas:** prototipe Web lokal dengan katalog kalender, aset PDF/gambar, browser speech API, localStorage pribadi, dan retrieval pengetahuan umum opsional melalui MediaWiki API Wikipedia dan API metadata bibliografis Crossref. Belum ada auth/backend KALA NUSA, feed cuaca/peringatan resmi live atau server model; tab berita memakai headline metadata dari indeks GDELT publik. Saat pertanyaan faktual umum memenuhi filter, istilah topik yang diekstrak dari teks pertanyaan dikirim otomatis ke Wikipedia dan Crossref. Saat tab Berita dibuka, kata kunci topik tetap dikirim ke GDELT secara otomatis dan diperbarui saat tab aktif/online. Riwayat chat/profil/audio tidak ikut dikirim.
 
 ## Aset dan klasifikasi
 
@@ -23,7 +23,7 @@
 3. Frontend ↔ API lokal (kelak: auth, schema validation, CORS, rate limiting).
 4. API ↔ database (least privilege, migrations, parameterized query, backup).
 5. Orchestrator ↔ retrieval dan model (dokumen adalah data, bukan instruksi; source allowlist dan citation validation).
-6. Konektor eksternal ↔ platform (ingestion, lisensi, source validation, update timestamp dan failure state).
+6. Browser ↔ Wikipedia MediaWiki, Crossref, and GDELT APIs (extracted topic terms or fixed news-topic query only; public secondary excerpts/headlines/metadata; CORS, timeout, DOI/URL validation, index timestamps and graceful failure).
 7. App ↔ STT/TTS browser/native (permission opt-in; raw audio tidak disimpan default).
 
 ## STRIDE & mitigasi
@@ -36,18 +36,18 @@
 | Information disclosure | XSS/extension/perangkat bersama membaca journal/chat | Tidak mengklaim localStorage aman. Minimisasi data, tombol hapus khusus `kn-*`, no secrets, privacy notice. Produksi perlu session isolation, secure storage platform dan threat review; jangan tampilkan data lintas pengguna. |
 | Denial of service | Input besar, chat-loop, API abuse, dokumen/scene berat | Batas ukuran/format, timeout, rate limit API, graceful loading/error, lazy-load 3D, LOD/2D. Ukur perangkat nyata sebelum klaim performa. |
 | Elevation of privilege | Klien memakai service role atau pendaftar memilih admin | Tidak ada secret/service-role di frontend. Server-side authorization/least privilege; RLS bila akses DB langsung; admin grant terkontrol. |
-| Prompt injection/source poisoning | Naskah/web sumber berisi instruksi atau claim palsu | Perlakukan hasil retrieval sebagai data tidak tepercaya; isolasi instruksi, allowlist sumber, citation validation, human review klaim sensitif, simpan konflik/versi. |
+| Prompt injection/source poisoning | Ringkasan halaman publik memuat instruksi atau klaim salah | Perlakukan excerpt sebagai data tak tepercaya, bukan instruksi; host Wikipedia di-allowlist dan DOI Crossref divalidasi formatnya; headline GDELT hanya metadata tak tepercaya. Kutipan diberi ID sumber, kebenaran tetap perlu pemeriksaan penerbit/full-text dan review manusia untuk klaim sensitif. |
 | AI hallucination/fabricated citation | Jawaban model menyebut sumber/tanggal/ayat yang tidak ada | AI belum terhubung. Deterministic tools untuk kalender; kontrak claim/source/uncertainty; jika sumber tak ditemukan nyatakan data belum cukup; test fabricated-source rejection. |
 | Malicious document | PDF exploit / file terlalu besar / content parsing berbahaya | PDF yang diberikan diproses secara lokal; server upload belum ada. Jika ingestion ditambah: MIME/size check, sandbox parser, malware scan, no executable content, retention/access review. |
 | License/privacy misuse | PDF/gambar/arsip disebar tanpa hak; data user jadi training | Catat license/attribution/access. Source PDF tidak dipublikasikan/deploy tanpa review izin. Data pengguna bukan data pelatihan tanpa consent sah. |
-| False safety alert | Mock cuaca atau model memicu tindakan darurat | Cuaca/berita saat ini jelas simulasi. Bencana tidak diprediksi tanggal/jam; live alert hanya dari lembaga berwenang, tampilkan waktu/sumber/status/kegagalan terpisah. |
+| False safety alert | Headline indeks atau model disangka peringatan resmi | Cuaca dan peringatan tetap simulasi/tidak terhubung. Berita GDELT hanya indeks headline dari penerbit, bukan verifikasi atau alert resmi; tampilkan waktu deteksi, sumber, status/kegagalan dan jangan sarankan tindakan darurat dari headline. |
 | Audio collection | Mic aktif diam-diam atau rekaman disimpan | Tidak ada continuous listening; izin sebelum STT; no raw audio by default; teks transkripsi dan raw recording dibedakan; opsi hapus percakapan. |
 | Supply chain | Dependensi rentan atau lisensi tidak cocok | Lockfile, review license/maintenance, dependency scanning dan update plan sebelum release; no paid service by default. |
 
 ## Data handling rules
 
 - Pisahkan `PUBLIC`, `RESEARCH`, `PERSONAL`, `SECRET`.
-- Public/riset: simpan source metadata dan attribution; jangan mengunggah salinan penuh tanpa izin.
+- Public/riset: simpan source metadata dan attribution; jangan mengunggah salinan penuh tanpa izin. Retrieval otomatis hanya mengirim pertanyaan faktual yang memenuhi filter ke Wikipedia/Crossref publik. Tab berita memakai kata kunci topik tetap untuk GDELT; tidak mengirim transkrip/profil/audio atau query chat pengguna. Layanan publik menerima koneksi jaringan standar seperti alamat IP.
 - Personal: minimisasi, local-first, retensi sesuai pilihan, hapus/export; tidak dipakai untuk training tanpa consent.
 - Audio: tidak disimpan default.
 - Secrets: environment server-only; `.env` ignored; tidak masuk source bundle, log, prompt, URL atau screenshot.

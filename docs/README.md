@@ -23,8 +23,9 @@ Dokumen mengikuti lampiran spesifikasi yang diberikan pengguna. Status prototipe
 17. [Pedoman fitur Sesi Suara Harian](product/reflection-audio-guidelines.md)
 18. [Rencana Jagat Leluhur dan Jembatan Pengetahuan Global](product/jagat-leluhur-and-global-commons.md)
 19. [Kapsul Pengetahuan Portabel](product/portable-knowledge-capsules.md)
-20. [160 Literasi Pertanyaan Lintas Generasi](product/cross-generation-literacies.md)
+20. [200 Literasi Pertanyaan Lintas Generasi](product/cross-generation-literacies.md)
 21. [Audio Offline, Memori Lokal, dan Batas AI Companion](product/local-ai-audio-memory.md)
+22. [Gerbang kesiapan rilis dan blocker komersial](release-readiness.md)
 
 ## Batasan sumber
 

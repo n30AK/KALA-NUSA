@@ -8,6 +8,7 @@ describe('routing multi-agen lokal', () => {
     expect(selectLocalAgents('apa ini?')).toEqual([])
     expect(selectLocalAgents('cuaca banjir risiko gempa hujan')).toHaveLength(2)
     expect(selectLocalAgents('apa pun', 'manuskrip')).toEqual(['manuskrip'])
+    expect(selectLocalAgents('Apa hubungan Lemurian dengan Sundaland?')).toEqual(['geologi', 'paleoklimat'])
   })
 
   it('mematok satu model paket untuk target unduhan opsional, bukan menanam weights dalam git', () => {

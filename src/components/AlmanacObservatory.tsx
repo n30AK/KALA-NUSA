@@ -152,11 +152,35 @@ export default function AlmanacObservatory({ threadId, observations, onSelectThr
             <span className="rounded-full border border-amber-300/30 bg-amber-950/40 px-3 py-1.5 text-[10px] font-semibold text-amber-100">Belum ada kesimpulan terverifikasi</span>
           </div>
 
+          {selectedThread.sourceNotes && selectedThread.sourceNotes.length > 0 && (
+            <section aria-labelledby="source-notes-title" className="space-y-2">
+              <div>
+                <h4 id="source-notes-title" className="text-sm font-bold text-goldlight">Sumber dan konteks yang ditelaah</h4>
+                <p className="mt-1 text-[11px] text-ivory/60">Jenis bukti, tanggal, dan batas tiap sumber dicantumkan. Kutipan dipisahkan dari parafrase; catatan ini bukan kesimpulan final.</p>
+              </div>
+              <div className="grid gap-2 lg:grid-cols-2">
+                {selectedThread.sourceNotes.map((source, index) => (
+                  <article key={`${source.url}-${index}`} className="rounded-xl border border-white/10 bg-black/25 p-3">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <h5 className="text-sm font-semibold text-sky-100"><a href={source.url} target="_self" rel="noopener noreferrer" referrerPolicy="no-referrer" className="underline decoration-sky-100/40 underline-offset-2 hover:text-white focus:outline-none focus:ring-2 focus:ring-gold">{source.title} <span aria-hidden="true">↗</span><span className="sr-only"> — buka di tab ini</span></a></h5>
+                      <span className="rounded-full bg-indigo-950/70 px-2 py-1 text-[10px] text-indigo-100">{source.type}</span>
+                    </div>
+                    <p className="mt-1 text-[11px] text-ivory/65">{source.author} · {source.date}</p>
+                    <p className="mt-1 text-[11px] text-ivory/60">Lokator: {source.locator}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-ivory/80">{source.note}</p>
+                    {source.quotation && <blockquote className="mt-2 border-l-2 border-gold/50 pl-2 text-xs italic leading-relaxed text-goldlight">“{source.quotation}”<span className="mt-1 block text-[10px] not-italic text-ivory/55">{source.quoteContext}</span></blockquote>}
+                    <a href={source.url} target="_self" rel="noopener noreferrer" referrerPolicy="no-referrer" className="mt-2 inline-block break-all text-[11px] text-sky-200 underline focus:outline-none focus:ring-2 focus:ring-gold">Buka sumber ↗ <span className="sr-only">{source.title}; dibuka di tab ini</span></a>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
           <div className="grid gap-3 lg:grid-cols-2">
             <article className="rounded-xl border border-white/10 bg-black/20 p-3">
               <h4 className="text-sm font-bold text-sky-100">1 · Mulai dari sejarah yang dapat dibuktikan</h4>
               <p className="mt-2 text-xs leading-relaxed text-ivory/80">{literacyGuide?.historicalContext ?? 'Cari sumber primer, versi/edisi, halaman atau locator, tanggal, wilayah, dan konteks penutur. Bedakan sumber sezaman, tradisi lisan, kajian akademik, dan tafsir.'}</p>
-              <p className="mt-2 text-[11px] text-amber-100">Status untuk topik ini: belum ada peristiwa/sumber spesifik tertaut. Pertanyaan ini tidak mengarang kejadian masa lalu.</p>
+              <p className="mt-2 text-[11px] text-amber-100">{selectedThread.sourceNotes?.length ? 'Catatan sumber di bawah memberi konteks awal; keterkaitan dan kesimpulannya tetap perlu ditelaah.' : 'Belum ada peristiwa/sumber spesifik tertaut. Pertanyaan ini tidak mengarang kejadian masa lalu.'}</p>
             </article>
             <article className="rounded-xl border border-white/10 bg-black/20 p-3">
               <h4 className="text-sm font-bold text-sky-100">2 · Gejala dan tanda yang perlu dicari dalam catatan</h4>
@@ -211,6 +235,14 @@ export default function AlmanacObservatory({ threadId, observations, onSelectThr
             <h4 className="text-sm font-bold text-fuchsia-100">6 · Refleksi pribadi dan musik</h4>
             <p className="mt-1 text-xs leading-relaxed text-ivory/80">{literacyGuide?.audioReflection ?? 'Musik boleh menjadi pilihan refleksi personal, bukan bukti ilmiah untuk mengubah risiko atau mencegah kejadian.'}</p>
             <p className="mt-2 text-[10px] text-amber-100/80">Frekuensi audio tidak dinyatakan menyeimbangkan energi negatif/positif atau menyelaraskan manusia dengan semesta. Untuk tindakan keselamatan, utamakan data terverifikasi, kesiapsiagaan, dan panduan resmi.</p>
+          </article>
+
+          <article className="rounded-xl border border-gold/30 bg-gradient-to-br from-amber-950/45 to-emerald-950/35 p-4" aria-labelledby="observatory-reflection-title">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-goldlight">Penutup · refleksi editorial</p>
+            <h4 id="observatory-reflection-title" className="mt-1 font-serif text-lg text-goldlight">7 · Kesadaran dan langkah kecil</h4>
+            <blockquote className="mt-2 border-l-2 border-gold/60 pl-3 font-serif text-base leading-relaxed text-ivory">“{literacyGuide?.closingReflection ?? 'Kemiripan masa lalu dan masa kini adalah undangan untuk bertanya, bukan alasan untuk memastikan. Periksa sumber, dengarkan pengalaman yang berbeda, dan pilih langkah yang menjaga kehidupan bersama.'}”</blockquote>
+            <p className="mt-2 text-xs text-ivory/80">{literacyGuide?.reflectionAction ?? 'Catat satu klaim yang ingin diperiksa, sumber yang dapat membantu memeriksanya, dan tindakan kecil yang aman serta bermanfaat bagi sesama.'}</p>
+            <p className="mt-2 rounded-lg border border-white/10 bg-black/20 p-2 text-[10px] text-amber-100/80">Refleksi ini disusun sebagai ajakan merenung, bukan kutipan tokoh/naskah, hasil verifikasi, atau ramalan. Kemiripan peristiwa tidak membuktikan hubungan sebab-akibat; sumber, bukti yang berlawanan, dan konteks tetap perlu ditelaah.</p>
           </article>
         </section>
       )}

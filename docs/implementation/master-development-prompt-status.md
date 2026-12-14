@@ -31,7 +31,7 @@
 | Fase 5 — Web application | **Prototipe parsial** | Perpustakaan menampilkan metadata sumber, 160 literasi lintas generasi dengan pencarian/filter, serta siklus review AI. Observatorium menampilkan panduan terkait pertanyaan, perhitungan weton bertanda provenance, dan mitigasi; menerima catatan lokal/ekspor JSON. Ada dua musik sintetis lokal dan PWA precache setelah koneksi awal; memori chat opt-in. Belum ada arsip sejarah per kejadian, feed live, sinkronisasi, atau penyimpanan sensitif. |
 | Fase 6 — Android | **Belum dimulai** | Tidak ada proyek Kotlin/Jetpack Compose, local DB Android, atau instrumentation test. |
 | Fase 7 — AI orchestrator & agents | **Runtime model lokal opsional; belum acceptance** | WebLLM + paket Qwen2.5 1.5B Q4 dipasang hanya setelah consent dan unduhan 1–3 GB; inferensi multi-peran hingga dua spesialis + ORCHESTRATOR di browser/WebGPU. Tanpa paket: routing aturan. Belum diuji perangkat fisik/benchmark, model card wajib direview pengguna, tidak ada RAG korpus/refresh otomatis/live source. |
-| Fase 8 — Jagat Leluhur 3D | **Eksplorasi artistik parsial** | Scene memakai panorama ilustratif 360 bergaya animasi sinematik (fajar/purnama), palet lebih cerah, permukaan clay lembut, air dan vegetasi stilisasi, serta enam landmark prosedural berlabel visualisasi artistik. Ini arah seni orisinal, bukan tiruan studio atau rekonstruksi situs arkeologis. Belum ada 12 wilayah budaya, aset rekonstruksi terverifikasi, avatar, NPC, tur, portal, streaming asset/LOD. Chunk 3D sekitar 856 KB (~232 KB gzip) masih diberi peringatan bundler. |
+| Fase 8 — Jagat Leluhur 3D | **Eksplorasi artistik parsial** | Scene memakai panorama 360 fajar/malam berbintang dan material, riak air, vegetasi, kontur pulau, serta pencahayaan yang diarahkan ke tampilan fotorealistik; enam landmark tetap geometri prosedural. Ini visualisasi artistik, bukan rekonstruksi arkeologis tervalidasi. Belum ada 12 wilayah budaya, aset rekonstruksi terverifikasi, avatar, NPC, tur, portal, streaming asset/LOD. Chunk 3D sekitar 856 KB (~232 KB gzip) masih diberi peringatan bundler. |
 | Fase 9 — TIME ATLAS | **Belum dimulai** | Belum ada peta/timeline interaktif terhubung ke entri sejarah bersumber. |
 | Fase 10 — Voice companion | **Parsial sebagai fitur browser** | Web Speech API dipakai bila tersedia; TTS sistem dapat dipilih, klip intro manusia milik pengguna hanya diputar lokal, jawaban dinamis tetap TTS. Musik sintetis dan model bahasa opsional dapat digunakan offline setelah cache awal; STT offline tidak dijamin. |
 | Fase 11 — Environment intelligence | **Mock lokal saja** | Data lingkungan ditandai simulasi; belum ada feed live lembaga, pengukuran risiko, atau sistem peringatan. Tidak ada prediksi tanggal/jam bencana. |
@@ -57,3 +57,12 @@
 4. Implementasikan fase berikutnya sesuai dependency map; jangan melompati security/data validation demi AI, 3D, voice, atau live integration.
 
 **Pembatasan yang tetap berlaku:** jangan membuat hosted database, account, repository, layanan berbayar, konektor live, atau deployment tanpa persetujuan terpisah. UI kalender PDF yang telah dikerjakan tetap dipertahankan apa adanya.
+
+## Update setelah review cakupan dan kesiapan rilis
+
+- Katalog pertanyaan berkembang dari 160 menjadi 200 item di 20 ranah; budaya, politik-kewargaan, relasi sosial, dan keamanan komunitas ditampilkan di awal. Ini pertanyaan belajar, belum review ahli/komunitas atau sumber per item.
+- Observatorium kini mengakhiri kartu dengan refleksi editorial dan langkah kecil yang diberi label bukan kutipan, verifikasi, terapi, sebab-akibat atau ramalan.
+- Retrieval AI mengekstrak istilah topik dan memfilter judul/ringkasan relevansi Wikipedia/Crossref; tes khusus menolak judul metadata tak terkait. Tetap sumber sekunder/metadata, dan koneksi nyata belum diuji menyeluruh.
+- Tab Berita tetap indeks headline GDELT, dengan label belum diverifikasi redaksi; bukan feed alert resmi.
+- `docs/release-readiness.md` mencatat gerbang GO/NO-GO untuk uji device/accessibility/network/security/legal/support. Status peluncuran komersial publik tetap NO-GO hingga gerbang eksternal itu ada bukti dan disetujui.
+- Pemeriksaan kode saat update ini: typecheck dan unit/integration suite lulus; uji jaringan live, audit keamanan/hukum, device matrix, dan Playwright/E2E tetap belum tersedia.

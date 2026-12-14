@@ -1,0 +1,38 @@
+# Gerbang kesiapan rilis KALA NUSA
+
+**Status:** prototipe / belum disetujui untuk peluncuran komersial publik. Checklist ini mencegah label “terverifikasi” atau “siap produksi” dipakai sebelum ada bukti dan penanggung jawab.
+
+## Bukti yang tersedia
+
+- Pemeriksaan otomatis terkini pada lingkungan pengembangan: `npm run typecheck:test`, `npm test` (15 file / 54 tes), `npm run test:db-contract` (8 kontrak), `npm run build`, `npm audit --audit-level=high`, `npm audit --omit=dev --audit-level=high`, dan `git diff --check` lulus. Build masih memberi peringatan ukuran chunk; bundel `lib` sekitar 6,1 MB sebelum gzip.
+- Workflow GitHub Actions `.github/workflows/ci.yml` disiapkan untuk mengulang pemeriksaan instalasi terkunci, audit dependency, typecheck, tes aplikasi/kontrak skema, dan build pada push/PR. Keberhasilan workflow jarak jauh belum diverifikasi.
+- Target hosting Vercel telah ditentukan dari URL dashboard yang diberikan; `vercel.json` disiapkan, tetapi project-link, URL publik Vercel, dan deployment Vercel belum diverifikasi. GitHub API menunjukkan GitHub Pages berstatus `success` pada SHA yang sedang menjadi HEAD (`975328ef28f971546fc5326e563fee63dde5b5cd`) dan HTTPS diwajibkan; namun Pages memakai sumber legacy dari root branch, bukan artefak Vite `dist/`, sehingga aplikasi live belum smoke-tested dan tidak boleh dianggap berfungsi. Auth produksi, backup/restore, dan persetujuan migrasi juga belum dikonfirmasi. Rencana urutan rilis dan rollback ada di `docs/deployment-runbook.md`.
+- Build memisahkan sejumlah fitur sebagai chunk asinkron; chunk `lib` sekitar 6,1 MB sebelum gzip dipanggil melalui impor dinamis, sehingga bukan otomatis bagian dari unduhan awal. Unduhan saat fitur model lokal dipakai tetap besar dan perlu diuji pada perangkat/jaringan sasaran.
+- Katalog literasi berisi pertanyaan terstruktur; pertanyaan dan refleksi editorial bukan hasil review ahli/komunitas.
+- Berita memakai indeks headline publik GDELT. Aplikasi menampilkan penerbit dan waktu deteksi indeks; itu bukan verifikasi editorial atau peringatan resmi.
+- Riset AI mencoba Wikipedia dan Crossref setelah mengekstrak istilah topik dan menolak hasil yang tidak relevan. Wikipedia merupakan sumber sekunder; Crossref memberikan metadata, bukan isi publikasi. Tes terisolasi memakai mock, bukan uji jaringan live.
+- Cuaca tetap data simulasi. Model bahasa lokal opsional memerlukan WebGPU dan unduhan besar, serta dapat menghasilkan jawaban salah.
+
+## Gerbang wajib sebelum peluncuran publik berbayar
+
+| Gerbang | Kondisi sekarang | Bukti yang harus ada sebelum dinyatakan lulus |
+|---|---|---|
+| Redaksi dan cakupan sosial-budaya-politik-keamanan | 200 pertanyaan belajar di 20 ranah; konten masih agenda, bukan kurasi ahli | Editor bertanggung jawab, review ahli/komunitas, panduan pluralitas dan konflik kepentingan, provenance setiap klaim, proses banding/koreksi dan jadwal pembaruan |
+| Verifikasi berita | Belum ada desk verifikasi; GDELT hanya indeks metadata headline | Editor manusia memeriksa artikel penuh, waktu/lokasi, dokumen primer bila relevan dan sumber independen; simpan status, alasan, byline, timestamp, koreksi, hak kutip dan prosedur penarikan |
+| Riset online | Uji parser/relevansi dengan fixture; akses jaringan dan CORS belum diuji dari browser produksi | Smoke test lintas jaringan/browser, evaluasi relevansi positif/negatif per topik, lisensi/terms API, rate-limit, fallback dan audit klaim/sitasi |
+| AI dan keselamatan | Draf lokal dengan guardrail prompt; belum ada evaluasi produksi terukur | Benchmark halusinasi/sitasi, uji prompt injection, red-team, batas nasihat profesional, rujukan darurat setempat yang disetujui dan evaluasi model tiap versi |
+| Perangkat dan aksesibilitas | Web responsif prototipe; dukungan device/browser belum tersertifikasi | Matriks Android/iOS/desktop, WebGPU dan memori, screen-reader, keyboard/focus, kontras, reduced motion, bahasa, uji kegagalan/performa dan kriteria penerimaan |
+| Keamanan dan privasi | localStorage tidak terenkripsi; aplikasi browser mengirim istilah pencarian ke layanan publik; belum ada security audit | Threat review independen, CSP/dependency scan, retensi/penghapusan/export, consent dan notice yang ditinjau, pengujian XSS, proteksi sesi, insiden, backup/restore jika layanan tersinkron |
+| Hak dan kepatuhan | Belum ditinjau penasihat hukum | Review hak cipta, lisensi PDF/audio/sumber, penggunaan merek, terms layanan eksternal, privasi konsumen, kebijakan konten, transaksi, pajak dan kewajiban wilayah pemasaran |
+| Operasional dan dukungan | Belum ada SLA, kanal bantuan atau prosedur insiden | Pemilik layanan, monitoring yang minim data, runbook outage, kontak dukungan, status page, proses tiket, pemulihan, biaya/rate-limit dan rencana penghentian API |
+
+## Aturan publikasi
+
+1. Jangan menyebut headline, ringkasan Wikipedia, metadata Crossref, keluaran model, atau catatan pengguna sebagai “terverifikasi” tanpa review yang tercatat.
+2. Bedakan fakta terdokumentasi, laporan pihak, kesaksian, tradisi/tafsir, inferensi, refleksi dan ketidakpastian. Jangan membuat false balance antara bukti kuat dan klaim tanpa dukungan.
+3. Tidak ada kecocokan pola yang membuktikan ramalan atau sebab-akibat. “Burung besi”/“wesi mabur” bukan ramalan pesawat kuno yang terverifikasi; atribusi surat Kartini tentang mesin terbang belum cocok dengan naskah primer/edisi kritis.
+4. Cuaca, keselamatan, kesehatan, hukum dan keuangan memerlukan sumber/tenaga berwenang; model tidak menggantikan layanan profesional.
+5. Refleksi/afirmasi KALA NUSA adalah teks editorial untuk merenung, bukan kutipan sejarah, terapi, hasil analisis empiris, atau prediksi.
+6. Setiap perubahan status rilis harus menyertakan tautan bukti uji, tanggal, versi, pemilik persetujuan dan batas yang masih berlaku.
+
+**Keputusan rilis saat ini:** demo internal / pilot terbatas dengan pemberitahuan yang jelas saja. Peluncuran publik komersial: **NO-GO** sampai gerbang wajib ditinjau dan disetujui pihak yang kompeten.

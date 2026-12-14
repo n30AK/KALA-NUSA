@@ -5,6 +5,8 @@ export interface LiteracyGuide {
   preventionActions: string[]
   calendarContext: string
   audioReflection: string
+  closingReflection?: string
+  reflectionAction?: string
 }
 
 export interface CrossGenerationLiteracy {
@@ -28,6 +30,8 @@ interface DomainSpec {
   actions: string[]
   calendar: string
   topics: string[]
+  closingReflection?: string
+  reflectionAction?: string
 }
 
 const domains: DomainSpec[] = [
@@ -175,6 +179,50 @@ const domains: DomainSpec[] = [
     calendar: 'Metadata waktu digital dapat berbeda karena zona waktu, edit, atau unggah ulang. Tanggal weton dari tanggal posting bukan bukti waktu kejadian atau makna ramalan.',
     topics: ['perubahan dari kentongan ke pesan digital', 'arsip foto bencana', 'verifikasi video kejadian', 'hoaks ramalan dan bencana', 'penyimpanan rekaman tradisi lisan', 'hak cipta arsip keluarga', 'kesenjangan akses peringatan', 'terjemahan istilah lokal di media', 'koreksi informasi keliru', 'warisan data untuk generasi mendatang'],
   },
+  {
+    id: 'living-culture', name: 'Budaya hidup, bahasa, dan hak komunitas',
+    context: 'praktik budaya yang beragam, diwariskan dan berubah menurut komunitas, wilayah, generasi, serta hubungan kuasa',
+    historicalSignals: ['arsip, artefak, rekaman atau naskah dengan asal, tanggal, pemilik, izin dan konteks', 'sejarah lisan dari penutur yang memberi persetujuan dan dapat menarik persetujuan', 'perbedaan tafsir di dalam komunitas, bukan satu suara yang dianggap mewakili semua'],
+    presentSignals: ['kegiatan budaya yang didokumentasikan dengan izin dan atribusi', 'kebijakan pelestarian, pendidikan dan pemanfaatan yang berlaku beserta tanggalnya', 'pandangan pemilik pengetahuan, pelaku budaya, peneliti dan pihak terdampak dipisahkan dengan jelas'],
+    actions: ['minta izin sebelum merekam, mengutip, memodifikasi atau mengomersialkan pengetahuan komunitas', 'cantumkan penutur, konteks, bahasa, hak dan batas penggunaan', 'dukung ruang pewarisan bahasa dan praktik yang dipilih komunitas sendiri'],
+    calendar: 'Tanggal festival, ritual atau penuturan dicatat menurut kalender yang dipakai komunitas dan zona waktu. Kalender aplikasi tidak menetapkan tanggal sakral, kepemilikan budaya, atau makna tradisi.',
+    topics: ['bahasa ibu dan pewarisan pengetahuan', 'hak komunitas atas warisan budaya', 'ritual dan makna menurut pemilik tradisi', 'seni dan kerajinan dalam perubahan mata pencaharian', 'pelestarian situs dan pariwisata bertanggung jawab', 'representasi budaya dalam media', 'persetujuan penggunaan pengetahuan lokal', 'dokumentasi bahasa yang terancam', 'perjumpaan budaya dan perubahan identitas', 'pewarisan budaya lintas generasi'],
+    closingReflection: 'Budaya tetap hidup ketika dipelajari dengan rendah hati, dirawat bersama, dan diwariskan dengan izin serta konteks.',
+    reflectionAction: 'Dengarkan satu cerita atau praktik budaya dari penuturnya; catat konteks dan tanyakan bagaimana pengetahuan itu boleh dibagikan.',
+  },
+  {
+    id: 'civic-politics', name: 'Kesadaran politik dan kewargaan',
+    context: 'cara warga memahami lembaga, kebijakan, hak, partisipasi dan perbedaan pendapat tanpa berpihak pada kandidat atau partai',
+    historicalSignals: ['naskah hukum, keputusan, risalah dan arsip resmi dengan nomor, tanggal, versi dan penerbit', 'laporan sejarah dari perspektif beragam beserta konteks, kepentingan dan keterbatasannya', 'klaim tentang kelompok atau tokoh ditopang dokumen primer dan atribusi yang dapat diperiksa'],
+    presentSignals: ['peraturan dan keputusan pada portal resmi dengan status berlaku/perubahan yang jelas', 'data pemilu/kebijakan dipisahkan dari opini, proyeksi dan materi kampanye', 'pernyataan lebih dari satu pihak terdampak dan tanggapan institusi terkait'],
+    actions: ['periksa dokumen primer dan tanggal berlakunya sebelum membagikan klaim politik', 'dengarkan argumen berbeda tanpa menyebarkan ujaran kebencian atau data pribadi', 'gunakan jalur partisipasi warga yang sah dan sumber resmi untuk informasi pemilu'],
+    calendar: 'Garis waktu politik menyebut tanggal dokumen, tanggal keputusan dan tanggal pelaksanaan secara terpisah. Hari baik, weton atau ramalan tidak digunakan untuk menilai kandidat, hasil pemilu atau legitimasi kebijakan.',
+    topics: ['sejarah partisipasi warga dalam kebijakan publik', 'pemilu dan literasi informasi politik', 'perubahan kebijakan dan dampak lintas generasi', 'anggaran publik dan transparansi', 'musyawarah dan perbedaan pendapat', 'hak sipil dan partisipasi warga', 'representasi kelompok dalam lembaga publik', 'perubahan konstitusi dan lembaga negara', 'polarisasi dan klaim politik viral', 'tanggung jawab warga dalam ruang digital'],
+    closingReflection: 'Kesadaran politik tumbuh saat kita memeriksa informasi, menghormati hak sesama, dan ikut menjaga ruang bersama.',
+    reflectionAction: 'Sebelum meneruskan satu klaim politik, cari dokumen atau pernyataan primer, tanggalnya, dan konteks pihak yang menyampaikan.',
+  },
+  {
+    id: 'social-care', name: 'Relasi sosial, kepedulian, dan martabat manusia',
+    context: 'pengalaman hidup sehari-hari, hubungan antarmanusia, akses yang adil dan perubahan dukungan sosial lintas generasi',
+    historicalSignals: ['surat, arsip layanan dan kesaksian yang menyebut waktu/tempat serta izin penggunaan', 'istilah historis tentang kelompok sosial dijelaskan dalam konteks zamannya, bukan dipakai sebagai label masa kini', 'pengalaman individu tidak digeneralisasi menjadi sifat seluruh komunitas'],
+    presentSignals: ['data sosial agregat dengan definisi, populasi, cakupan dan tahun yang terang', 'suara kelompok terdampak dihimpun secara aman, sukarela dan tidak merendahkan', 'perbedaan akses layanan, pengasuhan dan partisipasi ditelaah dengan konteks lokal'],
+    actions: ['dengarkan tanpa menghakimi dan tanyakan bentuk dukungan yang diinginkan', 'jaga privasi serta martabat orang dalam cerita, foto atau catatan', 'bangun kegiatan bersama yang dapat diakses kelompok berbeda dan evaluasi dampaknya'],
+    calendar: 'Tanggal kisah keluarga atau pengalaman sosial dicatat dengan izin, zona waktu dan tingkat kepastian. Weton atau kategori generasi tidak menentukan watak, nilai atau masa depan seseorang.',
+    topics: ['kepercayaan dan solidaritas dalam komunitas', 'hubungan dan dialog antargenerasi', 'kerja perawatan dan pembagian tanggung jawab', 'kesepian dan ruang kebersamaan', 'aksesibilitas bagi penyandang disabilitas', 'kesetaraan dan pengalaman hidup yang beragam', 'peran pendatang dan warga lama', 'dukungan sosial saat perubahan ekonomi', 'ruang publik yang aman dan inklusif', 'martabat manusia dalam cerita dan pemberitaan'],
+    closingReflection: 'Kesadaran sosial bermula ketika kita melihat orang lain sebagai manusia utuh, bukan sekadar angka atau label.',
+    reflectionAction: 'Hubungi seseorang atau kelompok di sekitar dengan sikap mendengar; hormati batas, privasi, dan kebutuhan yang mereka sampaikan.',
+  },
+  {
+    id: 'community-security', name: 'Keamanan komunitas, hak, dan ruang digital',
+    context: 'rasa aman, hak asasi, keselamatan bersama, perlindungan data dan penanganan konflik tanpa menyalahkan korban',
+    historicalSignals: ['arsip hukum, laporan peristiwa dan kesaksian korban dengan provenance serta perlindungan identitas', 'laporan dari lebih dari satu perspektif disandingkan tanpa menyetarakan mutu bukti secara palsu', 'konteks kekuasaan dan risiko bagi narasumber dicatat sebelum mengutip atau mempublikasikan'],
+    presentSignals: ['informasi keselamatan dan prosedur diperiksa ke lembaga/layanan berwenang yang relevan', 'laporan media dibedakan dari pernyataan resmi, klaim saksi, dan proses hukum yang belum selesai', 'insiden digital dicatat tanpa memublikasikan alamat, nomor, lokasi rinci atau bukti sensitif korban'],
+    actions: ['utamakan keselamatan dan minta bantuan dari layanan tepercaya sesuai konteks setempat', 'jangan menyebarkan identitas korban, dugaan pelaku, atau rumor yang belum dikonfirmasi', 'pelajari pengaturan keamanan akun dan persetujuan sebelum merekam atau membagikan data orang lain'],
+    calendar: 'Kronologi insiden perlu memisahkan waktu kejadian, waktu laporan, waktu publikasi dan pembaruan. Tanggal atau pola kalender tidak memprediksi tindak kekerasan maupun ancaman.',
+    topics: ['keamanan digital dan perlindungan akun', 'privasi dan jejak data pribadi', 'pencegahan kekerasan berbasis komunitas', 'perlindungan korban dan saksi', 'keamanan ruang publik yang inklusif', 'resolusi konflik tanpa kekerasan', 'rumor dan keselamatan warga', 'hak asasi dalam kebijakan keamanan', 'akses bantuan bagi kelompok rentan', 'kepercayaan publik dan layanan darurat'],
+    closingReflection: 'Rasa aman yang bermartabat dibangun bersama: dengan kepedulian, perlindungan hak, dan informasi yang bertanggung jawab.',
+    reflectionAction: 'Pilih satu langkah aman yang bisa dilakukan hari ini—periksa pengaturan privasi, simpan kanal bantuan resmi, atau hentikan penyebaran rumor.',
+  },
 ]
 
 const questionFrames = [
@@ -213,7 +261,10 @@ export const CROSS_GENERATION_LITERACIES: CrossGenerationLiteracy[] = domains.fl
     preventionActions: [...domain.actions, 'Buat rencana pribadi sederhana: simpan kontak darurat/sumber resmi, bicarakan kebutuhan keluarga, dan periksa ulang rencana secara berkala.'],
     calendarContext: `${domain.calendar} Hari, pasaran/weton, dan neptu dapat dihitung dari tanggal dengan provenance; itu bukan indikator sebab-akibat.`,
     audioReflection: 'Musik instrumen pilihan (misalnya rekaman gamelan atau suling yang pengguna berhak putar) dan sesi nada sintetis boleh digunakan sebagai ritual refleksi/ketenangan pribadi bila nyaman. Pilihan ini bukan bukti bahwa frekuensi menyeimbangkan energi, menyinkronkan manusia dengan alam semesta, mencegah bencana, atau menggantikan tindakan keselamatan. Tidak ada track berlisensi bawaan; pemutar file lokal opsional tersedia di tab Sesi Suara.',
+    closingReflection: domain.closingReflection ?? 'Kemiripan masa lalu dan masa kini adalah undangan untuk bertanya, bukan alasan untuk memastikan. Periksa sumber, dengarkan pengalaman yang berbeda, dan pilih langkah yang menjaga kehidupan bersama.',
+    reflectionAction: domain.reflectionAction ?? 'Catat satu klaim yang ingin diperiksa, sumber yang dapat membantu memeriksanya, dan tindakan kecil yang aman serta bermanfaat bagi sesama.',
   },
 })))
 
 export const CROSS_GENERATION_LITERACY_COUNT = CROSS_GENERATION_LITERACIES.length
+export const CROSS_GENERATION_DOMAIN_COUNT = new Set(CROSS_GENERATION_LITERACIES.map(item => item.category)).size
