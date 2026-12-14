@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kala-nusa-offline-v6'
+const CACHE_NAME = 'kala-nusa-offline-v7'
 const APP_BASE = new URL('./', self.registration.scope).pathname
 const appUrl = path => new URL(path.replace(/^\/+/, ''), self.registration.scope)
 const appPath = path => appUrl(path).pathname
@@ -32,7 +32,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(APP_BASE)) return
 
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).then(response => {
+    event.respondWith(fetch(request, { cache: 'no-store' }).then(response => {
       const copy = response.clone()
       void caches.open(CACHE_NAME).then(cache => cache.put(APP_ROOT, copy))
       return response
