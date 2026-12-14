@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { ALMANAC_THREADS, type AlmanacThreadId } from '../data/almanacThreads'
 import { CROSS_GENERATION_DOMAIN_COUNT, CROSS_GENERATION_LITERACY_COUNT } from '../data/literacyQuestions'
 import { PDF_KALENDER_PROVENANCE } from '../data/calendar2027'
+import { publicUrl } from '../lib/publicUrl'
 
 interface AlmanacLibraryProps {
   selectedThreadId: AlmanacThreadId | null
@@ -46,7 +47,7 @@ export default function AlmanacLibrary({ selectedThreadId, onOpenObservatory }: 
             {PDF_KALENDER_PROVENANCE.file} · {PDF_KALENDER_PROVENANCE.jumlahHalaman} halaman · footer: {PDF_KALENDER_PROVENANCE.footer} · metadata: {PDF_KALENDER_PROVENANCE.metadataCreator}, {PDF_KALENDER_PROVENANCE.metadataTanggal}.
             Nilai transkripsi kalender ditautkan ke halaman sumber; bukan hasil API live.
           </p>
-          <a href="/sumber/kalender-2027.pdf" target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm text-sky-200 underline">
+          <a href={publicUrl('sumber/kalender-2027.pdf')} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm text-sky-200 underline">
             Buka dokumen kalender asli ↗
           </a>
         </article>

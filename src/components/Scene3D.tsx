@@ -3,6 +3,7 @@ import { Html, OrbitControls } from '@react-three/drei'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import Scene2D from './Scene2D'
+import { publicUrl } from '../lib/publicUrl'
 
 export type ZoneId = 'gerbang' | 'kalender' | 'perpustakaan' | 'observatorium' | 'ai' | 'pusat'
 export type SceneMode = '3d' | '2d'
@@ -143,7 +144,7 @@ function makeIslandGeometry() {
 }
 
 function PhotographicHorizon({ night }: { night: boolean }) {
-  const [day, dusk] = useLoader(THREE.TextureLoader, ['/assets/nusantara-panorama.jpg', '/assets/nusantara-panorama-night.jpg'])
+  const [day, dusk] = useLoader(THREE.TextureLoader, [publicUrl('assets/nusantara-panorama.jpg'), publicUrl('assets/nusantara-panorama-night.jpg')])
   const { scene } = useThree()
   useEffect(() => {
     for (const texture of [day, dusk]) {

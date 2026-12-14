@@ -17,6 +17,7 @@ import NewsFeed from './components/NewsFeed'
 import { AGENT_SPECIFICATIONS } from './data/agentRegistry'
 import { answerWithLocalAgents, clearLocalLanguageModelCache, isLocalLanguageModelCached, loadLocalLanguageModel, LOCAL_MODEL, type LocalEngine } from './lib/localModel'
 import { buildExtractiveResearchReply, formatResearchEvidence, researchOnline, shouldResearchOnline, type OnlineResearchResult } from './lib/onlineResearch'
+import { publicUrl } from './lib/publicUrl'
 
 type View = ZoneId
 const NAV: { id: View; label: string; ikon: string }[] = [
@@ -434,7 +435,7 @@ function AICompanion({ voiceOut, setVoiceOut }: any) {
         <p className="mt-2 text-[10px] text-amber-100/75">Status: {memoryEnabled ? `aktif · ${Math.min(msgs.length, 100)} dari maksimum 100 pesan disimpan lokal` : 'nonaktif · percakapan sesi ini hanya berada di memori sementara browser'}. Audio mentah tidak direkam. Ini penyimpanan lokal biasa, bukan brankas terenkripsi; jangan simpan rahasia/data sensitif.</p>
         <button type="button" onClick={() => { setConversationMemory(false); setMsgs(INITIAL_CHAT) }} className="mt-2 rounded-lg border border-rose-300/30 px-3 py-1.5 text-xs text-rose-100">Hapus memori & riwayat tersimpan</button>
       </section>
-      <img src="/assets/ai-companion.jpg" alt="Ruang AI Companion" className="w-full h-48 object-cover rounded-2xl border border-gold/30" />
+      <img src={publicUrl('assets/ai-companion.jpg')} alt="Ruang AI Companion" className="w-full h-48 object-cover rounded-2xl border border-gold/30" />
       <section className="space-y-3 rounded-xl border border-violet-300/25 bg-violet-950/20 p-4" aria-labelledby="local-model-title">
         <div>
           <h3 id="local-model-title" className="text-sm font-bold text-violet-100">🧠 Paket model bahasa lokal · unduhan per perangkat</h3>
@@ -536,7 +537,7 @@ function Pusat({ profile, setProfile }: any) {
   return (
     <div className="p-4 max-w-6xl mx-auto space-y-4">
       <h2 className="font-serif text-2xl text-goldlight">🧭 Pusat Kendali Kehidupan</h2>
-      <img src="/assets/pusat-kendali.jpg" alt="Pusat Kendali Kehidupan" className="w-full h-48 object-cover rounded-2xl border border-gold/30" />
+      <img src={publicUrl('assets/pusat-kendali.jpg')} alt="Pusat Kendali Kehidupan" className="w-full h-48 object-cover rounded-2xl border border-gold/30" />
       <div className="bg-emerald2 border border-gold/30 rounded-2xl p-4">
         <h3 className="font-serif text-goldlight">Profil Demo</h3>
         <div className="grid md:grid-cols-3 gap-2 mt-2">

@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist'
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import { CATATAN_KALENDER, PROVENANCE_KALENDER } from '../lib/calendarEngine'
+import { publicUrl } from '../lib/publicUrl'
 
-const PDF_URL = '/sumber/kalender-2027.pdf'
+const PDF_URL = publicUrl('sumber/kalender-2027.pdf')
 
 type ViewerStatus = 'memuat' | 'siap' | 'gagal'
 

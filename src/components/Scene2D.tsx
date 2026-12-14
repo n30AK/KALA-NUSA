@@ -1,12 +1,13 @@
 import type { ZoneId } from './Scene3D'
+import { publicUrl } from '../lib/publicUrl'
 
 const ZONES: { id: ZoneId; nama: string; ikon: string; gambar: string }[] = [
-  { id: 'gerbang', nama: 'Gerbang Peradaban', ikon: '🏛️', gambar: '/assets/gerbang.jpg' },
-  { id: 'kalender', nama: 'Kalender 2027', ikon: '📅', gambar: '/assets/observatorium.jpg' },
-  { id: 'perpustakaan', nama: 'Perpustakaan Leluhur', ikon: '📜', gambar: '/assets/perpustakaan.jpg' },
-  { id: 'observatorium', nama: 'Observatorium Sangkala', ikon: '🔭', gambar: '/assets/observatorium.jpg' },
-  { id: 'ai', nama: 'Ruang AI Companion', ikon: '✨', gambar: '/assets/ai-companion.jpg' },
-  { id: 'pusat', nama: 'Pusat Kendali Kehidupan', ikon: '🧭', gambar: '/assets/pusat-kendali.jpg' },
+  { id: 'gerbang', nama: 'Gerbang Peradaban', ikon: '🏛️', gambar: publicUrl('assets/gerbang.jpg') },
+  { id: 'kalender', nama: 'Kalender 2027', ikon: '📅', gambar: publicUrl('assets/observatorium.jpg') },
+  { id: 'perpustakaan', nama: 'Perpustakaan Leluhur', ikon: '📜', gambar: publicUrl('assets/perpustakaan.jpg') },
+  { id: 'observatorium', nama: 'Observatorium Sangkala', ikon: '🔭', gambar: publicUrl('assets/observatorium.jpg') },
+  { id: 'ai', nama: 'Ruang AI Companion', ikon: '✨', gambar: publicUrl('assets/ai-companion.jpg') },
+  { id: 'pusat', nama: 'Pusat Kendali Kehidupan', ikon: '🧭', gambar: publicUrl('assets/pusat-kendali.jpg') },
 ]
 export default function Scene2D({ onZone }: { onZone: (z: ZoneId) => void }) {
   return <div className="grid h-full min-h-[320px] grid-cols-2 gap-2 overflow-y-auto rounded-2xl bg-[#0b241b] p-3 sm:grid-cols-3" role="navigation" aria-label="Pilih lingkungan Nusantara">
