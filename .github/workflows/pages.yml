@@ -3,7 +3,7 @@ name: Deploy GitHub Pages
 on:
   push:
     branches:
-      - arena/e830533f-kala-nusa
+      - main
   workflow_dispatch:
 
 permissions:
