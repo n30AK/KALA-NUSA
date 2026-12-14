@@ -8,18 +8,25 @@ Ini mengurangi risiko mengambil rekaman tanpa izin, tetapi tidak otomatis meneta
 
 `manifest.webmanifest` dan `public/sw.js` menyediakan app-shell PWA, aset visual, dan kalender. Kode katalog/generator dicache bersama JavaScript aplikasi; audio dibangkitkan lokal sehingga tidak ada 25 berkas besar untuk diunduh. Cache offline siap setelah kunjungan pertama ketika service worker berhasil aktif; ini bukan installer native Android dan browser/OS dapat menghapus cache. Test instal/offline pada perangkat nyata masih diperlukan.
 
+## Percakapan umum dan pengetahuan dasar
+
+- Sapaan pagi/siang/sore/malam menerima balasan sesuai konteks, afirmasi realistis, dan pertanyaan ringan untuk melanjutkan obrolan. Topik seperti ujian, pekerjaan, presentasi, atau rasa lelah dapat menyesuaikan kalimat dukungan.
+- Tanpa model bahasa, katalog offline menjawab sejumlah konsep dasar (misalnya fotosintesis, siklus air, gravitasi, rotasi Bumi, dan konversi satuan). Ini cakupan terbatas, bukan ensiklopedia; untuk pertanyaan di luar katalog, companion mengakui batasnya.
+- Saat model umum opsional dimuat, pengguna dapat bertanya lebih luas dengan bahasa alami. Pengetahuan model tidak diverifikasi langsung dan bukan pengganti sumber resmi/profesional.
+- Afirmasi bersifat dukungan percakapan, bukan terapi atau janji hasil. Companion tidak mengklaim memiliki perasaan manusia.
+
 ## Model umum lokal dan 21 agen
 
 - Runtime opsional: `Qwen2.5-1.5B-Instruct-q4f16_1-MLC` melalui WebLLM, quantized 4-bit. `npm` package WebLLM berlisensi Apache-2.0; lisensi/ketentuan model weights harus dibaca terpisah pada model card sebelum mengunduh.
 - Unduhan 1–3 GB tidak dibundle ke Git/installer. Pengguna membuka model card, mencentang pernyataan review, lalu menekan Unduh & Muat. Pemasangan pertama membutuhkan internet untuk model dan runtime; sesudah cache tersedia, inferensi berlangsung lokal di browser dan tidak mengirim percakapan ke server. Pengguna bisa menghapus cache model.
-- WebGPU diperlukan. Konfigurasi model mencantumkan sekitar 1.63 GB VRAM minimum sebagai estimasi runtime; kebutuhan aktual lebih besar/bervariasi. Android/PC lintas browser belum diuji. Tanpa WebGPU/model, aplikasi jatuh kembali ke routing deterministik, bukan LLM.
+- WebGPU diperlukan. Konfigurasi model mencantumkan sekitar 1.63 GB VRAM minimum sebagai estimasi runtime; kebutuhan aktual lebih besar/bervariasi. Android/PC lintas browser belum diuji. Tanpa WebGPU/model, sapaan dan pengetahuan dasar terbatas ditangani katalog percakapan lokal serta routing deterministik, bukan LLM.
 - Saat aktif, 21 spesialis menggunakan prompt berbeda di atas satu set weights yang sama. Routing memanggil maksimal dua spesialis kemudian ORCHESTRATOR; pertanyaan umum masuk ORCHESTRATOR. Ini multi-peran lokal, bukan 21 model mandiri. Prompt membatasi sumber dan melarang sitasi rekaan, tetapi output tetap draf model yang bisa salah/kedaluwarsa.
 - Untuk domain sejarah/risiko, hanya konteks lokal yang disediakan yang dapat ditautkan; tidak ada web search atau data live. Pengetahuan bawaan model bukan sumber terverifikasi.
 
 ## Memori percakapan opt-in
 
 - Secara default, chat sesi berada di memori sementara browser. Checkbox menyimpan hingga 100 pesan terbaru ke localStorage lintas sesi.
-- Saat model aktif, pertanyaan dapat memakai potongan hingga 8 percakapan terakhir (maksimum 10 untuk spesialis) sebagai konteks; konteks yang dipakai ditampilkan pada follow-up rule-based. Tidak ada inferensi identitas tersembunyi atau training atas pengguna.
+- Saat model aktif, ORCHESTRATOR memakai maksimum 14 pesan terbaru dan spesialis maksimum 8 pesan terbaru sebagai konteks; konteks diproses di perangkat, tanpa web search. Ini konteks jangka pendek dari riwayat yang disetujui, bukan profil/identitas tersembunyi atau training atas pengguna.
 - Matikan checkbox atau pilih Hapus Memori untuk membuang transkrip tersimpan. Tidak ada server/cloud sync dan audio mentah tidak direkam.
 - localStorage tidak terenkripsi. Jangan simpan kata sandi, data kesehatan, atau rahasia pribadi.
 

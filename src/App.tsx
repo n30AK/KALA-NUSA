@@ -9,6 +9,8 @@ import type { LocalObservation } from './domain/almanac'
 import type { ZoneId } from './components/Scene3D'
 import { getDayInfo, formatID } from './lib/calendarEngine'
 import { routeAgent, QUICK_PROMPTS, AgentReply } from './lib/agents'
+import { respondToEverydayConversation } from './lib/everydayConversation'
+import { clearConversationMemory, loadConversationMemory, persistConversationMemory } from './lib/chatMemory'
 import { speakID, startListening, speechSupported, recognitionSupported } from './lib/speech'
 import { WISDOM, BERITA_SIMULASI, DOA_REFLEKSI } from './data/content'
 import { AGENT_SPECIFICATIONS } from './data/agentRegistry'
@@ -225,19 +227,11 @@ function ThreeEra() {
   )
 }
 
-const INITIAL_CHAT: any[] = [{ role: 'ai', teks: 'Halo, saya Kala — pendamping KALA NUSA. Saya dapat merutekan beberapa pertanyaan kalender dan katalog lokal; saya bukan model AI umum offline.', agenNama: 'Orkestrator lokal', jenis: 'Simulasi', waktu: '—' }]
+const INITIAL_CHAT: any[] = [{ role: 'ai', teks: 'Halo! Aku Kala, pendamping KALA NUSA. Kita bisa ngobrol santai, membahas sapaan harian, dan mencoba beberapa topik pengetahuan umum dasar. Jika aku belum tahu jawabannya, aku akan mengatakannya terus terang. Selamat datang—apa yang ingin kamu ceritakan atau tanyakan?', agenNama: 'Pendamping Kala', jenis: 'Percakapan Umum', waktu: '—' }]
 
 function AICompanion({ voiceOut, setVoiceOut }: any) {
   const [memoryEnabled, setMemoryEnabled] = useLocal<boolean>('kn-chat-memory-enabled', false)
-  const [msgs, setMsgs] = useState<any[]>(() => {
-    try {
-      if (localStorage.getItem('kn-chat-memory-enabled') === 'true') {
-        const stored = localStorage.getItem('kn-chat')
-        if (stored) return JSON.parse(stored) as any[]
-      }
-    } catch { /* fall back to a fresh session */ }
-    return INITIAL_CHAT
-  })
+  const [msgs, setMsgs] = useState<any[]>(() => loadConversationMemory() ?? INITIAL_CHAT)
   const [voiceURI, setVoiceURI] = useLocal('kn-speech-voice-uri', '')
   const [voiceRate, setVoiceRate] = useLocal('kn-speech-rate', .92)
   const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([])
@@ -262,8 +256,7 @@ function AICompanion({ voiceOut, setVoiceOut }: any) {
   }, [humanIntroUrl])
 
   useEffect(() => {
-    if (!memoryEnabled) return
-    try { localStorage.setItem('kn-chat', JSON.stringify(msgs.slice(-100))) } catch { /* storage quota/private mode */ }
+    persistConversationMemory(msgs, memoryEnabled)
   }, [memoryEnabled, msgs])
 
   useEffect(() => {
@@ -337,9 +330,7 @@ function AICompanion({ voiceOut, setVoiceOut }: any) {
 
   const setConversationMemory = (enabled: boolean) => {
     setMemoryEnabled(enabled)
-    if (!enabled) {
-      try { localStorage.removeItem('kn-chat') } catch { /* local storage may be unavailable */ }
-    }
+    if (!enabled) clearConversationMemory()
   }
 
   const send = (text: string) => {
@@ -352,12 +343,16 @@ function AICompanion({ voiceOut, setVoiceOut }: any) {
     setTimeout(async () => {
       try {
         let r: AgentReply
-        if (engineRef.current) {
+        const everydayReply = respondToEverydayConversation(routedText, previousUserText)
+        if (everydayReply) {
+          r = everydayReply
+          setAgenAktif('orchestrator')
+        } else if (engineRef.current) {
           const localFact = routeAgent(routedText)
           const localEvidence = localFact.agen === 'orchestrator' ? '' : `${localFact.teks}\nProvenance tool lokal: ${localFact.sumber}`
-          const history = msgs.slice(-10).flatMap(message => {
+          const history = msgs.slice(-14).flatMap(message => {
             if (message.role !== 'user' && message.role !== 'ai') return []
-            return [{ role: message.role === 'ai' ? 'assistant' as const : 'user' as const, content: String(message.teks ?? '').slice(0, 900) }]
+            return [{ role: message.role === 'ai' ? 'assistant' as const : 'user' as const, content: String(message.teks ?? '').slice(0, 500) }]
           })
           const result = await answerWithLocalAgents(engineRef.current, routedText, history, {
             forcedAgentId: agenAktif,
@@ -392,11 +387,11 @@ function AICompanion({ voiceOut, setVoiceOut }: any) {
   return (
     <div className="p-4 max-w-6xl mx-auto space-y-4">
       <h2 className="font-serif text-2xl text-goldlight">✨ Ruang AI Companion</h2>
-      <p className="rounded-xl border border-amber-300/30 bg-amber-950/40 p-3 text-sm text-amber-100">{modelReady ? 'Model bahasa lokal aktif: jawaban diproses di perangkat lewat WebGPU. Isi model tetap dapat keliru/kedaluwarsa; cuaca/berita tetap SIMULASI.' : 'Tanpa model, companion memakai aturan dan katalog contoh lokal. Paket model umum belum dimuat; tidak ada API chat online.'}</p>
+      <p className="rounded-xl border border-amber-300/30 bg-amber-950/40 p-3 text-sm text-amber-100">{modelReady ? 'Model bahasa lokal aktif: jawaban umum disusun di perangkat lewat WebGPU; sapaan dan beberapa pengetahuan dasar tetap memakai respons lokal terkurasi. Isi model dapat keliru/kedaluwarsa; cuaca/berita tetap SIMULASI.' : 'Tanpa model, companion tetap bisa membalas percakapan harian, sapaan, motivasi, dan sejumlah pengetahuan dasar offline. Pertanyaan di luar katalog akan dijawab dengan batasan yang jujur; tidak ada API chat online.'}</p>
       <section className="rounded-xl border border-sky-300/20 bg-sky-950/25 p-3">
         <h3 className="text-sm font-semibold text-sky-100">Memori percakapan berkelanjutan · perangkat ini saja</h3>
-        <label className="mt-2 flex cursor-pointer items-start gap-2 text-xs text-ivory/80"><input type="checkbox" checked={memoryEnabled} onChange={event => setConversationMemory(event.target.checked)} className="mt-0.5 accent-amber-400" /><span><b>Izinkan penyimpanan riwayat lokal</b> (opsional). Jika aktif, hingga 100 pesan terbaru disimpan di localStorage agar sesi berikutnya dapat memuat konteks dan menautkan pertanyaan lanjutan. Tidak dikirim ke server. Matikan untuk menghapus salinan tersimpan.</span></label>
-        <p className="mt-2 text-[10px] text-amber-100/75">Status: {memoryEnabled ? `aktif · ${msgs.length} pesan dalam sesi ini (maksimum 100 tersimpan)` : 'nonaktif · percakapan sesi ini hanya berada di memori sementara browser'}. Audio mentah tidak direkam. Ini penyimpanan lokal biasa, bukan brankas terenkripsi; jangan simpan rahasia/data sensitif.</p>
+        <label className="mt-2 flex cursor-pointer items-start gap-2 text-xs text-ivory/80"><input type="checkbox" checked={memoryEnabled} onChange={event => setConversationMemory(event.target.checked)} className="mt-0.5 accent-amber-400" /><span><b>Izinkan memori percakapan berkelanjutan</b> (opsional). Jika aktif, hingga 100 pesan terakhir disimpan di perangkat dan dimuat lagi saat AI Companion dibuka pada sesi berikutnya. Konteks percakapan terbaru dapat membantu jawaban lanjutan; model lokal memakai paling banyak 14 pesan ringkas terakhir. Tidak diunggah ke server. Matikan untuk menghapus salinan tersimpan.</span></label>
+        <p className="mt-2 text-[10px] text-amber-100/75">Status: {memoryEnabled ? `aktif · ${Math.min(msgs.length, 100)} dari maksimum 100 pesan disimpan lokal` : 'nonaktif · percakapan sesi ini hanya berada di memori sementara browser'}. Audio mentah tidak direkam. Ini penyimpanan lokal biasa, bukan brankas terenkripsi; jangan simpan rahasia/data sensitif.</p>
         <button type="button" onClick={() => { setConversationMemory(false); setMsgs(INITIAL_CHAT) }} className="mt-2 rounded-lg border border-rose-300/30 px-3 py-1.5 text-xs text-rose-100">Hapus memori & riwayat tersimpan</button>
       </section>
       <img src="/assets/ai-companion.jpg" alt="Ruang AI Companion" className="w-full h-48 object-cover rounded-2xl border border-gold/30" />
@@ -446,7 +441,7 @@ function AICompanion({ voiceOut, setVoiceOut }: any) {
           <div key={i} className={`rounded-2xl p-3 ${m.role === 'user' ? 'bg-gold text-obsidian ml-8' : 'bg-emerald2 border border-gold/20 mr-8'}`}>
             {m.role === 'ai' && <div className="flex items-center gap-2 flex-wrap mb-1"><span className="text-xs font-bold text-goldlight">{m.agenNama}</span><Badge jenis={m.jenis} /><span className="text-[10px] text-ivory/50">{m.waktu} • {m.kepercayaan}</span></div>}
             <p className="text-sm">{m.teks}</p>
-            {m.contextNote && <p className="mt-1 text-[10px] text-sky-100/75">{m.contextNote} · konteks dipakai untuk routing kata kunci lokal, bukan pemahaman model bahasa.</p>}
+            {m.contextNote && <p className="mt-1 text-[10px] text-sky-100/75">{m.contextNote} · konteks berasal dari riwayat lokal; tidak ada pencarian web otomatis.</p>}
             {m.role === 'ai' && <p className="text-[10px] text-ivory/50 mt-1">Sumber: {m.sumber}{m.rumus ? ` • Rumus: ${m.rumus}` : ''}</p>}
           </div>
         ))}

@@ -1,5 +1,5 @@
 import { getDayInfo, hitungJodoh, nilaiHariBisnis, formatID } from './calendarEngine'
-import { WISDOM, BERITA_SIMULASI, CUACA_SIMULASI, DOA_REFLEKSI } from '../data/content'
+import { BERITA_SIMULASI, CUACA_SIMULASI, DOA_REFLEKSI } from '../data/content'
 
 export interface AgentReply {
   agen: string
@@ -73,8 +73,7 @@ export function routeAgent(q: string): AgentReply {
     const info = getDayInfo(d)
     return { agen: 'primbon', agenNama: 'Agen Primbon', jenis: 'Tradisi', kepercayaan: 'Keyakinan tradisional', teks: `${formatID(d)} = ${info.weton}, neptu ${info.neptuTotal}. Dalam tradisi, hari ini dibaca sebagai bahan pertimbangan budaya — bukan kepastian.`, sumber: 'Primbon Jawa (tradisi)', waktu: now() }
   }
-  const w = WISDOM[Math.floor(Math.random() * WISDOM.length)]
-  return { agen: 'orchestrator', agenNama: 'Orkestrator Kala', jenis: 'Tradisi', kepercayaan: 'Umum', teks: `Halo, saya Kala. Saya mengarahkan pertanyaan Anda ke agen spesialis. Coba tanya: "weton 2027-08-17", "jodoh 1995-05-10 dan 1996-08-17", "cuaca", "berita", "naskah Majapahit", atau "doa pagi". Hikmah hari ini: "${w.teks}" (${w.sumber}).`, sumber: 'Orkestrator KALA NUSA', waktu: now() }
+  return { agen: 'orchestrator', agenNama: 'Pendamping Kala', jenis: 'Percakapan Umum', kepercayaan: 'Belum ada jawaban lokal untuk topik ini', teks: 'Aku belum menemukan jawaban yang cukup tepercaya untuk pertanyaan itu dalam katalog offline saat ini. Jika model bahasa lokal opsional sudah dimuat, aku bisa menyusun draf umum yang tetap perlu diperiksa. Kamu juga bisa memperjelas pertanyaan atau mencoba topik kalender, pengetahuan dasar, dan percakapan sehari-hari.', sumber: 'Katalog dan aturan lokal KALA NUSA · tanpa pencarian web', waktu: now() }
 }
 
-export const QUICK_PROMPTS = ['Weton 2027-08-17', 'Jodoh 1995-05-10 dan 1996-08-17', 'Cuaca hari ini', 'Berita terverifikasi', 'Naskah Majapahit', 'Doa pagi', 'Hari baik bisnis 2027-01-04', 'Apakah primbon terbukti sains?']
+export const QUICK_PROMPTS = ['Selamat pagi!', 'Apa kabar?', 'Beri saya motivasi', 'Apa itu fotosintesis?', 'Mengapa langit biru?', 'Apa itu AI?', 'Weton 2027-08-17', 'Jodoh 1995-05-10 dan 1996-08-17', 'Cuaca hari ini', 'Berita terverifikasi', 'Naskah Majapahit', 'Apakah primbon terbukti sains?']
