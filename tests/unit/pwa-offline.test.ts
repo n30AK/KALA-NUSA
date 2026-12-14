@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 const serviceWorker = readFileSync('public/sw.js', 'utf8')
 const html = readFileSync('index.html', 'utf8')
+const main = readFileSync('src/main.tsx', 'utf8')
 const manifest = JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8')) as { display: string; start_url: string; scope: string; icons: { src: string }[] }
 
 describe('app shell PWA offline', () => {
@@ -26,7 +27,12 @@ describe('app shell PWA offline', () => {
     expect(existsSync('public/assets/nusantara-panorama.jpg')).toBe(true)
     expect(existsSync('public/assets/nusantara-panorama-night.jpg')).toBe(true)
     expect(serviceWorker).toContain("request.mode === 'navigate'")
+    expect(serviceWorker).toContain("fetch(request, { cache: 'no-store' })")
+    expect(serviceWorker).toContain("kala-nusa-offline-v7")
     expect(serviceWorker).toContain("self.clients.claim()")
+    expect(main).toContain("updateViaCache: 'none'")
+    expect(main).toContain('registration.update()')
+    expect(main).toContain('window.location.reload()')
     expect(serviceWorker).not.toContain('/assets/gamelan-sintetis-refleksi.wav')
     expect(serviceWorker).not.toContain('/assets/suling-sintetis-refleksi.wav')
   })

@@ -10,8 +10,19 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     const baseUrl = import.meta.env.BASE_URL
-    void navigator.serviceWorker.register(`${baseUrl}sw.js`, { scope: baseUrl }).catch(error => {
-      console.warn('Offline shell registration failed; app remains online-capable.', error)
+    const hadController = Boolean(navigator.serviceWorker.controller)
+    let reloadingForUpdate = false
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloadingForUpdate) return
+      reloadingForUpdate = true
+      window.location.reload()
     })
+
+    void navigator.serviceWorker.register(`${baseUrl}sw.js`, { scope: baseUrl, updateViaCache: 'none' })
+      .then(registration => registration.update())
+      .catch(error => {
+        console.warn('Offline shell registration/update failed; app remains online-capable.', error)
+      })
   })
 }
