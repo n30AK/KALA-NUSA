@@ -1,18 +1,8 @@
-import { CROSS_GENERATION_LITERACIES, type LiteracyGuide } from './literacyQuestions'
+import { CROSS_GENERATION_LITERACIES, type CuratedReading, type LiteracyGuide } from './literacyQuestions'
 
 export type AlmanacThreadId = string
 
-export interface AlmanacSourceNote {
-  title: string
-  author: string
-  date: string
-  type: string
-  locator: string
-  url: string
-  note: string
-  quotation?: string
-  quoteContext?: string
-}
+export type AlmanacSourceNote = CuratedReading
 
 export interface AlmanacThread {
   id: AlmanacThreadId
