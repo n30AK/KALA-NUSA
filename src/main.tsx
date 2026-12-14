@@ -10,6 +10,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     const baseUrl = import.meta.env.BASE_URL
+    const buildId = encodeURIComponent(import.meta.env.VITE_BUILD_ID || 'local')
     const hadController = Boolean(navigator.serviceWorker.controller)
     let reloadingForUpdate = false
 
@@ -19,7 +20,7 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
       window.location.reload()
     })
 
-    void navigator.serviceWorker.register(`${baseUrl}sw.js`, { scope: baseUrl, updateViaCache: 'none' })
+    void navigator.serviceWorker.register(`${baseUrl}sw.js?build=${buildId}`, { scope: baseUrl, updateViaCache: 'none' })
       .then(registration => registration.update())
       .catch(error => {
         console.warn('Offline shell registration/update failed; app remains online-capable.', error)
