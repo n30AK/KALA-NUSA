@@ -18,6 +18,8 @@ import { AGENT_SPECIFICATIONS } from './data/agentRegistry'
 import { answerWithLocalAgents, clearLocalLanguageModelCache, isLocalLanguageModelCached, loadLocalLanguageModel, LOCAL_MODEL, type LocalEngine } from './lib/localModel'
 import { buildExtractiveResearchReply, formatResearchEvidence, researchOnline, shouldResearchOnline, type OnlineResearchResult } from './lib/onlineResearch'
 import { publicUrl } from './lib/publicUrl'
+import RegionalCompanionSetup from './components/RegionalCompanionSetup'
+import { DEFAULT_TRADITION_PREFERENCES, normalizeTraditionPreferences, type TraditionPreferences } from './domain/traditionPreferences'
 
 type View = ZoneId
 const NAV: { id: View; label: string; ikon: string }[] = [
@@ -47,6 +49,33 @@ function useLocal<T>(key: string, init: T): [T, (v: T | ((prev: T) => T)) => voi
   return [v, set]
 }
 
+function loadTraditionPreferences(): TraditionPreferences {
+  const key = 'kn-tradition-preferences-v1'
+  try {
+    const saved = localStorage.getItem(key)
+    const preferences = saved
+      ? normalizeTraditionPreferences(JSON.parse(saved))
+      : { ...DEFAULT_TRADITION_PREFERENCES }
+
+    const legacyProfileText = localStorage.getItem('kn-profile')
+    if (legacyProfileText) {
+      const legacyProfile = JSON.parse(legacyProfileText) as Record<string, unknown>
+      const oldBirthDate = legacyProfile.tanggalLahir
+      if (!saved && typeof oldBirthDate === 'string' && oldBirthDate !== '1995-05-10') {
+        preferences.birthDate = oldBirthDate
+      }
+      if ('tanggalLahir' in legacyProfile) {
+        delete legacyProfile.tanggalLahir
+        localStorage.setItem('kn-profile', JSON.stringify(legacyProfile))
+      }
+    }
+    if (!saved) localStorage.setItem(key, JSON.stringify(preferences))
+    return preferences
+  } catch {
+    return { ...DEFAULT_TRADITION_PREFERENCES }
+  }
+}
+
 function AppContent() {
   const [view, setView] = useLocal<View>('kn-view', 'gerbang')
   const [loading, setLoading] = useState(true)
@@ -56,7 +85,8 @@ function AppContent() {
   const [sceneMode, setSceneMode] = useLocal<SceneMode>('kn-scene-mode', preferredSceneMode())
   const [sound, setSound] = useState(false)
   const [voiceOut, setVoiceOut] = useLocal('kn-voice', true)
-  const [profile, setProfile] = useLocal('kn-profile', { nama: 'Penjelajah Nusantara', kota: 'Mojokerto', tanggalLahir: '1995-05-10' })
+  const [traditionPreferences, setTraditionPreferences] = useLocal<TraditionPreferences>('kn-tradition-preferences-v1', loadTraditionPreferences())
+  const [profile, setProfile] = useLocal('kn-profile', { nama: '', kota: '' })
   const [selectedAlmanacThread, setSelectedAlmanacThread] = useState<AlmanacThreadId | null>(null)
   const [almanacObservations, setAlmanacObservations] = useLocal<LocalObservation[]>('kn-almanac-observations', [])
   const [selectedISO, setSelectedISO] = useLocal('kn-selected-date', '2027-01-01')
@@ -152,7 +182,7 @@ function AppContent() {
           />
         )}
         {view === 'ai' && <AICompanion voiceOut={voiceOut} setVoiceOut={setVoiceOut} />}
-        {view === 'pusat' && <Pusat profile={profile} setProfile={setProfile} />}
+        {view === 'pusat' && <Pusat profile={profile} setProfile={setProfile} traditionPreferences={traditionPreferences} setTraditionPreferences={setTraditionPreferences} />}
       </main>
 
       {/* Nav mobile */}
@@ -525,7 +555,7 @@ function AICompanion({ voiceOut, setVoiceOut }: any) {
   )
 }
 
-function Pusat({ profile, setProfile }: any) {
+function Pusat({ profile, setProfile, traditionPreferences, setTraditionPreferences }: any) {
   const [journal, setJournal] = useLocal<any[]>('kn-journal', [])
   const [reminders, setReminders] = useLocal<any[]>('kn-reminders', [])
   const [jText, setJText] = useState('')
@@ -539,15 +569,14 @@ function Pusat({ profile, setProfile }: any) {
       <h2 className="font-serif text-2xl text-goldlight">🧭 Pusat Kendali Kehidupan</h2>
       <img src={publicUrl('assets/pusat-kendali.jpg')} alt="Pusat Kendali Kehidupan" className="w-full h-48 object-cover rounded-2xl border border-gold/30" />
       <div className="bg-emerald2 border border-gold/30 rounded-2xl p-4">
-        <h3 className="font-serif text-goldlight">Profil Demo</h3>
-        <div className="grid md:grid-cols-3 gap-2 mt-2">
-          <input value={profile.nama} onChange={e => setProfile({ ...profile, nama: e.target.value })} placeholder="Nama" className="px-3 py-2 rounded-lg bg-black/40 border border-white/20 text-sm" />
-          <input value={profile.kota} onChange={e => setProfile({ ...profile, kota: e.target.value })} placeholder="Kota" className="px-3 py-2 rounded-lg bg-black/40 border border-white/20 text-sm" />
-          <input type="date" value={profile.tanggalLahir} onChange={e => setProfile({ ...profile, tanggalLahir: e.target.value })} className="px-3 py-2 rounded-lg bg-black/40 border border-white/20 text-sm" />
+        <h3 className="font-serif text-goldlight">Profil perangkat · opsional</h3>
+        <div className="grid gap-2 mt-2 md:grid-cols-2">
+          <input value={profile.nama ?? ''} onChange={e => setProfile({ ...profile, nama: e.target.value })} placeholder="Nama panggilan (opsional)" className="px-3 py-2 rounded-lg bg-black/40 border border-gold/30 text-sm" />
+          <input value={profile.kota ?? ''} onChange={e => setProfile({ ...profile, kota: e.target.value })} placeholder="Kota (opsional; tidak menentukan tradisi)" className="px-3 py-2 rounded-lg bg-black/40 border border-white/20 text-sm" />
         </div>
-        <p className="text-xs text-ivory/60 mt-1">Weton Anda: {getDayInfo(new Date(profile.tanggalLahir + 'T00:00:00')).weton} • Tersimpan lokal saja.</p>
+        <p className="text-xs text-ivory/60 mt-1">Pilihan tradisi dibuat sendiri pada tab Pemomong; aplikasi tidak menyimpulkannya dari nama atau kota.</p>
       </div>
-      <div className="flex gap-2 flex-wrap">{['jurnal', 'pengingat', 'doa', 'sesi', 'berita', 'privasi'].map(t => <button key={t} onClick={() => setTab(t)} className={`px-3 py-2 rounded-xl text-sm capitalize ${tab === t ? 'bg-gold text-obsidian font-bold' : 'bg-white/10'}`}>{t === 'sesi' ? 'Sesi Suara' : t}</button>)}</div>
+      <div className="flex gap-2 flex-wrap">{['jurnal', 'pengingat', 'doa', 'sesi', 'berita', 'pemomong', 'privasi'].map(t => <button key={t} onClick={() => setTab(t)} className={`px-3 py-2 rounded-xl text-sm capitalize ${tab === t ? 'bg-gold text-obsidian font-bold' : 'bg-white/10'}`}>{t === 'sesi' ? 'Sesi Suara' : t === 'pemomong' ? 'Pemomong' : t}</button>)}</div>
       {tab === 'jurnal' && (
         <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
           <h3 className="font-serif text-goldlight">📓 Jurnal Pribadi ({info.weton})</h3>
@@ -573,10 +602,11 @@ function Pusat({ profile, setProfile }: any) {
       )}
       {tab === 'sesi' && <ReflectionAudioSession />}
       {tab === 'berita' && <NewsFeed />}
+      {tab === 'pemomong' && <RegionalCompanionSetup preferences={traditionPreferences} onChange={setTraditionPreferences} />}
       {tab === 'privasi' && (
         <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
           <h3 className="font-serif text-goldlight">🔒 Privasi & Kontrol</h3>
-          <p className="text-sm mt-1">Jurnal, pengingat, dan profil demo tersimpan di <b>localStorage perangkat ini</b>. Chat hanya disimpan lintas sesi jika memori lokal di Ruang AI diaktifkan; tanpa itu chat hanya berada di memori browser. Tidak ada jurnal, profil, audio, atau riwayat chat yang dikirim. Saat tab Berita dibuka, aplikasi meminta indeks GDELT publik memakai kata kunci topik tetap; saat riset AI, hanya istilah topik dari pertanyaan faktual dikirim ke Wikipedia/Crossref. Layanan publik tetap menerima koneksi jaringan standar seperti alamat IP.</p>
+          <p className="text-sm mt-1">Jurnal, pengingat, profil opsional, preferensi tradisi, dan tanggal lahir tersimpan di <b>localStorage perangkat ini</b>. Persetujuan penggunaan tanggal lahir untuk hitung weton nonaktif secara default; perhitungan berlangsung lokal setelah opt-in. Chat hanya disimpan lintas sesi jika memori lokal di Ruang AI diaktifkan; tanpa itu chat hanya berada di memori browser. Tidak ada jurnal, profil, tanggal lahir, audio, atau riwayat chat yang dikirim. Saat tab Berita dibuka, aplikasi meminta indeks GDELT publik memakai kata kunci topik tetap; saat riset AI, hanya istilah topik dari pertanyaan faktual dikirim ke Wikipedia/Crossref. Layanan publik tetap menerima koneksi jaringan standar seperti alamat IP.</p>
           <button onClick={() => { Object.keys(localStorage).filter(k => k.startsWith('kn-')).forEach(k => localStorage.removeItem(k)); location.reload() }} className="mt-3 px-4 py-2 rounded-xl bg-rose-900 text-rose-100 text-sm">Hapus Semua Data Lokal</button>
           <p className="text-xs text-ivory/60 mt-2">Produksi: enkripsi, autentikasi, dan basis data aman (lihat README).</p>
         </div>
