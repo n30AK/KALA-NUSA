@@ -26,7 +26,7 @@ npm run typecheck:test
 npm run preview
 ```
 
-Memerlukan Node.js 20+. Tidak ada layanan chat berbayar/hosted yang dipakai; unduhan bobot model opsional memerlukan internet sekali saat pemasangan. **Jangan masukkan data rahasia atau pribadi nyata** ke demo.
+Memerlukan Node.js 20+. Ruang Rukun menggunakan Supabase hosted untuk autentikasi email dan penyimpanan chat teks; belum ada SMTP khusus, lampiran, panggilan, atau enkripsi end-to-end. Unduhan bobot model opsional memerlukan internet sekali saat pemasangan. **Jangan kirim informasi sensitif ke chat.**
 
 ## Dokumentasi spesifikasi dan keputusan
 
@@ -50,7 +50,7 @@ Catatan: angka Hijriah pada PDF untuk 9, 10, 11 Agustus tercetak 6, 6, 8. Nilai 
 
 ## Batas kemampuan / integrasi
 
-- Aplikasi web belum memiliki FastAPI, PostgreSQL yang terpasang, SQLite Android, autentikasi, sinkronisasi, TIME ATLAS penuh atau paket Android native/APK. Artefak DDL/Alembic lokal tersedia tetapi belum dijalankan/divalidasi pada PostgreSQL. PWA dapat dipasang dari browser Android melalui menu browser; itu bukan APK.
+- Aplikasi web belum memiliki FastAPI, backend Android SQLite, atau autentikasi/sinkronisasi akun di luar Ruang Rukun. Chat teks memakai database Supabase hosted; artefak DDL/Alembic domain lokal tetap belum dijalankan/divalidasi pada PostgreSQL mandiri. TIME ATLAS penuh dan paket Android native/APK belum tersedia. PWA dapat dipasang dari browser Android melalui menu browser; itu bukan APK.
 - UI agen sekarang hanya perute aturan lokal; daftar spesialis tidak setara dengan arsitektur 21 agen produksi dalam spesifikasi.
 - Cuaca tetap simulasi. Tab Berita mengambil headline berbahasa Indonesia dari indeks publik GDELT untuk tema budaya, sosial, politik-kewargaan, keamanan komunitas, lingkungan dan kesiapsiagaan; pembaruan berjalan otomatis saat dibuka dan online, maksimal tiap 15 menit. Waktu di kartu adalah waktu deteksi indeks, bukan selalu waktu terbit; baca laman penerbit dan jangan gunakan headline sebagai peringatan atau sumber keputusan keselamatan.
 - Weton, primbon, jodoh dan waktu usaha adalah tradisi budaya, bukan prediksi ilmiah atau penentu nasib.
@@ -60,5 +60,5 @@ Catatan: angka Hijriah pada PDF untuk 9, 10, 11 Agustus tercetak 6, 6, 8. Nilai 
 ## Pemeriksaan saat ini
 
 - `npm run build` lulus; chunk 3D sekitar 857 KB (~232 KB gzip) dan runtime WebLLM lazy-loaded sekitar 6.14 MB (~2.17 MB gzip); warning bundler >500 KB tetap ada. Pembaca PDF.js dimuat terpisah saat kalender dibuka.
-- Pemeriksaan lokal terbaru: `npm run typecheck:test`, `npm test` (19 file / 71 tes), `npm run test:db-contract` (8 kontrak), `npm audit --audit-level=high`, `npm audit --omit=dev --audit-level=high`, `npm run build`, dan `git diff --check` lulus. Build masih memberi peringatan chunk lebih dari 500 KB. Uji jaringan live, Playwright/e2e, lintas perangkat dan audit keamanan menyeluruh belum dilakukan.
+- Pemeriksaan lokal terbaru: `npm run typecheck:test`, `npm test` (20 file / 74 tes), `npm run test:db-contract` (8 kontrak), `npm audit --audit-level=high`, `npm audit --omit=dev --audit-level=high`, `npm run build`, dan `git diff --check` lulus. Build masih memberi peringatan chunk lebih dari 500 KB. Uji jaringan live, Playwright/e2e, lintas perangkat dan audit keamanan menyeluruh belum dilakukan.
 - PGlite telah menguji DDL tanpa pemasangan extension `pgcrypto`, seed idempotent, constraints/FK, dan RLS lintas principal pada role non-owner. Validasi migration online dan acceptance native PostgreSQL 15+ tetap terbuka; begitu pula Playwright/e2e, uji Android, dan benchmark kinerja. Detail/batas klaim ada di laporan Fase 2.
