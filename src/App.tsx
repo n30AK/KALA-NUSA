@@ -19,6 +19,9 @@ import { answerWithLocalAgents, clearLocalLanguageModelCache, isLocalLanguageMod
 import { buildExtractiveResearchReply, formatResearchEvidence, researchOnline, shouldResearchOnline, type OnlineResearchResult } from './lib/onlineResearch'
 import { publicUrl } from './lib/publicUrl'
 import RegionalCompanionSetup from './components/RegionalCompanionSetup'
+import CommunityRooms from './components/CommunityRooms'
+import DeveloperSuggestions from './components/DeveloperSuggestions'
+import DevelopmentSupport from './components/DevelopmentSupport'
 import { DEFAULT_TRADITION_PREFERENCES, normalizeTraditionPreferences, type TraditionPreferences } from './domain/traditionPreferences'
 
 type View = ZoneId
@@ -576,7 +579,7 @@ function Pusat({ profile, setProfile, traditionPreferences, setTraditionPreferen
         </div>
         <p className="text-xs text-ivory/60 mt-1">Pilihan tradisi dibuat sendiri pada tab Pemomong; aplikasi tidak menyimpulkannya dari nama atau kota.</p>
       </div>
-      <div className="flex gap-2 flex-wrap">{['jurnal', 'pengingat', 'doa', 'sesi', 'berita', 'pemomong', 'privasi'].map(t => <button key={t} onClick={() => setTab(t)} className={`px-3 py-2 rounded-xl text-sm capitalize ${tab === t ? 'bg-gold text-obsidian font-bold' : 'bg-white/10'}`}>{t === 'sesi' ? 'Sesi Suara' : t === 'pemomong' ? 'Pemomong' : t}</button>)}</div>
+      <div className="flex gap-2 flex-wrap">{['jurnal', 'pengingat', 'doa', 'sesi', 'berita', 'pemomong', 'ruang', 'saran', 'donasi', 'privasi'].map(t => <button key={t} onClick={() => setTab(t)} className={`px-3 py-2 rounded-xl text-sm capitalize ${tab === t ? 'bg-gold text-obsidian font-bold' : 'bg-white/10'}`}>{t === 'sesi' ? 'Sesi Suara' : t === 'pemomong' ? 'Pemomong' : t === 'ruang' ? 'Ruang Rukun' : t === 'saran' ? 'Saran' : t}</button>)}</div>
       {tab === 'jurnal' && (
         <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
           <h3 className="font-serif text-goldlight">📓 Jurnal Pribadi ({info.weton})</h3>
@@ -603,10 +606,13 @@ function Pusat({ profile, setProfile, traditionPreferences, setTraditionPreferen
       {tab === 'sesi' && <ReflectionAudioSession />}
       {tab === 'berita' && <NewsFeed />}
       {tab === 'pemomong' && <RegionalCompanionSetup preferences={traditionPreferences} onChange={setTraditionPreferences} />}
+      {tab === 'ruang' && <CommunityRooms />}
+      {tab === 'saran' && <DeveloperSuggestions />}
+      {tab === 'donasi' && <DevelopmentSupport />}
       {tab === 'privasi' && (
         <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
           <h3 className="font-serif text-goldlight">🔒 Privasi & Kontrol</h3>
-          <p className="text-sm mt-1">Jurnal, pengingat, profil opsional, preferensi tradisi, dan tanggal lahir tersimpan di <b>localStorage perangkat ini</b>. Persetujuan penggunaan tanggal lahir untuk hitung weton nonaktif secara default; perhitungan berlangsung lokal setelah opt-in. Chat hanya disimpan lintas sesi jika memori lokal di Ruang AI diaktifkan; tanpa itu chat hanya berada di memori browser. Tidak ada jurnal, profil, tanggal lahir, audio, atau riwayat chat yang dikirim. Saat tab Berita dibuka, aplikasi meminta indeks GDELT publik memakai kata kunci topik tetap; saat riset AI, hanya istilah topik dari pertanyaan faktual dikirim ke Wikipedia/Crossref. Layanan publik tetap menerima koneksi jaringan standar seperti alamat IP.</p>
+          <p className="text-sm mt-1">Jurnal, pengingat, profil opsional, preferensi tradisi, tanggal lahir, dan draf saran tersimpan di <b>localStorage perangkat ini</b>. Persetujuan penggunaan tanggal lahir untuk hitung weton nonaktif secara default; perhitungan berlangsung lokal setelah opt-in. Chat hanya disimpan lintas sesi jika memori lokal di Ruang AI diaktifkan; tanpa itu chat hanya berada di memori browser. Tidak ada jurnal, profil, tanggal lahir, audio, atau riwayat chat yang dikirim. Saat tab Berita dibuka, aplikasi meminta indeks GDELT publik memakai kata kunci topik tetap; saat riset AI, hanya istilah topik dari pertanyaan faktual dikirim ke Wikipedia/Crossref. Layanan publik tetap menerima koneksi jaringan standar seperti alamat IP.</p>
           <button onClick={() => { Object.keys(localStorage).filter(k => k.startsWith('kn-')).forEach(k => localStorage.removeItem(k)); location.reload() }} className="mt-3 px-4 py-2 rounded-xl bg-rose-900 text-rose-100 text-sm">Hapus Semua Data Lokal</button>
           <p className="text-xs text-ivory/60 mt-2">Produksi: enkripsi, autentikasi, dan basis data aman (lihat README).</p>
         </div>
