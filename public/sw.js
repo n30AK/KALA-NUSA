@@ -1,11 +1,11 @@
-const CACHE_NAME = 'kala-nusa-offline-v2'
+const CACHE_NAME = 'kala-nusa-offline-v3'
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
   '/app-icon.svg',
-  '/assets/nusantara-panorama.jpg',
-  '/assets/nusantara-panorama-night.jpg',
+  '/assets/nusantara-animasi-panoramic.jpg',
+  '/assets/nusantara-animasi-purnama.jpg',
   '/assets/gerbang.jpg',
   '/assets/observatorium.jpg',
   '/assets/perpustakaan.jpg',

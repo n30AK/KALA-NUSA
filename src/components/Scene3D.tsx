@@ -17,31 +17,27 @@ const ZONES: { id: ZoneId; kind: LandmarkKind; nama: string; pos: [number, numbe
   { id: 'pusat', kind: 'wisdom', nama: 'Pusat Kebijaksanaan', pos: [5, .2, 7], warna: '#F5EFE0', ikon: '🧭' },
 ]
 
-function makeWeatheredStoneTexture() {
+function makeStorybookClayTexture() {
   const canvas = document.createElement('canvas')
   canvas.width = 512
   canvas.height = 512
   const context = canvas.getContext('2d')
   if (!context) return new THREE.Texture()
-  context.fillStyle = '#a99b83'
+  const base = context.createLinearGradient(0, 0, 512, 512)
+  base.addColorStop(0, '#e9d2a7')
+  base.addColorStop(.55, '#d8bd91')
+  base.addColorStop(1, '#c8a77b')
+  context.fillStyle = base
   context.fillRect(0, 0, 512, 512)
   let seed = 36107
   const random = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646 }
-  for (let i = 0; i < 18000; i++) {
-    const shade = Math.floor(75 + random() * 130)
-    const alpha = .025 + random() * .12
-    context.fillStyle = `rgba(${shade},${shade - 4},${shade - 13},${alpha})`
-    const size = .4 + random() * 2.6
-    context.fillRect(random() * 512, random() * 512, size, size)
-  }
-  for (let i = 0; i < 28; i++) {
-    const y = random() * 512
-    context.strokeStyle = `rgba(67,58,45,${.025 + random() * .04})`
-    context.lineWidth = .5 + random() * 1.5
+  // Broad, subtle color patches keep the clay-like surfaces soft instead of photo-weathered.
+  for (let i = 0; i < 42; i++) {
+    const shade = random() > .5 ? '255,244,214' : '111,78,49'
+    context.fillStyle = `rgba(${shade},${.025 + random() * .04})`
     context.beginPath()
-    context.moveTo(0, y)
-    context.bezierCurveTo(160, y - 9 + random() * 18, 350, y - 7 + random() * 14, 512, y - 4 + random() * 8)
-    context.stroke()
+    context.ellipse(random() * 512, random() * 512, 18 + random() * 72, 14 + random() * 54, random() * Math.PI, 0, Math.PI * 2)
+    context.fill()
   }
   const texture = new THREE.CanvasTexture(canvas)
   texture.colorSpace = THREE.SRGBColorSpace
@@ -64,10 +60,10 @@ function makeIslandGeometry() {
   const positions: number[] = []
   const colors: number[] = []
   const indices: number[] = []
-  const sand = new THREE.Color('#a88a5a')
-  const grass = new THREE.Color('#31533d')
-  const highGrass = new THREE.Color('#263d31')
-  const rock = new THREE.Color('#625d50')
+  const sand = new THREE.Color('#f0c879')
+  const grass = new THREE.Color('#4c9254')
+  const highGrass = new THREE.Color('#2e7045')
+  const rock = new THREE.Color('#85705e')
   for (let ring = 0; ring <= rings; ring++) {
     const r = ring / rings
     for (let i = 0; i < segments; i++) {
@@ -103,8 +99,8 @@ function makeIslandGeometry() {
   return geometry
 }
 
-function PhotographicHorizon({ night }: { night: boolean }) {
-  const [day, dusk] = useLoader(THREE.TextureLoader, ['/assets/nusantara-panorama.jpg', '/assets/nusantara-panorama-night.jpg'])
+function StylizedHorizon({ night }: { night: boolean }) {
+  const [day, dusk] = useLoader(THREE.TextureLoader, ['/assets/nusantara-animasi-panoramic.jpg', '/assets/nusantara-animasi-purnama.jpg'])
   const { scene } = useThree()
   useEffect(() => {
     for (const texture of [day, dusk]) {
@@ -130,10 +126,10 @@ function IslandTerrain() {
   useEffect(() => () => geometry.dispose(), [geometry])
   return <>
     <mesh geometry={geometry} castShadow receiveShadow>
-      <meshStandardMaterial vertexColors roughness={.94} metalness={.01} />
+      <meshStandardMaterial vertexColors roughness={.82} metalness={0} />
     </mesh>
     <group position={[0, .03, 0]}>
-      <mesh position={[0, .04, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[15.1, 16.3, 96]} /><meshStandardMaterial color="#c0a477" roughness={1} side={THREE.DoubleSide} /></mesh>
+      <mesh position={[0, .04, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[15.1, 16.3, 96]} /><meshStandardMaterial color="#f4d59a" roughness={.88} side={THREE.DoubleSide} /></mesh>
     </group>
   </>
 }
@@ -181,13 +177,13 @@ function InstancedForest({ lowPower }: { lowPower: boolean }) {
   }, [trees])
   return <>
     <instancedMesh ref={trunk} args={[undefined, undefined, trees.length]} castShadow receiveShadow>
-      <cylinderGeometry args={[.11, .22, 1, 9]} /><meshStandardMaterial color="#594638" roughness={.92} />
+      <cylinderGeometry args={[.11, .22, 1, 9]} /><meshStandardMaterial color="#8b5a3e" roughness={.82} />
     </instancedMesh>
     <instancedMesh ref={canopyLower} args={[undefined, undefined, trees.length]} castShadow receiveShadow>
-      <sphereGeometry args={[1, 16, 12]} /><meshStandardMaterial color="#315b3f" roughness={.88} />
+      <sphereGeometry args={[1, 16, 12]} /><meshStandardMaterial color="#388751" roughness={.82} />
     </instancedMesh>
     <instancedMesh ref={canopyUpper} args={[undefined, undefined, trees.length]} castShadow receiveShadow>
-      <sphereGeometry args={[1, 16, 10]} /><meshStandardMaterial color="#47734c" roughness={.9} />
+      <sphereGeometry args={[1, 16, 10]} /><meshStandardMaterial color="#6aaa58" roughness={.84} />
     </instancedMesh>
   </>
 }
@@ -205,8 +201,8 @@ function SquareRoof({ y, width, color, metal = false }: { y: number; width: numb
 function ZoneStructure({ zone, onClick, lowPower, stoneMap }: { zone: typeof ZONES[number]; onClick: () => void; lowPower: boolean; stoneMap: THREE.Texture }) {
   const group = useRef<THREE.Group>(null)
   const [hover, setHover] = useState(false)
-  const stone = hover ? '#b4a58c' : '#827965'
-  const warmStone = hover ? '#c9b498' : '#9b886d'
+  const stone = hover ? '#f0d5a4' : '#d5bb8d'
+  const warmStone = hover ? '#ffe2a7' : '#edc783'
   const building = useMemo(() => {
     if (zone.kind === 'gate') return <>
       {[[-.95, 1, 0], [.95, 1, 0]].map(([x, y, z], i) => <group key={i} position={[x, y, z]}>
@@ -278,13 +274,13 @@ function StonePath({ from, to }: { from: [number, number, number]; to: [number, 
 
 function World({ onZone, night, lowPower }: { onZone: (zone: ZoneId) => void; night: boolean; lowPower: boolean }) {
   const waterRef = useRef<THREE.Mesh>(null)
-  const stoneMap = useMemo(makeWeatheredStoneTexture, [])
+  const stoneMap = useMemo(makeStorybookClayTexture, [])
   useEffect(() => () => stoneMap.dispose(), [stoneMap])
   useFrame(({ clock }) => {
     if (waterRef.current && !lowPower) waterRef.current.position.y = -.29 + Math.sin(clock.getElapsedTime() * .55) * .018
   })
   return <>
-    <PhotographicHorizon night={night} />
+    <StylizedHorizon night={night} />
     <hemisphereLight args={[night ? '#91a6c9' : '#e5f0e9', night ? '#17231e' : '#675746', night ? .74 : 1.22]} />
     <ambientLight intensity={night ? .22 : .36} />
     <directionalLight castShadow position={night ? [-6, 10, 2] : [-8, 16, 7]} intensity={night ? .75 : 2.5} color={night ? '#b7c4e1' : '#ffe2b2'} shadow-mapSize-width={lowPower ? 512 : 2048} shadow-mapSize-height={lowPower ? 512 : 2048} shadow-camera-left={-22} shadow-camera-right={22} shadow-camera-top={22} shadow-camera-bottom={-22} shadow-bias={-.00018} />
@@ -293,7 +289,7 @@ function World({ onZone, night, lowPower }: { onZone: (zone: ZoneId) => void; ni
     <IslandTerrain />
     <mesh ref={waterRef} position={[0, -.29, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
       <planeGeometry args={[220, 220]} />
-      <meshPhysicalMaterial color="#346b6c" roughness={.19} metalness={.16} clearcoat={1} clearcoatRoughness={.14} envMapIntensity={1.2} />
+      <meshPhysicalMaterial color="#37a9a0" roughness={.3} metalness={.04} clearcoat={.75} clearcoatRoughness={.25} envMapIntensity={1.1} />
     </mesh>
     {ZONES.map(zone => <StonePath key={`path-${zone.id}`} from={[0, 0, 0]} to={zone.pos} />)}
     <InstancedForest lowPower={lowPower} />
@@ -325,8 +321,8 @@ export default function Scene3D({ onZone, night, autoRotate }: { onZone: (zone: 
       <OrbitControls enableDamping dampingFactor={.075} autoRotate={autoRotate && !lowPower} autoRotateSpeed={.28} maxPolarAngle={Math.PI / 2.05} minDistance={7} maxDistance={42} target={[0, 1.25, 0]} />
     </Canvas>
     <div className="pointer-events-none absolute left-3 top-3 rounded-xl border border-white/25 bg-black/50 px-3 py-2 text-[10px] text-white/85 backdrop-blur-md sm:text-xs">
-      <span className="font-semibold tracking-wide text-amber-100">JAGAT NUSANTARA · LINGKUNGAN 3D</span>
-      <span className="mt-0.5 block">Visualisasi artistik AI · bukan rekonstruksi situs arkeologis tertentu</span>
+      <span className="font-semibold tracking-wide text-amber-100">JAGAT NUSANTARA · DUNIA 3D ANIMASI</span>
+      <span className="mt-0.5 block">Visualisasi artistik stilisasi · bukan rekonstruksi situs arkeologis</span>
     </div>
     <button onClick={() => setFailed(true)} className="absolute bottom-2 right-2 rounded-lg border border-white/30 bg-black/70 px-3 py-2 text-xs text-white backdrop-blur">Jika 3D lambat, buka mode 2D</button>
   </div>

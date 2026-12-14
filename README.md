@@ -6,7 +6,7 @@ Ini adalah **prototipe Web lokal** KALA NUSA, bukan implementasi produksi seluru
 
 ## Yang tersedia pada prototipe
 
-- Scene R3F kini memakai panorama 360 bergaya fotografi (siang/malam), pulau/air/vegetasi PBR, pencahayaan dan bayangan, serta enam landmark prosedural dengan label eksplisit visualisasi artistik AI. Ini belum rekonstruksi arkeologis atau dunia budaya 12 wilayah; fallback 2D tetap tersedia.
+- Scene R3F memakai panorama 360 bergaya animasi sinematik (fajar/purnama), pulau/air/vegetasi dengan palet cerah dan permukaan lembut, pencahayaan hangat, bayangan, serta enam landmark prosedural. Arah visualnya orisinal—bukan tiruan karya studio tertentu—dan berlabel visualisasi artistik, bukan rekonstruksi arkeologis atau representasi lengkap 12 wilayah budaya; fallback 2D tetap tersedia.
 - Kalender Masehi 2027 dengan tanggal Hijriah/Jawa, pasaran, agenda dan cuti yang ditranskripsi dari PDF terlampir. Setiap tanggal dapat membuka sumber/halaman terkait. Hijriah di luar 2027 memakai fallback Intl yang diberi label aproksimasi.
 - Perpustakaan Almanak memuat 160 literasi pertanyaan lintas generasi dalam 16 kelompok, dapat dicari/disaring, dan menghubungkan pertanyaan ke panduan Observatorium. Kartu adalah agenda belajar, bukan temuan sejarah; belum ada katalog naskah primer terverifikasi atau kutipan yang dikarang.
 - Observatorium menampilkan penjelasan terkait pertanyaan terpilih, panduan memeriksa tanda sejarah dan indikator masa kini, kalkulator tanggal weton/pasaran dengan provenance, kolom mangsa manual (bukan kalkulasi), langkah mitigasi, dan catatan refleksi musik. Catatan pengamatan lokal berstatus belum diverifikasi; belum ada feed live, dan localStorage bukan secure storage/backup.
