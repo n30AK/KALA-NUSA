@@ -1,0 +1,186 @@
+openapi: 3.1.0
+info:
+  title: KALA NUSA API
+  version: 1.0.0
+  description: >-
+    Kontrak starter untuk backend lokal KALA NUSA. Belum ada server API yang
+    diimplementasikan. Semua klaim pengetahuan wajib membawa sumber dan status;
+    endpoint publik ini bersifat baca-saja pada baseline.
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Backend lokal (rencana; belum tersedia)
+tags:
+  - name: Sistem
+  - name: Kalender
+  - name: Sumber
+  - name: Kronologi
+paths:
+  /health:
+    get:
+      tags: [Sistem]
+      operationId: healthCheck
+      summary: Status backend lokal
+      responses:
+        '200':
+          description: Backend hidup; bukan jaminan dependensi eksternal tersedia.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, mode]
+                properties:
+                  status: { type: string, const: ok }
+                  mode: { type: string, const: local }
+                  database: { type: string, enum: [connected, unavailable, not_configured] }
+  /calendar/systems:
+    get:
+      tags: [Kalender]
+      operationId: listCalendarSystems
+      summary: Daftar sistem kalender yang terdaftar
+      parameters:
+        - in: query
+          name: active_only
+          schema: { type: boolean, default: true }
+      responses:
+        '200':
+          description: Registry kalender dan status validasinya.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/CalendarSystem' }
+  /knowledge/sources:
+    get:
+      tags: [Sumber]
+      operationId: listSources
+      summary: Cari metadata sumber
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string, maxLength: 200 }
+        - in: query
+          name: verification_status
+          schema: { $ref: '#/components/schemas/VerificationStatus' }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - in: query
+          name: cursor
+          schema: { type: string }
+      responses:
+        '200':
+          description: Metadata sumber, bukan isi berlisensi.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Source' }
+                  next_cursor: { type: [string, 'null'] }
+  /history/events:
+    get:
+      tags: [Kronologi]
+      operationId: listEvents
+      summary: Cari entri kronologi bersumber
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string, maxLength: 200 }
+        - in: query
+          name: verification_status
+          schema: { $ref: '#/components/schemas/VerificationStatus' }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - in: query
+          name: cursor
+          schema: { type: string }
+      responses:
+        '200':
+          description: Peristiwa dan relasi tanggal/sumber; rentang tidak dipadatkan menjadi tanggal pasti.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Event' }
+                  next_cursor: { type: [string, 'null'] }
+components:
+  schemas:
+    VerificationStatus:
+      type: string
+      enum: [unreviewed, source_identified, under_review, verified, disputed, superseded, withdrawn]
+    Source:
+      type: object
+      required: [id, title, source_type, verification_status, license_review_status]
+      properties:
+        id: { type: string, format: uuid }
+        source_code: { type: [string, 'null'] }
+        title: { type: string }
+        creators: { type: array, items: { type: string } }
+        institution: { type: [string, 'null'] }
+        publication_date: { type: [string, 'null'], format: date }
+        source_type: { type: string }
+        source_uri: { type: [string, 'null'], format: uri }
+        license_review_status: { type: string, enum: [unknown, review_required, approved, restricted, prohibited] }
+        attribution_requirement: { type: string }
+        verification_status: { $ref: '#/components/schemas/VerificationStatus' }
+    CalendarSystem:
+      type: object
+      required: [code, name, calendar_type, algorithm_version, verification_status]
+      properties:
+        code: { type: string }
+        name: { type: string }
+        region: { type: [string, 'null'] }
+        calendar_type: { type: string }
+        algorithm_version: { type: string }
+        verification_status: { type: string }
+        source_id: { type: [string, 'null'], format: uuid }
+    DateAssertion:
+      type: object
+      description: Bentuk output yang mempertahankan tipe dan ketidakpastian tanggal.
+      required: [date_type, verification_status]
+      properties:
+        date_type:
+          type: string
+          enum: [EXACT_DATE, YEAR, APPROXIMATE_YEAR, DATE_RANGE, MINIMUM_AGE, MAXIMUM_AGE, BEFORE_EVENT, AFTER_EVENT, PERIOD_ONLY, UNKNOWN]
+        calendar_code: { type: [string, 'null'] }
+        era_code: { type: [string, 'null'] }
+        lower_year_astronomical: { type: [integer, 'null'] }
+        upper_year_astronomical: { type: [integer, 'null'] }
+        exact_date: { type: [string, 'null'], format: date }
+        lower_date: { type: [string, 'null'], format: date }
+        upper_date: { type: [string, 'null'], format: date }
+        age_scale: { type: [string, 'null'] }
+        original_date_text: { type: [string, 'null'] }
+        uncertainty_note: { type: [string, 'null'] }
+        verification_status: { $ref: '#/components/schemas/VerificationStatus' }
+    Event:
+      type: object
+      required: [id, title, summary, verification_status]
+      properties:
+        id: { type: string, format: uuid }
+        event_code: { type: [string, 'null'] }
+        title: { type: string }
+        summary: { type: string }
+        verification_status: { $ref: '#/components/schemas/VerificationStatus' }
+        chronology: { oneOf: [{ $ref: '#/components/schemas/DateAssertion' }, { type: 'null' }] }
+        sources:
+          type: array
+          items:
+            type: object
+            required: [source_id, support_type]
+            properties:
+              source_id: { type: string, format: uuid }
+              locator: { type: [string, 'null'] }
+              support_type: { type: string, enum: [supports, partially_supports, contradicts, contextualizes, does_not_address] }
