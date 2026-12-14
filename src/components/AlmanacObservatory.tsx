@@ -88,11 +88,11 @@ export default function AlmanacObservatory({ threadId, observations, onSelectThr
   return (
     <div className="mx-auto max-w-6xl space-y-4 p-4">
       <header className="rounded-2xl border border-gold/30 bg-emerald2 p-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-goldlight">Pengamatan masa kini · terhubung ke sumber</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-goldlight">Catatan pengamatan dan rujukan</p>
         <h2 className="mt-1 font-serif text-2xl text-goldlight">🔭 Observatorium Almanak</h2>
         <p className="mt-2 max-w-3xl text-sm text-ivory/80">
           Catat apa yang diamati, kapan, di mana, dengan metode dan rujukan apa. Hubungan dengan kisah atau kalender lama
-          tetap menjadi pertanyaan sampai bukti yang sesuai ditelaah.
+          tetap menjadi pertanyaan sampai tersedia bukti yang sesuai.
         </p>
       </header>
 
@@ -149,7 +149,7 @@ export default function AlmanacObservatory({ threadId, observations, onSelectThr
               <h3 id="literacy-guide-title" className="mt-1 font-serif text-xl text-ivory">{selectedThread.title}</h3>
               <p className="mt-2 max-w-4xl text-sm text-ivory/80">{selectedThread.question}</p>
             </div>
-            <span className="rounded-full border border-amber-300/30 bg-amber-950/40 px-3 py-1.5 text-[10px] font-semibold text-amber-100">Belum ada kesimpulan terverifikasi</span>
+            <span className="rounded-full border border-amber-300/30 bg-amber-950/40 px-3 py-1.5 text-[10px] font-semibold text-amber-100">Belum cukup bukti untuk menyimpulkan</span>
           </div>
 
           {selectedThread.sourceNotes && selectedThread.sourceNotes.length > 0 && (
@@ -180,7 +180,7 @@ export default function AlmanacObservatory({ threadId, observations, onSelectThr
             <article className="rounded-xl border border-white/10 bg-black/20 p-3">
               <h4 className="text-sm font-bold text-sky-100">1 · Mulai dari sejarah yang dapat dibuktikan</h4>
               <p className="mt-2 text-xs leading-relaxed text-ivory/80">{literacyGuide?.historicalContext ?? 'Cari sumber primer, versi/edisi, halaman atau locator, tanggal, wilayah, dan konteks penutur. Bedakan sumber sezaman, tradisi lisan, kajian akademik, dan tafsir.'}</p>
-              <p className="mt-2 text-[11px] text-amber-100">{selectedThread.sourceNotes?.length ? 'Catatan sumber di bawah memberi konteks awal; keterkaitan dan kesimpulannya tetap perlu ditelaah.' : 'Belum ada peristiwa/sumber spesifik tertaut. Pertanyaan ini tidak mengarang kejadian masa lalu.'}</p>
+              <p className="mt-2 text-[11px] text-amber-100">{selectedThread.sourceNotes?.length ? 'Rujukan di bawah memberi konteks awal; hubungan antar-sumber tetap perlu dicermati.' : 'Belum ada peristiwa atau sumber khusus yang ditautkan ke pertanyaan ini.'}</p>
             </article>
             <article className="rounded-xl border border-white/10 bg-black/20 p-3">
               <h4 className="text-sm font-bold text-sky-100">2 · Gejala dan tanda yang perlu dicari dalam catatan</h4>
@@ -198,7 +198,7 @@ export default function AlmanacObservatory({ threadId, observations, onSelectThr
 
           <article className="rounded-xl border border-violet-300/20 bg-violet-950/20 p-3">
             <h4 className="text-sm font-bold text-violet-100">5 · Catat tanggal dan perhitungan kalender sebagai konteks</h4>
-            <p className="mt-1 text-xs text-ivory/70">Hitung hari/pasaran dari tanggal yang Anda masukkan; gunakan hasil sebagai metadata kronologi, bukan tanda prediktif. Untuk kolomongso/pranata mangsa, masukkan hanya menurut sumber lokal yang menyebut wilayah, istilah, edisi, dan penafsir—aplikasi belum memiliki kalkulator mangsa lintas wilayah.</p>
+            <p className="mt-1 text-xs text-ivory/70">Hitung hari dan pasaran dari tanggal yang Anda masukkan; gunakan hasil sebagai konteks kronologi, bukan tanda prediktif. Untuk kolomongso/pranata mangsa, masukkan hanya menurut sumber lokal yang menyebut wilayah, istilah, edisi, dan penafsir—aplikasi belum memiliki kalkulator mangsa lintas wilayah.</p>
             <p className="mt-1 text-xs text-violet-100/80">{literacyGuide?.calendarContext ?? 'Tanggal perlu dicocokkan dengan kalender sumber dan zona waktu. Weton adalah kerangka budaya, bukan penyebab atau prediksi peristiwa.'}</p>
             <div className="mt-3 grid gap-3 md:grid-cols-2">
               <label className="text-xs text-ivory/75">Tanggal historis (jika didukung sumber)
@@ -225,7 +225,7 @@ export default function AlmanacObservatory({ threadId, observations, onSelectThr
               ].map(({ info, label }) => (
                 <div key={label} className="rounded-lg bg-black/30 p-3 text-xs text-ivory/80">
                   <b className="text-violet-100">{label}</b>
-                  {info ? <><p className="mt-1">{formatID(info.date)} · {info.weton} · neptu {info.neptuHari}+{info.neptuPasaran}={info.neptuTotal}</p><p>Hijriah: {info.hijri} · Jawa: {info.jawaCalendar ?? 'tidak tersedia dari PDF untuk tanggal ini'}</p><p className="mt-1 text-[10px] text-ivory/55">{info.provenance}</p></> : <p className="mt-1">Pilih tanggal untuk menampilkan hasil beserta provenance.</p>}
+                  {info ? <><p className="mt-1">{formatID(info.date)} · {info.weton} · neptu {info.neptuHari}+{info.neptuPasaran}={info.neptuTotal}</p><p>Hijriah: {info.hijri} · Jawa: {info.jawaCalendar ?? 'tidak tersedia dari dokumen untuk tanggal ini'}</p><p className="mt-1 text-[10px] text-ivory/55">{info.provenance}</p></> : <p className="mt-1">Pilih tanggal untuk melihat hasil dan sumber acuannya.</p>}
                 </div>
               ))}
             </div>
@@ -286,9 +286,9 @@ export default function AlmanacObservatory({ threadId, observations, onSelectThr
             </div>
             <button type="button" disabled={observations.length === 0} onClick={() => exportObservations(observations)} className="rounded-lg border border-gold/40 px-3 py-2 text-xs text-goldlight disabled:opacity-40">Ekspor JSON</button>
           </div>
-          <p className="rounded-lg border border-amber-300/20 bg-amber-950/25 p-2 text-[11px] text-amber-100/80">Tersimpan di localStorage perangkat ini; bukan penyimpanan aman, backup, atau sinkronisasi. Jangan masukkan data pribadi sensitif. Ekspor berkala jika catatan ingin dipertahankan.</p>
+          <p className="rounded-lg border border-amber-300/20 bg-amber-950/25 p-2 text-[11px] text-amber-100/80">Tersimpan di browser pada perangkat ini; bukan penyimpanan aman, cadangan, atau sinkronisasi. Jangan masukkan data pribadi sensitif. Ekspor berkala jika catatan ingin dipertahankan.</p>
           {linkedObservations.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-white/15 p-4 text-sm text-ivory/60">Belum ada catatan. Catatan baru akan bertanda “belum diverifikasi” sampai sumber dan metodenya ditinjau.</p>
+            <p className="rounded-xl border border-dashed border-white/15 p-4 text-sm text-ivory/60">Belum ada catatan. Catatan yang Anda tambahkan belum diperiksa secara independen.</p>
           ) : (
             <ul className="max-h-[560px] space-y-2 overflow-y-auto">
               {linkedObservations.map(item => (

@@ -74,3 +74,31 @@ export async function fetchRelatedNews(fetcher: FetchLike = fetch): Promise<News
 
 export const NEWS_REFRESH_INTERVAL_MS = 15 * 60 * 1000
 export const NEWS_INDEX_SOURCE_URL = 'https://www.gdeltproject.org/'
+export const NEWS_CACHE_KEY = 'kn-news-feed-cache-v1'
+const NEWS_CACHE_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000
+
+export function readCachedNews(now = Date.now()): NewsFeedResult | null {
+  try {
+    const value: unknown = JSON.parse(localStorage.getItem(NEWS_CACHE_KEY) ?? 'null')
+    if (!value || typeof value !== 'object') return null
+    const cached = value as Partial<NewsFeedResult>
+    const fetchedAt = typeof cached.fetchedAt === 'string' ? new Date(cached.fetchedAt) : null
+    if (cached.source !== 'GDELT' || !fetchedAt || Number.isNaN(fetchedAt.valueOf()) || now - fetchedAt.valueOf() > NEWS_CACHE_MAX_AGE_MS || !Array.isArray(cached.articles)) return null
+    const articles = cached.articles.flatMap(article => {
+      if (!article || typeof article !== 'object') return []
+      const item = article as unknown as Record<string, unknown>
+      if (typeof item.url !== 'string' || typeof item.title !== 'string' || typeof item.seenAt !== 'string') return []
+      try {
+        const url = new URL(item.url)
+        const seenAt = new Date(item.seenAt)
+        if (url.protocol !== 'https:' || url.username || url.password || !item.title.trim() || Number.isNaN(seenAt.valueOf())) return []
+        return [{ title: item.title.slice(0, 300), url: url.href, domain: typeof item.domain === 'string' ? item.domain.slice(0, 120) : url.hostname, seenAt: seenAt.toISOString(), language: typeof item.language === 'string' ? item.language.slice(0, 40) : 'Indonesian' }]
+      } catch { return [] }
+    }).slice(0, MAX_ARTICLES)
+    return { articles, fetchedAt: fetchedAt.toISOString(), source: 'GDELT' }
+  } catch { return null }
+}
+
+export function saveCachedNews(feed: NewsFeedResult) {
+  try { localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify(feed)) } catch { /* cache is optional */ }
+}

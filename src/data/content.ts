@@ -1,4 +1,4 @@
-// Konten prototipe — semua dilabeli jenisnya. Teks naskah kuno adalah PLACEHOLDER ORISINAL.
+// Jenis bahan ditandai agar konteks dan batas informasi jelas.
 export type LabelJenis = 'Tradisi' | 'Sejarah' | 'Riset Akademik' | 'Bukti Empiris' | 'Data Real-time' | 'Simulasi'
 
 export const WISDOM = [
@@ -11,18 +11,18 @@ export const WISDOM = [
 ]
 
 export const MANUSKRIP = [
-  { id: 'mjp-01', judul: 'Lontar Majapahit — Placeholder', asal: 'Jawa Timur', era: 'Majapahit', jenis: 'Tradisi' as LabelJenis, ringkasan: 'Konten placeholder orisinal. Teks asli berlisensi tidak tersedia di prototipe ini.', isi: 'Ini adalah teks placeholder yang ditulis khusus untuk prototipe KALA NUSA. Bukan kutipan naskah asli. Di produksi, ganti dengan transkripsi berlisensi dan sitasi arsip.', status: 'Placeholder orisinal' },
-  { id: 'bugis-01', judul: 'Sureq Bugis — Placeholder', asal: 'Sulawesi Selatan', era: 'Bugis', jenis: 'Tradisi' as LabelJenis, ringkasan: 'Placeholder orisinal tentang tradisi tulis Bugis.', isi: 'Placeholder orisinal. Tradisi sureq Bugis dikenal sebagai aksara daerah Sulawesi Selatan. Prototipe ini tidak mengklaim transkripsi asli.', status: 'Placeholder orisinal' },
-  { id: 'batak-01', judul: 'Pustaha Batak — Placeholder', asal: 'Sumatera Utara', era: 'Batak', jenis: 'Tradisi' as LabelJenis, ringkasan: 'Placeholder orisinal tentang pustaha.', isi: 'Placeholder orisinal. Pustaha adalah naskah Batak pada bahan kulit kayu. Prototipe ini tidak mengklaim isi asli.', status: 'Placeholder orisinal' },
-  { id: 'bali-01', judul: 'Lontar Bali — Placeholder', asal: 'Bali', era: 'Bali', jenis: 'Tradisi' as LabelJenis, ringkasan: 'Placeholder orisinal tentang lontar Bali.', isi: 'Placeholder orisinal. Lontar Bali ditulis pada daun lontar. Prototipe ini tidak mengklaim transkripsi asli.', status: 'Placeholder orisinal' },
-  { id: 'minang-01', judul: 'Tambo Minangkabau — Placeholder', asal: 'Sumatera Barat', era: 'Minangkabau', jenis: 'Sejarah' as LabelJenis, ringkasan: 'Placeholder orisinal tentang tambo.', isi: 'Placeholder orisinal. Tambo adalah catatan sejarah Minangkabau. Prototipe ini tidak mengklaim isi asli.', status: 'Placeholder orisinal' },
-  { id: 'jawa-01', judul: 'Babad Jawa — Placeholder', asal: 'Jawa Tengah', era: 'Mataram', jenis: 'Sejarah' as LabelJenis, ringkasan: 'Placeholder orisinal tentang babad.', isi: 'Placeholder orisinal. Babad adalah kronik Jawa. Prototipe ini tidak mengklaim isi asli.', status: 'Placeholder orisinal' },
-]
+  { id: 'mjp-01', judul: 'Pengantar naskah dari Jawa Timur', asal: 'Jawa Timur', era: 'Majapahit', jenis: 'Sejarah' as LabelJenis, ringkasan: 'Pengantar umum; bukan deskripsi satu naskah tertentu.', isi: 'Keterangan ini tidak memuat transkripsi naskah. Untuk membaca naskah tertentu, rujuk edisi atau katalog arsip yang mencantumkan identitas dan lokasi koleksinya.', status: 'Pengantar umum · tanpa transkripsi' },
+  { id: 'bugis-01', judul: 'Pengantar tradisi tulis Bugis', asal: 'Sulawesi Selatan', era: 'Bugis', jenis: 'Sejarah' as LabelJenis, ringkasan: 'Pengantar umum tentang tradisi tulis Bugis.', isi: 'Catatan ini bukan transkripsi sureq tertentu. Ragam bahasa, aksara, dan isi naskah perlu dibaca menurut sumber serta komunitas yang terkait.', status: 'Pengantar umum · tanpa transkripsi' },
+  { id: 'batak-01', judul: 'Pengantar pustaha Batak', asal: 'Sumatera Utara', era: 'Batak', jenis: 'Sejarah' as LabelJenis, ringkasan: 'Pengantar umum; bukan uraian satu pustaha tertentu.', isi: 'Catatan ini tidak memuat isi atau transkripsi pustaha tertentu. Rujuk katalog dan edisi yang menyebut koleksi, konteks, serta penuturnya.', status: 'Pengantar umum · tanpa transkripsi' },
+  { id: 'bali-01', judul: 'Pengantar tradisi lontar Bali', asal: 'Bali', era: 'Bali', jenis: 'Sejarah' as LabelJenis, ringkasan: 'Pengantar umum tentang tradisi lontar Bali.', isi: 'Catatan ini bukan deskripsi atau transkripsi lontar tertentu. Identitas, isi, dan tafsir perlu merujuk pada naskah atau katalog yang jelas.', status: 'Pengantar umum · tanpa transkripsi' },
+  { id: 'minang-01', judul: 'Pengantar tambo Minangkabau', asal: 'Sumatera Barat', era: 'Minangkabau', jenis: 'Sejarah' as LabelJenis, ringkasan: 'Pengantar umum tentang tradisi tambo Minangkabau.', isi: 'Catatan ini tidak menyajikan isi tambo tertentu. Versi dan penutur dapat berbeda; rujuk sumber yang mencantumkan edisi serta konteksnya.', status: 'Pengantar umum · tanpa transkripsi' },
+  { id: 'jawa-01', judul: 'Pengantar babad Jawa', asal: 'Jawa Tengah', era: 'Mataram', jenis: 'Sejarah' as LabelJenis, ringkasan: 'Pengantar umum tentang tradisi penulisan babad Jawa.', isi: 'Catatan ini bukan isi atau transkripsi babad tertentu. Baca setiap versi dengan memperhatikan edisi, penutur, tujuan, dan konteks sejarahnya.', status: 'Pengantar umum · tanpa transkripsi' },
+  ]
 
 export const BERITA_SIMULASI = [
-  { judul: 'Prototipe: Cuaca cerah di Jawa Timur (SIMULASI)', sumber: 'Simulasi BMKG — bukan data live', waktu: 'Simulasi', jenis: 'Simulasi' as LabelJenis, isi: 'Data ini simulasi untuk prototipe. Di produksi, hubungkan ke API BMKG resmi.' },
-  { judul: 'Prototipe: Literasi digital Nusantara naik (SIMULASI)', sumber: 'Simulasi redaksi — bukan berita terverifikasi', waktu: 'Simulasi', jenis: 'Simulasi' as LabelJenis, isi: 'Bukan berita terverifikasi. Jangan dikutip sebagai fakta.' },
-  { judul: 'Prototipe: Festival budaya 2027 (SIMULASI)', sumber: 'Simulasi redaksi — bukan berita terverifikasi', waktu: 'Simulasi', jenis: 'Simulasi' as LabelJenis, isi: 'Bukan berita terverifikasi. Jangan dikutip sebagai fakta.' },
+  { judul: 'Contoh kondisi cuaca di Jawa Timur', sumber: 'Data simulasi · bukan prakiraan BMKG', waktu: 'Simulasi', jenis: 'Simulasi' as LabelJenis, isi: 'Contoh ini bukan pengamatan terkini atau informasi keselamatan.' },
+  { judul: 'Contoh topik literasi digital', sumber: 'Contoh simulasi · bukan berita', waktu: 'Simulasi', jenis: 'Simulasi' as LabelJenis, isi: 'Contoh editorial; jangan diperlakukan sebagai peristiwa nyata.' },
+  { judul: 'Contoh agenda budaya', sumber: 'Contoh simulasi · bukan berita', waktu: 'Simulasi', jenis: 'Simulasi' as LabelJenis, isi: 'Contoh editorial; periksa sumber penyelenggara untuk informasi acara.' },
 ]
 
 export const CUACA_SIMULASI = [
@@ -49,8 +49,8 @@ export const AGENTS = [
   { id: 'bisnis', nama: 'Agen Waktu Bisnis', peran: 'Perencanaan tanggal usaha' },
   { id: 'spiritual', nama: 'Agen Refleksi Spiritual', peran: 'Doa & refleksi' },
   { id: 'astronomi', nama: 'Agen Astronomi', peran: 'Langit & kalender langit' },
-  { id: 'bmkg', nama: 'Agen Cuaca BMKG', peran: 'Cuaca (simulasi)' },
-  { id: 'berita', nama: 'Agen Berita & Geopolitik', peran: 'Berita terverifikasi' },
+  { id: 'bmkg', nama: 'Cuaca contoh', peran: 'Data simulasi, bukan prakiraan resmi' },
+  { id: 'berita', nama: 'Agen berita', peran: 'Judul dari indeks, perlu dibaca di penerbit' },
   { id: 'riset', nama: 'Agen Riset Akademik', peran: 'Riset & sitasi' },
   { id: 'empiris', nama: 'Agen Evaluasi Empiris', peran: 'Bukti & evaluasi' },
 ]

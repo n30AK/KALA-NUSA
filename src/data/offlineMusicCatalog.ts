@@ -45,7 +45,7 @@ export const OFFLINE_MUSIC_CATALOG: OfflineMusicTrack[] = [
   track('suling-hening', 'Suling Sintetis · Hening', 'Suling-inspired breathy tones', 'flute', 'Nada lembut bervibrato ringan; seluruhnya osilator sintetis.', 'hening, napas', 54, 4, 220, [0, 2, 3, 1, 4, 3, 2, 0]),
   track('suling-sawah', 'Suling Sintetis · Sawah', 'Suling-inspired breathy tones', 'flute', 'Melodi pelan dengan register menengah dan sela sunyi.', 'alami, teduh', 60, 4, 196, [1, 3, 4, 2, 0, 2, 3, 1]),
   track('kecapi-riak', 'Kecapi Sintetis · Riak', 'Kecapi-inspired plucked strings', 'pluck', 'Petikan sintetis berpola berulang dengan peluruhan lembut.', 'mengalir, teduh', 64, 3, 220, [0, 3, 2, 4, 1, 2, 0, 3]),
-  track('kendang-lembut', 'Kendang Sintetis · Lembut', 'Kendang-inspired soft pulses', 'drum', 'Denyut membran sintetis yang jarang, tanpa rekaman perkusi.', 'grounding, pelan', 48, 4, 146.8, [0, 2, 0, 3, 1, 0, 2, 4]),
+  track('kendang-lembut', 'Kendang Sintetis · Lembut', 'Kendang-inspired soft pulses', 'drum', 'Denyut membran sintetis yang jarang, tanpa rekaman perkusi.', 'membumi, pelan', 48, 4, 146.8, [0, 2, 0, 3, 1, 0, 2, 4]),
   track('angklung-angin', 'Bambu Sintetis · Angin', 'Angklung-inspired bamboo tones', 'bamboo', 'Nada bambu dan desis lembut hasil sintesis digital.', 'ringan, lapang', 62, 4, 246.9, [0, 2, 4, 3, 1, 2, 0, 4]),
   track('sasando-laut', 'Sasando Sintetis · Laut', 'Sasando-inspired plucked strings', 'pluck', 'Petikan berlapis yang meniru karakter senar secara sintetis.', 'pesisir, luas', 56, 3, 185, [0, 1, 3, 4, 2, 3, 1, 0]),
   track('talempong-fajar', 'Talempong Sintetis · Fajar', 'Talempong-inspired bell tones', 'bell', 'Motif lonceng sintetis dalam pola bergantian.', 'jernih, pagi', 66, 4, 207.65, [0, 4, 2, 1, 3, 2, 4, 0]),

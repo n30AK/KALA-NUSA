@@ -38,8 +38,8 @@ export default function RegionalCompanionSetup({ preferences, onChange }: Region
   ).length
   const statusText = status === 'awaiting-reviewed-sources'
     ? reviewedSourceCount > 0
-      ? `${reviewedSourceCount} sumber tertelaah cocok dengan pilihan ini. Agenda 12 bulan belum aktif sampai susunan materi dan jadwal editorial ditinjau.`
-      : 'Preferensi tersimpan. Belum ada paket sumber tertelaah yang cocok; belum ada ramalan atau tafsir personal yang ditayangkan.'
+      ? `${reviewedSourceCount} rujukan cocok dengan pilihan ini. Panduan tradisi personal 12 bulan belum tersedia.`
+      : 'Preferensi tersimpan. Belum ada rujukan yang sesuai untuk pilihan ini; tidak ada ramalan atau tafsir personal yang ditampilkan.'
     : {
         'choose-region': 'Pilih tradisi atau wilayah yang ingin Anda jelajahi. Aplikasi tidak menebak pilihan dari kota, nama, atau tanggal lahir.',
         'choose-material': 'Pilih jenis bahan yang Anda minati; pilihan ini belum berarti bahan tersebut sudah tersedia atau terverifikasi.',
@@ -149,11 +149,11 @@ export default function RegionalCompanionSetup({ preferences, onChange }: Region
           onChange={event => onChange({ ...preferences, includeTraditionalInterpretations: event.target.checked })}
           className="mt-0.5 accent-amber-400"
         />
-        <span>Jika kelak ada sumber yang sudah ditinjau, saya ingin melihat tafsir atau ramalan tradisional dengan label “menurut sumber/tradisi”, bukan sebagai kepastian tentang diri saya.</span>
+        <span>Bila tersedia, saya ingin membaca tafsir atau ramalan tradisional dengan label “menurut sumber/tradisi”, bukan sebagai kepastian tentang diri saya.</span>
       </label>
 
       <div className="rounded-xl border border-amber-300/20 bg-black/25 p-3" role="status" aria-live="polite">
-        <p className="text-sm font-semibold text-amber-100">Rencana pemomong 12 bulan · belum aktif</p>
+        <p className="text-sm font-semibold text-amber-100">Ketersediaan bacaan pilihan</p>
         <p className="mt-1 text-xs text-ivory/75">{statusText}</p>
         {selectedRegions.length > 0 && preferences.materials.length > 0 && (
           <p className="mt-2 text-[11px] text-ivory/55">Pilihan tersimpan: {selectedRegions.join(', ')} · {preferences.materials.join(', ')}{preferences.otherRegion ? ` · ${preferences.otherRegion}` : ''}</p>

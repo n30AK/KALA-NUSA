@@ -21,7 +21,7 @@ import { publicUrl } from './lib/publicUrl'
 import RegionalCompanionSetup from './components/RegionalCompanionSetup'
 import CommunityRooms from './components/CommunityRooms'
 import DeveloperSuggestions from './components/DeveloperSuggestions'
-import DevelopmentSupport from './components/DevelopmentSupport'
+import LungTinampi from './components/LungTinampi'
 import { DEFAULT_TRADITION_PREFERENCES, normalizeTraditionPreferences, type TraditionPreferences } from './domain/traditionPreferences'
 
 type View = ZoneId
@@ -130,7 +130,7 @@ function AppContent() {
         <div className="flex items-center gap-2">
           <span className="text-2xl">🛕</span>
           <div>
-            <div className="flex items-center gap-2"><div className="font-serif text-goldlight leading-none">KALA NUSA</div><span aria-label="Status produk: prototipe, belum dinyatakan siap komersial" className="rounded-full border border-amber-300/30 px-1.5 py-0.5 text-[8px] font-bold tracking-wide text-amber-100">PROTOTIPE</span></div>
+            <div className="font-serif text-goldlight leading-none">KALA NUSA</div>
             <div className="text-[10px] text-ivory/60">Membaca Waktu, Memahami Kehidupan</div>
           </div>
         </div>
@@ -148,10 +148,10 @@ function AppContent() {
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
           <div className="bg-emerald2 border border-gold/40 rounded-2xl max-w-md w-full p-6">
             <h2 className="font-serif text-2xl text-goldlight mb-2">Selamat Datang di KALA NUSA</h2>
-            <p className="text-sm text-ivory/80 mb-3">Jelajahi dunia 3D Nusantara: kalender 2027 lengkap (Masehi, Hijriah, pasaran, weton), naskah leluhur, observatorium, dan AI Companion berbahasa Indonesia.</p>
+            <p className="text-sm text-ivory/80 mb-3">Jelajahi dunia 3D Nusantara, kalender 2027, topik lintas generasi, observatorium, dan pendamping AI berbahasa Indonesia.</p>
             <ul className="text-sm space-y-1 mb-4 text-ivory/80">
               <li>• Seret untuk memutar kamera 3D; ketuk candi untuk berpindah zona.</li>
-              <li>• Semua keyakinan dilabeli: Tradisi / Sejarah / Riset / Bukti / Simulasi.</li>
+              <li>• Bahan diberi konteks seperti Tradisi, Sejarah, Riset, Bukti, atau Simulasi.</li>
               <li>• Data inti tetap lokal; simpan riwayat chat hanya jika Anda mengaktifkan memori.</li>
             </ul>
             <label className="text-xs block mb-1">Nama Anda</label>
@@ -185,7 +185,7 @@ function AppContent() {
           />
         )}
         {view === 'ai' && <AICompanion voiceOut={voiceOut} setVoiceOut={setVoiceOut} />}
-        {view === 'pusat' && <Pusat profile={profile} setProfile={setProfile} traditionPreferences={traditionPreferences} setTraditionPreferences={setTraditionPreferences} />}
+        {view === 'pusat' && <Pusat profile={profile} setProfile={setProfile} traditionPreferences={traditionPreferences} setTraditionPreferences={setTraditionPreferences} onOpenLibrary={() => { setView('perpustakaan'); window.scrollTo({ top: 0, behavior: 'smooth' }) }} />}
       </main>
 
       {/* Nav mobile */}
@@ -413,11 +413,11 @@ function AICompanion({ voiceOut, setVoiceOut }: any) {
           })
           r = {
             agen: result.agentIds[0] ?? 'orchestrator',
-            agenNama: result.agentNames.join(' + '),
+            agenNama: result.agentIds[0] === 'orchestrator' ? 'Pendamping Kala' : result.agentNames[0],
             jenis: onlineResearch ? 'Riset Akademik' : 'Model Lokal',
             kepercayaan: result.sourceStatus,
             teks: result.text,
-            sumber: onlineResearch ? `${result.modelName} · ${result.stageSummary} · ringkasan ensiklopedia dan metadata bibliografis; belum verifikasi full-text` : `${result.modelName} · ${result.stageSummary}; jawaban model belum diverifikasi`,
+            sumber: onlineResearch ? 'Jawaban model lokal · memakai ringkasan ensiklopedia; isi lengkap publikasi belum diperiksa' : 'Jawaban model lokal · belum diperiksa terhadap sumber eksternal',
             waktu: new Date().toLocaleTimeString('id-ID'),
             references: onlineResearch?.references,
             researchTimestamp: onlineResearch?.searchedAt,
@@ -430,7 +430,7 @@ function AICompanion({ voiceOut, setVoiceOut }: any) {
             jenis: 'Riset Akademik',
             kepercayaan: 'Ringkasan ensiklopedia sekunder · orientasi awal, belum diverifikasi',
             teks: buildExtractiveResearchReply(onlineResearch),
-            sumber: 'Pencarian otomatis Wikipedia Indonesia/Inggris dan metadata Crossref; hanya istilah topik dari pertanyaan ini yang dikirim, bukan riwayat/profil.',
+            sumber: 'Rujukan dari Wikipedia Indonesia/Inggris dan indeks publikasi Crossref. Pencarian mengirim istilah topik saja, bukan riwayat atau profil.',
             waktu: new Date().toLocaleTimeString('id-ID'),
             references: onlineResearch.references,
             researchTimestamp: onlineResearch.searchedAt,
@@ -448,7 +448,7 @@ function AICompanion({ voiceOut, setVoiceOut }: any) {
         setMsgs(prev => [...prev, { role: 'ai', ...r, contextNote }])
         if (voiceOut) speakID(r.teks, true, voiceURI, voiceRate)
       } catch (error) {
-        const detail = error instanceof Error ? error.message : 'kesalahan runtime'
+        const detail = error instanceof Error ? error.message : 'kesalahan tak terduga'
         setMsgs(prev => [...prev, { role: 'ai', agenNama: 'Status model lokal', jenis: 'Simulasi', waktu: 'Sekarang', kepercayaan: 'Tidak ada jawaban model', sumber: 'Periksa cache, memori perangkat, dan dukungan WebGPU', teks: `Model lokal gagal menjawab (${detail}). Muat ulang paket atau pilih model nonaktif untuk memakai aturan lokal.` }])
       } finally {
         setTyping(false)
@@ -460,11 +460,11 @@ function AICompanion({ voiceOut, setVoiceOut }: any) {
   return (
     <div className="p-4 max-w-6xl mx-auto space-y-4">
       <h2 className="font-serif text-2xl text-goldlight">✨ Ruang AI Companion</h2>
-      <p className="rounded-xl border border-amber-300/30 bg-amber-950/40 p-3 text-sm text-amber-100">{modelReady ? 'Model bahasa lokal aktif: penalaran dan sintesis berjalan di perangkat; pertanyaan faktual baru ditelusuri otomatis ke ringkasan ensiklopedia dan metadata bibliografis publik saat tersedia. Cuaca dan peringatan resmi belum terhubung; headline indeks berita tersedia di Pusat Kendali → Berita dan bukan verifikasi resmi.' : 'Tanpa model, companion tetap mencari otomatis ringkasan ensiklopedia dan metadata publikasi untuk pertanyaan pengetahuan yang sesuai, lalu menampilkan sumbernya. Hanya istilah topik yang diekstrak dari pertanyaan yang dikirim—bukan riwayat chat, profil, atau audio. Hasil adalah titik awal sekunder, bukan verifikasi final.'}</p>
+      <p className="rounded-xl border border-amber-300/30 bg-amber-950/40 p-3 text-sm text-amber-100">{modelReady ? 'Model bahasa lokal aktif di perangkat. Untuk pertanyaan faktual, aplikasi dapat menampilkan rujukan ensiklopedia dan indeks publikasi. Cuaca dan peringatan resmi tidak tersedia di sini; judul berita di Pusat Kendali → Berita belum diperiksa sebagai fakta.' : 'Tanpa model lokal, pendamping tetap dapat mencari rujukan ensiklopedia dan indeks publikasi untuk pertanyaan pengetahuan tertentu. Hanya istilah topik dari pertanyaan yang dikirim; riwayat percakapan, profil, dan audio tidak disertakan. Rujukan sekunder adalah titik awal, bukan pengganti pemeriksaan sumber.'}</p>
       <p className="rounded-xl border border-rose-300/20 bg-rose-950/25 p-3 text-xs text-rose-100">AI ini bukan layanan medis, hukum, keuangan, psikologi, keamanan atau darurat. Jangan gunakan jawaban untuk diagnosis, keputusan profesional, atau tindakan keselamatan; verifikasi ke tenaga ahli dan lembaga resmi yang relevan. Dalam keadaan darurat, hubungi layanan darurat setempat.</p>
       <section className="rounded-xl border border-sky-300/20 bg-sky-950/25 p-3">
         <h3 className="text-sm font-semibold text-sky-100">Memori percakapan berkelanjutan · perangkat ini saja</h3>
-        <label className="mt-2 flex cursor-pointer items-start gap-2 text-xs text-ivory/80"><input type="checkbox" checked={memoryEnabled} onChange={event => setConversationMemory(event.target.checked)} className="mt-0.5 accent-amber-400" /><span><b>Izinkan memori percakapan berkelanjutan</b> (opsional). Jika aktif, hingga 100 pesan terakhir disimpan di perangkat dan dimuat lagi saat AI Companion dibuka pada sesi berikutnya. Konteks percakapan terbaru dapat membantu jawaban lanjutan; model lokal memakai paling banyak 14 pesan ringkas terakhir. Riwayat dan profil tidak dikirim ke pencarian; saat riset otomatis, hanya istilah topik yang diekstrak dari pertanyaan faktual dikirim ke Wikipedia/Crossref. Tab Berita meminta indeks GDELT dengan kata kunci topik tetap, bukan data chat/profil/lokasi/audio. Matikan untuk menghapus salinan tersimpan.</span></label>
+        <label className="mt-2 flex cursor-pointer items-start gap-2 text-xs text-ivory/80"><input type="checkbox" checked={memoryEnabled} onChange={event => setConversationMemory(event.target.checked)} className="mt-0.5 accent-amber-400" /><span><b>Izinkan memori percakapan berkelanjutan</b> (opsional). Jika aktif, hingga 100 pesan terakhir disimpan di perangkat dan dimuat lagi saat AI Companion dibuka pada sesi berikutnya. Konteks percakapan terbaru dapat membantu jawaban lanjutan. Riwayat dan profil tidak dikirim ke pencarian; saat riset otomatis, hanya istilah topik yang diekstrak dari pertanyaan faktual dikirim ke Wikipedia/Crossref. Tab Berita meminta indeks GDELT dengan kata kunci topik tetap, bukan data chat/profil/lokasi/audio. Matikan untuk menghapus salinan tersimpan.</span></label>
         <p className="mt-2 text-[10px] text-amber-100/75">Status: {memoryEnabled ? `aktif · ${Math.min(msgs.length, 100)} dari maksimum 100 pesan disimpan lokal` : 'nonaktif · percakapan sesi ini hanya berada di memori sementara browser'}. Audio mentah tidak direkam. Ini penyimpanan lokal biasa, bukan brankas terenkripsi; jangan simpan rahasia/data sensitif.</p>
         <button type="button" onClick={() => { setConversationMemory(false); setMsgs(INITIAL_CHAT) }} className="mt-2 rounded-lg border border-rose-300/30 px-3 py-1.5 text-xs text-rose-100">Hapus memori & riwayat tersimpan</button>
       </section>
@@ -473,9 +473,9 @@ function AICompanion({ voiceOut, setVoiceOut }: any) {
         <div>
           <h3 id="local-model-title" className="text-sm font-bold text-violet-100">🧠 Paket model bahasa lokal · unduhan per perangkat</h3>
           <p className="mt-1 text-xs text-ivory/75">{LOCAL_MODEL.name}. Inferensi berjalan di browser menggunakan WebGPU; setelah paket tersimpan di cache perangkat, pertanyaan dapat diproses offline. Unduhan hanya dimulai setelah tombol ditekan dan konfirmasi lisensi dicentang.</p>
-          <p className="mt-1 text-[10px] text-amber-100/85">Ukuran storage sasaran: {LOCAL_MODEL.storageEstimate}. {LOCAL_MODEL.gpuEstimate}. Perlu jaringan pada pemasangan pertama untuk mengambil weights/model runtime dari sumber upstream. Cache model berlaku per browser/perangkat dan tidak disinkronkan. Ketersediaan WebGPU dan kinerja Android/PC berbeda-beda; dukungan lintas perangkat belum disertifikasi.</p>
+          <p className="mt-1 text-[10px] text-amber-100/85">Perkiraan ruang penyimpanan model: {LOCAL_MODEL.storageEstimate}. Pemasangan pertama memerlukan internet untuk mengunduh berkas model. Berkas disimpan di browser perangkat ini dan tidak disinkronkan. Ketersediaan WebGPU dan kinerja berbeda-beda menurut perangkat.</p>
           <a href={LOCAL_MODEL.modelCard} target="_self" rel="noopener noreferrer" referrerPolicy="no-referrer" className="mt-2 inline-block text-xs text-sky-200 underline focus:outline-none focus:ring-2 focus:ring-gold">Buka halaman model dan ketentuan/lisensi ↗</a>
-          <p className="mt-1 text-[10px] text-ivory/60">Runtime WebLLM npm berlisensi Apache-2.0; lisensi dan syarat model/weights harus diperiksa terpisah pada model card. Model tidak disalin ke repo/installer web, tidak dikirim ke server KALA NUSA, dan dapat dihapus dari cache perangkat.</p>
+          <p className="mt-1 text-[10px] text-ivory/60">Komponen pemutar model memakai lisensi Apache-2.0; ketentuan modelnya berbeda dan dapat dibaca pada halaman model. Berkas model tidak dikirim ke server KALA NUSA dan dapat dihapus dari perangkat ini.</p>
         </div>
         <label className="flex items-start gap-2 text-xs text-ivory/80"><input type="checkbox" checked={modelLicenseAcknowledged} onChange={event => setModelLicenseAcknowledged(event.target.checked)} className="mt-0.5 accent-violet-300" /><span>Saya sudah meninjau model card, syarat penggunaan, dan menyetujui unduhan opsional ke cache perangkat ini.</span></label>
         <div className="flex flex-wrap gap-2">
@@ -485,31 +485,22 @@ function AICompanion({ voiceOut, setVoiceOut }: any) {
         </div>
         <p role="status" aria-live="polite" className="text-xs text-violet-100">Status: {modelReady ? 'model aktif untuk sesi ini' : modelCacheStatus === 'cached' ? 'cache model ditemukan; muat untuk mengaktifkan' : modelCacheStatus === 'missing' ? 'belum diunduh pada perangkat ini' : 'belum diperiksa'} · {modelProgress}</p>
         {modelError && <p role="alert" className="rounded-lg border border-rose-300/30 bg-rose-950/30 p-2 text-xs text-rose-100">{modelError}</p>}
-        <p className="text-[10px] text-amber-100/75">Model general-purpose dapat berhalusinasi dan tidak mencari web sendiri; aplikasi mencoba retrieval Wikipedia terbatas untuk pertanyaan faktual umum. Sintesis model tetap draf, dan retrieval ini bukan sumber resmi untuk keputusan medis, hukum, finansial, cuaca, atau darurat.</p>
+        <p className="text-[10px] text-amber-100/75">Model serbaguna dapat keliru dan tidak menelusuri web sendiri. Aplikasi dapat mencari rujukan Wikipedia untuk pertanyaan faktual umum; rujukan ini bukan sumber resmi untuk keputusan medis, hukum, keuangan, cuaca, atau keadaan darurat.</p>
       </section>
       <details className="rounded-xl border border-sky-300/20 bg-sky-950/25 p-3">
-        <summary className="cursor-pointer font-semibold text-sky-100">21 spesialis + ORCHESTRATOR · satu model lokal, peran sesuai prompt</summary>
-        <p className="mt-2 text-xs text-amber-100">{modelReady ? 'Peran spesialis dapat dipanggil bergiliran oleh model WebGPU lokal sesuai routing. Ini bukan 21 model berbeda; semuanya berbagi weights yang sama dan sumber lokal yang tersedia.' : 'Daftar ini adalah kontrak spesialis; runtime multi-agen model baru aktif setelah paket lokal dimuat. Mode tanpa paket tetap hanya routing deterministik.'} Retrieval online terbatas pada ringkasan artikel Wikipedia dan metadata Crossref bertaut, bukan scraping web luas atau data resmi real-time.</p>
+        <summary className="cursor-pointer font-semibold text-sky-100">Topik yang dapat dibahas</summary>
+        <p className="mt-2 text-xs text-amber-100">Pilih fokus untuk membantu mengarahkan jawaban. Model lokal yang sama menangani beragam topik; jawaban bukan pengganti tenaga ahli. Rujukan daring terbatas pada ringkasan Wikipedia dan indeks publikasi, bukan sumber resmi atau data real-time.</p>
         <div className="mt-3 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
           {AGENT_SPECIFICATIONS.map(agent => (
             <article key={agent.id} className="rounded-xl border border-white/10 bg-black/20 p-3">
-              <div className="flex items-center justify-between gap-2"><div><h3 className="text-xs font-bold text-goldlight">{agent.name}</h3><code className="text-[9px] text-white/45">{agent.id}</code></div><span className={`rounded-full px-2 py-1 text-[9px] ${modelReady ? 'bg-emerald-900 text-emerald-100' : 'bg-slate-700 text-slate-100'}`}>{modelReady ? 'Peran lokal' : 'Spesifikasi'}</span></div>
+              <h3 className="text-xs font-bold text-goldlight">{agent.name}</h3>
               <p className="mt-1 text-[11px] text-ivory/80">{agent.scope}</p>
-              <p className="mt-2 text-[10px] text-sky-100/80"><b>Sumber diizinkan:</b> {agent.allowedSources.join('; ')}</p>
-              <p className="mt-1 text-[10px] text-ivory/60"><b>Metode:</b> {agent.method}</p>
-              <p className="mt-1 text-[10px] text-amber-100/80"><b>Batas:</b> {agent.limitations.join(' ')}</p>
-              <details className="mt-2 text-[10px] text-ivory/70">
-                <summary className="cursor-pointer">Input/output dan evaluasi</summary>
-                <p className="mt-1"><b>Input:</b> {agent.inputs.join('; ')}</p>
-                <p className="mt-1"><b>Output:</b> {agent.outputs.join('; ')}</p>
-                <p className="mt-1"><b>Rencana uji:</b> {agent.evaluationPlan.join('; ')}</p>
-              </details>
-              <p className="mt-1 text-[9px] text-white/45">Prompt {agent.promptVersion} · model: {modelReady ? LOCAL_MODEL.id : agent.modelVersion}</p>
+              <p className="mt-2 text-[10px] text-amber-100/80"><b>Batas jawaban:</b> {agent.limitations.join(' ')}</p>
             </article>
           ))}
         </div>
       </details>
-      <div className="rounded-xl border border-white/10 bg-white/5 p-3"><div className="mb-2 text-sm font-semibold text-goldlight">Pilih peran spesialis {modelReady ? '· runtime lokal aktif' : '· tersedia setelah paket model dimuat'}</div><div className="flex gap-2 flex-wrap">{AGENT_SPECIFICATIONS.map(agent => <button key={agent.id} onClick={() => setAgenAktif(agent.id)} className={`px-2.5 py-1.5 rounded-full text-[11px] ${agenAktif === agent.id ? 'bg-gold text-obsidian font-bold' : 'bg-white/10'}`} title={agent.scope}>{agent.name}</button>)}</div></div>
+      <div className="rounded-xl border border-white/10 bg-white/5 p-3"><div className="mb-2 text-sm font-semibold text-goldlight">Pilih fokus percakapan</div><div className="flex gap-2 flex-wrap">{AGENT_SPECIFICATIONS.map(agent => <button key={agent.id} onClick={() => setAgenAktif(agent.id)} className={`px-2.5 py-1.5 rounded-full text-[11px] ${agenAktif === agent.id ? 'bg-gold text-obsidian font-bold' : 'bg-white/10'}`} title={agent.scope}>{agent.name}</button>)}</div></div>
       <div className="bg-white/5 border border-white/10 rounded-2xl p-3 space-y-3 max-h-[420px] overflow-y-auto">
         {msgs.map((m: any, i: number) => (
           <div key={i} className={`rounded-2xl p-3 ${m.role === 'user' ? 'bg-gold text-obsidian ml-8' : 'bg-emerald2 border border-gold/20 mr-8'}`}>
@@ -558,7 +549,7 @@ function AICompanion({ voiceOut, setVoiceOut }: any) {
   )
 }
 
-function Pusat({ profile, setProfile, traditionPreferences, setTraditionPreferences }: any) {
+function Pusat({ profile, setProfile, traditionPreferences, setTraditionPreferences, onOpenLibrary }: any) {
   const [journal, setJournal] = useLocal<any[]>('kn-journal', [])
   const [reminders, setReminders] = useLocal<any[]>('kn-reminders', [])
   const [jText, setJText] = useState('')
@@ -579,7 +570,7 @@ function Pusat({ profile, setProfile, traditionPreferences, setTraditionPreferen
         </div>
         <p className="text-xs text-ivory/60 mt-1">Pilihan tradisi dibuat sendiri pada tab Pemomong; aplikasi tidak menyimpulkannya dari nama atau kota.</p>
       </div>
-      <div className="flex gap-2 flex-wrap">{['jurnal', 'pengingat', 'doa', 'sesi', 'berita', 'pemomong', 'ruang', 'saran', 'donasi', 'privasi'].map(t => <button key={t} onClick={() => setTab(t)} className={`px-3 py-2 rounded-xl text-sm capitalize ${tab === t ? 'bg-gold text-obsidian font-bold' : 'bg-white/10'}`}>{t === 'sesi' ? 'Sesi Suara' : t === 'pemomong' ? 'Pemomong' : t === 'ruang' ? 'Ruang Rukun' : t === 'saran' ? 'Saran' : t}</button>)}</div>
+      <div className="flex gap-2 flex-wrap">{['jurnal', 'pengingat', 'doa', 'sesi', 'berita', 'pemomong', 'ruang', 'saran', 'lung-tinampi', 'privasi'].map(t => <button key={t} onClick={() => setTab(t)} className={`px-3 py-2 rounded-xl text-sm capitalize ${tab === t ? 'bg-gold text-obsidian font-bold' : 'bg-white/10'}`}>{t === 'sesi' ? 'Sesi Suara' : t === 'pemomong' ? 'Pemomong' : t === 'ruang' ? 'Ruang Rukun' : t === 'saran' ? 'Saran' : t === 'lung-tinampi' ? 'Lung Tinampi' : t}</button>)}</div>
       {tab === 'jurnal' && (
         <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
           <h3 className="font-serif text-goldlight">📓 Jurnal Pribadi ({info.weton})</h3>
@@ -606,15 +597,15 @@ function Pusat({ profile, setProfile, traditionPreferences, setTraditionPreferen
       {tab === 'sesi' && <ReflectionAudioSession />}
       {tab === 'berita' && <NewsFeed />}
       {tab === 'pemomong' && <RegionalCompanionSetup preferences={traditionPreferences} onChange={setTraditionPreferences} />}
-      {tab === 'ruang' && <CommunityRooms />}
+      {tab === 'ruang' && <CommunityRooms onOpenLibrary={onOpenLibrary} />}
       {tab === 'saran' && <DeveloperSuggestions />}
-      {tab === 'donasi' && <DevelopmentSupport />}
+      {tab === 'lung-tinampi' && <LungTinampi />}
       {tab === 'privasi' && (
         <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
           <h3 className="font-serif text-goldlight">🔒 Privasi & Kontrol</h3>
-          <p className="text-sm mt-1">Jurnal, pengingat, profil opsional, preferensi tradisi, tanggal lahir, dan draf saran tersimpan di <b>localStorage perangkat ini</b>. Persetujuan penggunaan tanggal lahir untuk hitung weton nonaktif secara default; perhitungan berlangsung lokal setelah opt-in. Chat hanya disimpan lintas sesi jika memori lokal di Ruang AI diaktifkan; tanpa itu chat hanya berada di memori browser. Tidak ada jurnal, profil, tanggal lahir, audio, atau riwayat chat yang dikirim. Saat tab Berita dibuka, aplikasi meminta indeks GDELT publik memakai kata kunci topik tetap; saat riset AI, hanya istilah topik dari pertanyaan faktual dikirim ke Wikipedia/Crossref. Layanan publik tetap menerima koneksi jaringan standar seperti alamat IP.</p>
+          <p className="text-sm mt-1">Jurnal, pengingat, profil opsional, pilihan tradisi, tanggal lahir, saran, dan judul berita tersimpan di penyimpanan browser pada perangkat ini. Judul berita publik disimpan untuk dibaca kembali saat koneksi terputus; cache dianggap kedaluwarsa setelah 14 hari. Tanggal lahir hanya dipakai untuk menghitung weton jika Anda menyetujuinya; hitungan berlangsung di perangkat. Chat disimpan lintas sesi hanya jika memori lokal di Ruang AI diaktifkan; jika tidak, chat hanya berada sementara di browser. Jurnal, profil, tanggal lahir, audio, dan riwayat chat tidak dikirim. Tab Berita meminta indeks GDELT publik dengan kata kunci topik tetap; pencarian AI mengirim istilah topik dari pertanyaan faktual ke Wikipedia/Crossref. Layanan publik tetap menerima data koneksi standar, seperti alamat IP.</p>
           <button onClick={() => { Object.keys(localStorage).filter(k => k.startsWith('kn-')).forEach(k => localStorage.removeItem(k)); location.reload() }} className="mt-3 px-4 py-2 rounded-xl bg-rose-900 text-rose-100 text-sm">Hapus Semua Data Lokal</button>
-          <p className="text-xs text-ivory/60 mt-2">Produksi: enkripsi, autentikasi, dan basis data aman (lihat README).</p>
+          <p className="text-xs text-ivory/60 mt-2">Data lokal ini tidak dienkripsi oleh aplikasi. Jangan simpan informasi rahasia atau sangat sensitif.</p>
         </div>
       )}
     </div>

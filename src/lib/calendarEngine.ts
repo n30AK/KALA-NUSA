@@ -59,8 +59,8 @@ export function getDayInfo(d: Date): DayInfo {
     jawaCalendar, agenda: sourceDay?.agenda ?? [], calendarPage: sourceDay?.halaman ?? null,
     isWeekend: d.getDay() === 0 || d.getDay() === 6,
     provenance: sourceDay
-      ? `Transkripsi PDF kalender terlampir (halaman ${sourceDay.halaman}); pasaran sesuai label pada PDF.`
-      : 'Pasaran dihitung dari jangkar 17-08-1945 (Jumat Legi). Hijriah Intl islamic adalah aproksimasi.'
+      ? `Sumber: Kalender 2027 terlampir, halaman ${sourceDay.halaman}; pasaran mengikuti keterangan pada dokumen.`
+      : 'Pasaran dihitung dengan acuan 17 Agustus 1945 (Jumat Legi). Tanggal Hijriah merupakan perkiraan kalender pada perangkat.'
   }
 }
 
@@ -106,5 +106,5 @@ export function nilaiHariBisnis(d: Date) {
   return { ...info, skor, label: skor >= 3 ? 'Baik (tradisi)' : skor >= 1 ? 'Cukup (tradisi)' : 'Kurang (tradisi)', catatan: 'Penilaian tradisi primbon, bukan jaminan hasil usaha.' }
 }
 
-export const PROVENANCE_KALENDER = `Sumber: ${PDF_KALENDER_PROVENANCE.judul}, file ${PDF_KALENDER_PROVENANCE.file} (${PDF_KALENDER_PROVENANCE.jumlahHalaman} halaman; metadata ${PDF_KALENDER_PROVENANCE.metadataCreator}, ${PDF_KALENDER_PROVENANCE.metadataTanggal}); footer ${PDF_KALENDER_PROVENANCE.footer}. Nilai kalender 2027 ditranskripsi dari lampiran pengguna, bukan API live.`
+export const PROVENANCE_KALENDER = `Sumber kalender 2027: ${PDF_KALENDER_PROVENANCE.judul}, diterbitkan oleh ${PDF_KALENDER_PROVENANCE.footer}. Tanggal dan keterangan mengikuti dokumen sumber; kalender ini dibaca dari berkas yang tersedia di aplikasi.`
 export const CATATAN_KALENDER = PDF_KALENDER_NOTES

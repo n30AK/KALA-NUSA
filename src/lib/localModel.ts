@@ -91,7 +91,7 @@ export async function answerWithLocalAgents(
 
   for (const agent of specialistSpecs) {
     if (!agent) continue
-    options.onStage?.(`Agen ${agent.name} sedang menganalisis di perangkat…`)
+    options.onStage?.('Menyusun jawaban di perangkat…')
     const response = await engine.chat.completions.create({
       messages: [
         {
@@ -117,7 +117,7 @@ export async function answerWithLocalAgents(
 
   if (specialistAnswers.length === 1) {
     const only = specialistAnswers[0]
-    if (only.id === 'orchestrator') options.onStage?.('ORCHESTRATOR menjawab pertanyaan umum dari pengetahuan bawaan model…')
+    if (only.id === 'orchestrator') options.onStage?.('Menyusun jawaban di perangkat…')
     const response = await engine.chat.completions.create({
       messages: [
         {
@@ -138,11 +138,11 @@ export async function answerWithLocalAgents(
       agentNames: only.id === 'orchestrator' ? ['ORCHESTRATOR'] : [only.name, 'ORCHESTRATOR'],
       stageSummary: only.id === 'orchestrator' ? 'Jawaban umum model lokal' : 'Tinjauan satu spesialis lalu dirangkum ORCHESTRATOR',
       modelName: LOCAL_MODEL.name,
-      sourceStatus: options.hasOnlineResearch ? 'Draf model lokal memakai ringkasan sumber online sekunder; belum diverifikasi.' : 'Jawaban model lokal belum diverifikasi; tidak ada sumber online yang tersedia.',
+      sourceStatus: options.hasOnlineResearch ? 'Jawaban AI memakai ringkasan sumber sekunder; belum diperiksa terhadap sumber lengkap.' : 'Jawaban AI belum diperiksa terhadap sumber eksternal.'
     }
   }
 
-  options.onStage?.('ORCHESTRATOR menggabungkan tinjauan spesialis lokal…')
+  options.onStage?.('Menyusun jawaban di perangkat…')
   const report = specialistAnswers.map(answer => `${answer.name} (${answer.id}):\n${answer.text}`).join('\n\n')
   const final = await engine.chat.completions.create({
     messages: [
@@ -161,6 +161,6 @@ export async function answerWithLocalAgents(
     agentNames: [...specialistAnswers.map(item => item.name), 'ORCHESTRATOR'],
     stageSummary: `${specialistAnswers.length} spesialis + ORCHESTRATOR, seluruh inferensi lokal`,
     modelName: LOCAL_MODEL.name,
-    sourceStatus: options.hasOnlineResearch ? 'Draf model lokal memakai ringkasan sumber online sekunder; belum diverifikasi.' : 'Draf model lokal belum diverifikasi; tidak ada sumber online yang tersedia.',
+    sourceStatus: options.hasOnlineResearch ? 'Jawaban AI memakai ringkasan sumber sekunder; belum diperiksa terhadap sumber lengkap.' : 'Jawaban AI belum diperiksa terhadap sumber eksternal.'
   }
 }

@@ -13,6 +13,9 @@ export const OFFLINE_MUSIC = OFFLINE_MUSIC_CATALOG
 
 export default function ReflectionAudioSession() {
   const [bandId, setBandId] = useState<ReflectionBandId>('alpha')
+  const [binauralEnabled, setBinauralEnabled] = useState(false)
+  const [musicVolume, setMusicVolume] = useState(0.8)
+  const [binauralVolume, setBinauralVolume] = useState(0.25)
   const [minutes, setMinutes] = useState(3)
   const [trackUrl, setTrackUrl] = useState<string | null>(null)
   const [trackName, setTrackName] = useState('')
@@ -82,35 +85,47 @@ export default function ReflectionAudioSession() {
   const startSession = async () => {
     if (playing) return
     setError('')
-    if (!window.AudioContext) {
-      setError('Peramban ini tidak mendukung Web Audio untuk komposisi bawaan. Anda masih dapat memutar berkas audio pilihan dengan kontrol pemutar di bawah.')
+    const needsWebAudio = !trackUrl || binauralEnabled
+    if (needsWebAudio && !window.AudioContext) {
+      setError(trackUrl ? 'Nada binaural tidak didukung peramban ini. Matikan pilihan nada stereo atau gunakan peramban lain.' : 'Komposisi perpustakaan memerlukan Web Audio yang tidak tersedia. Pilih berkas audio sendiri atau gunakan peramban lain.')
       return
     }
     try {
-      const context = new AudioContext()
-      contextRef.current = context
-      const master = context.createGain()
-      master.gain.value = 0.3
-      master.connect(context.destination)
-      musicRef.current = playProceduralTrack(context, master, selectedOfflineTrack, minutes * 60)
+      if (needsWebAudio) {
+        const context = new AudioContext()
+        contextRef.current = context
+        await context.resume()
 
-      // Optional binaural-style tones: an audio signal, not a measurement or reproduction of brain waves.
-      for (const [frequency, panValue] of [[220, -1], [220 + selectedBand.beatHz, 1]] as const) {
-        const oscillator = context.createOscillator()
-        const channelGain = context.createGain()
-        const pan = context.createStereoPanner()
-        oscillator.type = 'sine'
-        oscillator.frequency.value = frequency
-        channelGain.gain.value = 0.035
-        pan.pan.value = panValue
-        oscillator.connect(channelGain).connect(pan).connect(master)
-        oscillator.start()
-        oscillatorsRef.current.push(oscillator)
+        if (!trackUrl) {
+          const musicBus = context.createGain()
+          musicBus.gain.value = musicVolume
+          musicBus.connect(context.destination)
+          musicRef.current = playProceduralTrack(context, musicBus, selectedOfflineTrack, minutes * 60)
+        }
+
+        if (binauralEnabled) {
+          // The tone bus is independently adjustable and mixed below the music by default.
+          const binauralBus = context.createGain()
+          binauralBus.gain.value = binauralVolume
+          binauralBus.connect(context.destination)
+          for (const [frequency, panValue] of [[220, -1], [220 + selectedBand.beatHz, 1]] as const) {
+            const oscillator = context.createOscillator()
+            const channelGain = context.createGain()
+            const pan = context.createStereoPanner()
+            oscillator.type = 'sine'
+            oscillator.frequency.value = frequency
+            channelGain.gain.value = 0.1
+            pan.pan.value = panValue
+            oscillator.connect(channelGain).connect(pan).connect(binauralBus)
+            oscillator.start()
+            oscillatorsRef.current.push(oscillator)
+          }
+        }
       }
 
-      await context.resume()
       if (trackUrl && audioRef.current) {
         audioRef.current.loop = true
+        audioRef.current.volume = musicVolume
         await audioRef.current.play()
       }
       const duration = minutes * 60
@@ -135,40 +150,51 @@ export default function ReflectionAudioSession() {
         <p className="mt-1 text-xs text-ivory/70">{displayedDate} · sesi tidak dimulai otomatis.</p>
       </header>
 
+      <label className="block text-xs text-ivory/75">Volume musik · {Math.round(musicVolume * 100)}%
+        <input type="range" min="0.2" max="1" step="0.05" value={musicVolume} onChange={event => setMusicVolume(Number(event.target.value))} disabled={playing} className="mt-1 block w-full accent-amber-300 disabled:opacity-50" />
+      </label>
+      <label className="flex items-start gap-2 text-xs text-ivory/75">
+        <input type="checkbox" checked={binauralEnabled} onChange={event => setBinauralEnabled(event.target.checked)} disabled={playing} className="mt-0.5 accent-indigo-300" />
+        <span>Tambahkan nada stereo binaural (opsional). Volume musik dan nada diatur terpisah.</span>
+      </label>
+      {binauralEnabled && <label className="block text-xs text-ivory/75">Volume nada stereo · {Math.round(binauralVolume * 100)}%
+        <input type="range" min="0.05" max="0.5" step="0.05" value={binauralVolume} onChange={event => setBinauralVolume(Number(event.target.value))} disabled={playing} className="mt-1 block w-full accent-indigo-300 disabled:opacity-50" />
+      </label>}
       <div className="grid gap-3 md:grid-cols-2">
-        <label className="text-xs text-ivory/75">Pilih nada selisih binaural
+        {binauralEnabled && <label className="text-xs text-ivory/75">Pilihan selisih nada
           <select value={bandId} onChange={event => setBandId(event.target.value as ReflectionBandId)} disabled={playing} className="mt-1 block w-full rounded-lg border border-white/20 bg-black/40 px-3 py-2 text-sm text-ivory disabled:opacity-50">
-            {REFLECTION_BANDS.map(item => <option key={item.id} value={item.id}>{item.name} · {item.range} · pilihan {item.beatHz} Hz</option>)}
+            {REFLECTION_BANDS.map(item => <option key={item.id} value={item.id}>{item.name} · {item.range} · {item.beatHz} Hz</option>)}
           </select>
-        </label>
-        <label className="text-xs text-ivory/75">Durasi sesi (minimal 3 menit)
+        </label>}
+        <label className="text-xs text-ivory/75">Durasi sesi
           <select value={minutes} onChange={event => setMinutes(Number(event.target.value))} disabled={playing} className="mt-1 block w-full rounded-lg border border-white/20 bg-black/40 px-3 py-2 text-sm text-ivory disabled:opacity-50">
             {[3, 5, 10, 15].map(value => <option key={value} value={value}>{value} menit</option>)}
           </select>
         </label>
       </div>
-      <p className="text-xs text-ivory/70">Nada demo: 220 Hz pada kanal kiri dan {220 + selectedBand.beatHz} Hz pada kanal kanan; selisih {selectedBand.beatHz} Hz. {selectedBand.use}</p>
+      {binauralEnabled && <p className="text-xs text-ivory/70">Nada stereo: 220 Hz di kiri dan {220 + selectedBand.beatHz} Hz di kanan (selisih {selectedBand.beatHz} Hz). {selectedBand.use}</p>}
 
       <div className="rounded-xl border border-white/10 bg-black/20 p-3">
         <label className="block text-sm font-semibold text-ivory">🎼 25 komposisi instrumental sintetis · tersedia offline</label>
-        <p className="mt-1 text-xs text-ivory/60">Setiap komposisi menghasilkan sekurang-kurangnya 3 menit audio sintesis melalui Web Audio, tanpa berkas streaming, sampel rekaman pihak ketiga, atau unduhan. Pilih komposisi dan mulai sesi; motifnya berlanjut selama durasi sesi. Nuansa instrumen adalah interpretasi bunyi, bukan rekaman budaya autentik.</p>
+        <p className="mt-1 text-xs text-ivory/60">Pilih komposisi untuk mendengar melodi sintetis berlapis selama sesi. Audio dibuat di perangkat; nada binaural tambahan tidak aktif kecuali Anda memilihnya. Nama instrumen hanya menggambarkan inspirasi bunyi, bukan rekaman atau pertunjukan tradisional autentik.</p>
         <label className="mt-3 block text-xs text-ivory/75">Perpustakaan lokal · {OFFLINE_MUSIC.length} pilihan
           <select value={offlineTrackId} onChange={event => { stopSession(); setTrackUrl(null); setTrackName(''); setOfflineTrackId(event.target.value) }} disabled={playing} className="mt-1 block w-full rounded-lg border border-white/20 bg-black/40 px-3 py-2 text-sm text-ivory disabled:opacity-50">
-            {OFFLINE_MUSIC.map(track => <option key={track.id} value={track.id}>{track.title} · {Math.floor(track.durationSeconds / 60)} menit minimum · {track.instrumentFamily}</option>)}
+            {OFFLINE_MUSIC.map(track => <option key={track.id} value={track.id}>{track.title} · {Math.floor(track.durationSeconds / 60)} menit · bunyi sintetis</option>)}
           </select>
         </label>
-        <p className="mt-2 text-xs text-sky-100">{selectedOfflineTrack.description} Nuansa: {selectedOfflineTrack.mood}. Tempo: {selectedOfflineTrack.bpm} BPM.</p>
-        <p className="mt-1 text-[10px] text-amber-100/80">Catatan hak: komposisi dihasilkan langsung oleh osilator Web Audio tanpa rekaman pihak ketiga. Status lisensi/distribusi tetap perlu ditetapkan pemilik proyek sebelum rilis publik; jangan dilabeli karya tradisional autentik atau “bebas hak” tanpa review.</p>
+        {!trackUrl && <p className="mt-2 text-xs text-sky-100">{selectedOfflineTrack.description} Nuansa: {selectedOfflineTrack.mood}. Tempo: {selectedOfflineTrack.bpm} BPM.</p>}
+        {trackUrl && <p className="mt-2 text-xs text-sky-100">Berkas pilihan Anda menggantikan komposisi perpustakaan selama sesi.</p>}
+        <p className="mt-1 text-[10px] text-amber-100/80">Komposisi ini dibuat secara sintetis, bukan rekaman instrumen tradisional. Nuansa bunyi tidak mewakili satu tradisi tertentu dan bukan klaim bebas hak.</p>
         <label className="mt-3 block text-xs text-ivory/75">Atau pilih musik sendiri dari perangkat (opsional)
           <input type="file" accept="audio/*" onChange={chooseTrack} disabled={playing} className="mt-1 block w-full text-xs text-ivory file:mr-3 file:rounded-lg file:border-0 file:bg-white/15 file:px-3 file:py-2 file:text-ivory disabled:opacity-50" />
         </label>
-        {trackUrl && <p className="mt-2 break-all text-xs text-sky-100">File lokal pilihan Anda: {trackName} · diputar lokal dan tidak diunggah/disimpan aplikasi.</p>}
+        {trackUrl && <p className="mt-2 break-all text-xs text-sky-100">Musik pilihan Anda: {trackName} · diputar dari perangkat ini, tidak diunggah atau disimpan oleh aplikasi.</p>}
         {trackUrl && <audio ref={audioRef} src={trackUrl} controls preload="metadata" className="mt-2 w-full" />}
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
         {!playing ? <button type="button" onClick={() => void startSession()} className="rounded-xl bg-gold px-4 py-2.5 text-sm font-bold text-obsidian">Mulai sesi {minutes} menit</button> : <button type="button" onClick={stopSession} className="rounded-xl bg-rose-800 px-4 py-2.5 text-sm font-bold text-white">Hentikan sesi</button>}
-        <span role="status" aria-live="polite" className="text-sm text-ivory/80">{playing ? `Sesi berlangsung · ${mm}:${ss} tersisa` : 'Sesi berhenti'}</span>
+        <span role="status" aria-live="polite" className="text-sm text-ivory/80">{playing ? `Memutar ${trackUrl ? trackName : selectedOfflineTrack.title}${binauralEnabled ? ' + nada stereo' : ''} · ${mm}:${ss} tersisa` : 'Sesi berhenti'}</span>
       </div>
       {error && <p role="alert" className="rounded-lg border border-rose-300/30 bg-rose-950/40 p-2 text-xs text-rose-100">{error}</p>}
 

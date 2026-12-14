@@ -374,7 +374,7 @@ export default function Scene3D({ onZone, night, autoRotate }: { onZone: (zone: 
     </Canvas>
     <div className="pointer-events-none absolute left-3 top-3 rounded-xl border border-white/25 bg-black/50 px-3 py-2 text-[10px] text-white/85 backdrop-blur-md sm:text-xs">
       <span className="font-semibold tracking-wide text-amber-100">JAGAT NUSANTARA · DUNIA 3D FOTOREALISTIK</span>
-      <span className="mt-0.5 block">Visualisasi artistik prosedural · bukan rekonstruksi arkeologis terverifikasi</span>
+      <span className="mt-0.5 block">Gambaran artistik · bukan rekonstruksi arkeologis</span>
     </div>
     <button onClick={() => setFailed(true)} className="absolute bottom-2 right-2 rounded-lg border border-white/30 bg-black/70 px-3 py-2 text-xs text-white backdrop-blur">Jika 3D lambat, buka mode 2D</button>
   </div>

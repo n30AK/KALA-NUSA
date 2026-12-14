@@ -34,7 +34,7 @@ describe('kalender 2027 bersumber PDF', () => {
     expect(info.neptuTotal).toBe(13)
     expect(info.hijriSource).toContain('Kalender terlampir')
     expect(info.calendarPage).toBe(2)
-    expect(info.provenance).toContain('Transkripsi PDF kalender terlampir')
+    expect(info.provenance).toContain('Sumber: Kalender 2027 terlampir, halaman 2')
   })
 
   it('mempertahankan anomali Hijriah PDF 9–11 Agustus tanpa koreksi diam-diam', () => {
@@ -49,7 +49,7 @@ describe('kalender 2027 bersumber PDF', () => {
     expect(anchor.weton).toBe('Jumat Legi')
     expect(anchor.jawaCalendar).toBeNull()
     expect(anchor.hijriSource).toBe('Aproksimasi Intl islamic')
-    expect(anchor.provenance).toContain('jangkar 17-08-1945')
+    expect(anchor.provenance).toContain('17 Agustus 1945 (Jumat Legi)')
   })
 
   it('menghitung neptu terbuka dan menandai hasil primbon sebagai tradisi', () => {

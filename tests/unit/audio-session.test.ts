@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { OFFLINE_MUSIC_CATALOG, OFFLINE_MUSIC_DURATION_SECONDS } from '../../src/data/offlineMusicCatalog'
 import { REFLECTION_BANDS } from '../../src/components/ReflectionAudioSession'
 
@@ -22,6 +22,46 @@ describe('sesi audio refleksi', () => {
       expect(track.licenseStatus).toBe('project_distribution_review_required')
       expect(track.timbre).toBeTruthy()
       expect(track.description.length).toBeGreaterThan(10)
+    }
+  })
+
+  it('menghasilkan not-nota musik berlapis dan menjadwalkan melodi saat sesi berlangsung', async () => {
+    const { playProceduralTrack } = await import('../../src/lib/proceduralMusic')
+    vi.useFakeTimers()
+    try {
+      for (const track of OFFLINE_MUSIC_CATALOG) {
+        const oscillators: Array<{ start: ReturnType<typeof vi.fn>; stop: ReturnType<typeof vi.fn> }> = []
+        const gains: Array<{ value: number; setValueAtTime: ReturnType<typeof vi.fn>; exponentialRampToValueAtTime: ReturnType<typeof vi.fn>; setTargetAtTime: ReturnType<typeof vi.fn> }> = []
+        const connectable = () => ({ connect: (target: unknown) => target, disconnect: vi.fn() })
+        const context = {
+          currentTime: 0,
+          destination: {},
+          createGain: () => {
+            const gain = { value: 0, setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn(), setTargetAtTime: vi.fn() }
+            gains.push(gain)
+            return { ...connectable(), gain }
+          },
+          createBiquadFilter: () => ({ ...connectable(), type: 'lowpass', frequency: { value: 0 } }),
+          createOscillator: () => {
+            const oscillator = { ...connectable(), type: 'sine', frequency: { setValueAtTime: vi.fn(), setTargetAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() }, start: vi.fn(), stop: vi.fn(), onended: null as (() => void) | null }
+            oscillators.push(oscillator)
+            return oscillator
+          },
+        }
+
+        const handle = playProceduralTrack(context as unknown as AudioContext, {} as AudioNode, track)
+        expect(gains[0]?.value, track.id).toBe(0.85)
+        expect(oscillators.length, track.id).toBeGreaterThan(1)
+        expect(oscillators.every(oscillator => oscillator.start.mock.calls.length === 1), track.id).toBe(true)
+        const firstEventVoices = oscillators.length
+        context.currentTime = 4
+        await vi.advanceTimersByTimeAsync(100)
+        expect(oscillators.length, track.id).toBeGreaterThan(firstEventVoices)
+        handle.stop()
+        expect(oscillators.every(oscillator => oscillator.stop.mock.calls.length >= 1), track.id).toBe(true)
+      }
+    } finally {
+      vi.useRealTimers()
     }
   })
 

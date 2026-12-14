@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { ALMANAC_THREADS } from '../../src/data/almanacThreads'
-import { fetchRelatedNews } from '../../src/lib/newsFeed'
+import { fetchRelatedNews, NEWS_CACHE_KEY, readCachedNews, saveCachedNews } from '../../src/lib/newsFeed'
 
 describe('feed berita terkini', () => {
   it('mengirim kueri topik tetap, memvalidasi URL HTTPS, menormalkan tanggal indeks, dan mendeduplikasi artikel', async () => {
@@ -34,6 +34,29 @@ describe('feed berita terkini', () => {
     const empty = await fetchRelatedNews(async () => new Response(JSON.stringify({ articles: [] }), { status: 200 }) as Response)
     expect(empty.articles).toEqual([])
     await expect(fetchRelatedNews(async () => new Response('', { status: 503 }) as Response)).rejects.toThrow('503')
+  })
+
+  it('menyimpan berita untuk dibaca saat koneksi gagal dan menolak cache yang usang atau tautan tidak aman', () => {
+    const store = new Map<string, string>()
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => store.set(key, value),
+    })
+    try {
+      const savedAt = '2026-12-13T03:15:00.000Z'
+      saveCachedNews({
+        source: 'GDELT', fetchedAt: savedAt,
+        articles: [
+          { title: 'Judul tersimpan', url: 'https://news.example.id/read', domain: 'news.example.id', seenAt: savedAt, language: 'Indonesian' },
+          { title: 'Link berbahaya', url: 'javascript:alert(1)', domain: 'bad.example', seenAt: savedAt, language: 'Indonesian' },
+        ],
+      })
+      expect(store.has(NEWS_CACHE_KEY)).toBe(true)
+      expect(readCachedNews(Date.parse(savedAt) + 60_000)?.articles).toHaveLength(1)
+      expect(readCachedNews(Date.parse(savedAt) + 15 * 24 * 60 * 60 * 1000)).toBeNull()
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 
   it('semua rujukan literasi memiliki URL HTTPS yang valid dan dapat diarahkan ke sumber', () => {

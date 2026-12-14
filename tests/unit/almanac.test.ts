@@ -41,7 +41,7 @@ describe('catatan almanak lokal', () => {
 
   it('tidak mengarang kutipan naskah ketika ditanya tentang ramalan', () => {
     const answer = routeAgent('Apakah ramalan Joyoboyo tentang pesawat terbukti?')
-    expect(answer.teks).toContain('belum menyediakan katalog naskah primer')
+    expect(answer.teks).toContain('bukan katalog naskah primer')
     expect(answer.teks).toContain('tidak akan mengarang kutipan')
   })
 

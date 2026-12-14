@@ -69,7 +69,7 @@ export default function DeveloperSuggestions() {
       <header>
         <p className="text-xs font-semibold uppercase tracking-wider text-sky-200">Masukan pengguna</p>
         <h3 id="developer-suggestions-title" className="mt-1 font-serif text-xl text-goldlight">Saran untuk pengembang</h3>
-        <p className="mt-2 text-sm text-ivory/75">Belum ada endpoint pengiriman yang disetujui. Draf disimpan lokal dan tidak menyertakan chat, audio, profil, atau tanggal lahir.</p>
+        <p className="mt-2 text-sm text-ivory/75">Saran belum dapat dikirim ke pengembang. Saran tersimpan hanya di perangkat ini dan tidak menyertakan chat, audio, profil, atau tanggal lahir.</p>
       </header>
       <div className="space-y-3 rounded-xl border border-white/10 bg-black/25 p-3">
         <label className="block text-xs text-ivory/75">Kategori

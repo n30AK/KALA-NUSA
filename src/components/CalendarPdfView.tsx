@@ -109,7 +109,7 @@ export default function CalendarPdfView() {
       <header className="flex flex-col gap-3 rounded-2xl border border-gold/30 bg-emerald2 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 id="calendar-pdf-title" className="font-serif text-2xl text-goldlight">📅 Kalender 2027 — Dokumen Asli</h2>
-          <p className="mt-1 text-sm text-ivory/75">Halaman dirender dari PDF yang Anda berikan, bukan disusun ulang menjadi kalender HTML.</p>
+          <p className="mt-1 text-sm text-ivory/75">Telusuri dokumen kalender di bawah ini. Gunakan tombol untuk berpindah halaman atau memperbesar tampilan.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <a
@@ -165,7 +165,7 @@ export default function CalendarPdfView() {
         <p>{PROVENANCE_KALENDER}</p>
         {CATATAN_KALENDER.map((note, index) => (
           <p key={index} role="note" className="rounded-lg border border-amber-300/30 bg-amber-950/30 p-2 text-amber-100">
-            Catatan akurasi PDF: {note}
+            Perhatian tanggal: {note}
           </p>
         ))}
       </div>
