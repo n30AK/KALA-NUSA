@@ -30,6 +30,7 @@ describe('app shell PWA offline', () => {
     expect(serviceWorker).toContain("fetch(request, { cache: 'no-store' })")
     expect(serviceWorker).toContain("kala-nusa-offline-v7")
     expect(serviceWorker).toContain("self.clients.claim()")
+    expect(main).toContain('sw.js?build=${buildId}')
     expect(main).toContain("updateViaCache: 'none'")
     expect(main).toContain('registration.update()')
     expect(main).toContain('window.location.reload()')
