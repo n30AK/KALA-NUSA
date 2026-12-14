@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { fetchRelatedNews, NEWS_INDEX_SOURCE_URL, NEWS_REFRESH_INTERVAL_MS, readCachedNews, saveCachedNews, type NewsFeedResult } from '../lib/newsFeed'
+import { fetchRelatedNews, NEWS_CACHE_MAX_AGE_MS, NEWS_INDEX_SOURCE_URL, NEWS_REFRESH_INTERVAL_MS, readCachedNews, saveCachedNews, type NewsFeedResult } from '../lib/newsFeed'
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta' }).format(new Date(value))
@@ -8,6 +8,7 @@ function formatDate(value: string) {
 export default function NewsFeed() {
   const [feed, setFeed] = useState(() => readCachedNews())
   const [loading, setLoading] = useState(() => !feed)
+  const [isCached, setIsCached] = useState(() => Boolean(readCachedNews()))
   const [refreshing, setRefreshing] = useState(false)
   const [online, setOnline] = useState(() => typeof navigator === 'undefined' || navigator.onLine)
   const [error, setError] = useState('')
@@ -32,6 +33,7 @@ export default function NewsFeed() {
       if (latest.articles.length) {
         feedRef.current = latest
         setFeed(latest)
+        setIsCached(false)
         saveCachedNews(latest)
         setError('')
       } else if (!feedRef.current) {
@@ -82,9 +84,9 @@ export default function NewsFeed() {
           <button type="button" onClick={() => void refresh()} disabled={refreshing} className="rounded-lg border border-white/20 px-3 py-2 text-xs hover:bg-white/10 disabled:opacity-50">{refreshing ? 'Memuat…' : '↻ Perbarui sekarang'}</button>
         </div>
         <p role="status" aria-live="polite" className="mt-2 text-[11px] text-sky-100/75">
-          {online ? `Koneksi online · indeks GDELT · ${feed ? `terakhir diperbarui ${formatDate(feed.fetchedAt)} WIB` : 'menunggu hasil pertama'}` : 'Offline · menunggu koneksi'}
+          {online ? `Koneksi online · indeks GDELT · ${feed ? `${isCached ? 'judul tersimpan · ' : ''}data indeks terakhir diambil ${formatDate(feed.fetchedAt)} WIB` : 'menunggu hasil pertama'}` : 'Offline · menunggu koneksi'}
         </p>
-        <p className="mt-1 text-[10px] text-amber-100/70">Daftar ini memuat judul dari penerbit; waktu pada kartu menunjukkan kapan indeks menemukannya, bukan selalu tanggal terbit. Buka tautan untuk membaca isi lengkap. Judul saja belum cukup untuk memastikan fakta.</p>
+        <p className="mt-1 text-[10px] text-amber-100/70">Daftar ini memuat judul dari penerbit; waktu pada kartu menunjukkan kapan indeks menemukannya, bukan selalu tanggal terbit. Jika pembaruan gagal, cache yang berumur paling lama {NEWS_CACHE_MAX_AGE_MS / (60 * 60 * 1000)} jam dapat tetap ditampilkan. Buka tautan untuk membaca isi lengkap; judul saja belum cukup untuk memastikan fakta.</p>
         {error && <p role="alert" className="mt-2 rounded-lg border border-amber-300/20 bg-amber-950/30 p-2 text-xs text-amber-100">{error}</p>}
       </header>
 

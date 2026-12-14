@@ -11,21 +11,28 @@ describe('feed berita terkini', () => {
       expect(requestUrl.searchParams.get('format')).toBe('json')
       expect(requestUrl.searchParams.get('query')).toContain('cagar budaya')
       expect(requestUrl.searchParams.get('query')).not.toContain('private')
+      expect(requestUrl.searchParams.get('timespan')).toBe('7d')
       return new Response(JSON.stringify({ articles: [
-        { title: 'Berita warisan budaya', url: 'https://news.example.id/artikel/1', domain: 'news.example.id', seendate: '20261213T031500Z', language: 'Indonesian' },
+        { title: 'Berita warisan budaya', url: 'https://news.example.id/artikel/1?utm_source=index', domain: 'publisher-mismatch.example', seendate: '20261213T031500Z', language: 'Indonesian' },
         { title: 'Duplikat', url: 'https://news.example.id/artikel/1', domain: 'news.example.id', seendate: '20261213T031500Z', language: 'Indonesian' },
         { title: 'Tautan tidak aman', url: 'http://news.example.id/artikel/2', domain: 'news.example.id', seendate: '20261213T031500Z', language: 'Indonesian' },
         { title: 'Tanggal rusak', url: 'https://news.example.id/artikel/3', domain: 'news.example.id', seendate: 'not-a-date', language: 'Indonesian' },
+        { title: 'Terlalu lama', url: 'https://news.example.id/artikel/old', domain: 'news.example.id', seendate: '20261201T031500Z', language: 'Indonesian' },
+        { title: 'Bahasa tidak cocok', url: 'https://news.example.id/artikel/en', domain: 'news.example.id', seendate: '20261213T031500Z', language: 'English' },
+        { title: 'Tanggal masa depan', url: 'https://news.example.id/artikel/future', domain: 'news.example.id', seendate: '20270101T031500Z', language: 'Indonesian' },
+        { title: 'Tanggal kalender tidak valid', url: 'https://news.example.id/artikel/calendar', domain: 'news.example.id', seendate: '20260230T031500Z', language: 'Indonesian' },
+        { title: 'Bahasa tidak tersedia', url: 'https://news.example.id/artikel/no-language', domain: 'news.example.id', seendate: '20261213T031500Z' },
       ] }), { status: 200, headers: { 'Content-Type': 'application/json' } })
     })
 
-    const result = await fetchRelatedNews(fetcher as typeof fetch)
+    const result = await fetchRelatedNews(fetcher as typeof fetch, new Date('2026-12-13T04:00:00.000Z'))
     expect(fetcher).toHaveBeenCalledTimes(1)
     expect(result.source).toBe('GDELT')
     expect(result.articles).toHaveLength(1)
     expect(result.articles[0]).toMatchObject({
       title: 'Berita warisan budaya',
       url: 'https://news.example.id/artikel/1',
+      domain: 'news.example.id',
       seenAt: '2026-12-13T03:15:00.000Z',
     })
   })
@@ -48,11 +55,16 @@ describe('feed berita terkini', () => {
         source: 'GDELT', fetchedAt: savedAt,
         articles: [
           { title: 'Judul tersimpan', url: 'https://news.example.id/read', domain: 'news.example.id', seenAt: savedAt, language: 'Indonesian' },
+          { title: 'Duplikat tracking', url: 'https://news.example.id/read?utm_campaign=test', domain: 'news.example.id', seenAt: savedAt, language: 'Indonesian' },
+          { title: 'Bahasa tidak cocok', url: 'https://news.example.id/english', domain: 'news.example.id', seenAt: savedAt, language: 'English' },
+          { title: 'Tanggal kalender tidak valid', url: 'https://news.example.id/bad-date', domain: 'news.example.id', seenAt: '2026-02-30T03:15:00.000Z', language: 'Indonesian' },
           { title: 'Link berbahaya', url: 'javascript:alert(1)', domain: 'bad.example', seenAt: savedAt, language: 'Indonesian' },
         ],
       })
       expect(store.has(NEWS_CACHE_KEY)).toBe(true)
       expect(readCachedNews(Date.parse(savedAt) + 60_000)?.articles).toHaveLength(1)
+      expect(readCachedNews(Date.parse(savedAt) + 47 * 60 * 60 * 1000)?.articles).toHaveLength(1)
+      expect(readCachedNews(Date.parse(savedAt) + 49 * 60 * 60 * 1000)).toBeNull()
       expect(readCachedNews(Date.parse(savedAt) + 15 * 24 * 60 * 60 * 1000)).toBeNull()
     } finally {
       vi.unstubAllGlobals()

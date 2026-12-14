@@ -149,7 +149,7 @@ export default function AlmanacObservatory({ threadId, observations, onSelectThr
               <h3 id="literacy-guide-title" className="mt-1 font-serif text-xl text-ivory">{selectedThread.title}</h3>
               <p className="mt-2 max-w-4xl text-sm text-ivory/80">{selectedThread.question}</p>
             </div>
-            <span className="rounded-full border border-amber-300/30 bg-amber-950/40 px-3 py-1.5 text-[10px] font-semibold text-amber-100">Belum cukup bukti untuk menyimpulkan</span>
+            <span className="rounded-full border border-amber-300/30 bg-amber-950/40 px-3 py-1.5 text-[10px] font-semibold text-amber-100">{selectedThread.sourceNotes?.length ? 'Bacaan kurasi · konteks awal' : 'Belum cukup bukti untuk menyimpulkan'}</span>
           </div>
 
           {selectedThread.sourceNotes && selectedThread.sourceNotes.length > 0 && (
@@ -162,21 +162,22 @@ export default function AlmanacObservatory({ threadId, observations, onSelectThr
                 {selectedThread.sourceNotes.map((source, index) => (
                   <article key={`${source.url}-${index}`} className="rounded-xl border border-white/10 bg-black/25 p-3">
                     <div className="flex flex-wrap items-start justify-between gap-2">
-                      <h5 className="text-sm font-semibold text-sky-100"><a href={source.url} target="_self" rel="noopener noreferrer" referrerPolicy="no-referrer" className="underline decoration-sky-100/40 underline-offset-2 hover:text-white focus:outline-none focus:ring-2 focus:ring-gold">{source.title} <span aria-hidden="true">↗</span><span className="sr-only"> — buka di tab ini</span></a></h5>
+                      <h5 className="text-sm font-semibold text-sky-100"><a href={source.url} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="underline decoration-sky-100/40 underline-offset-2 hover:text-white focus:outline-none focus:ring-2 focus:ring-gold">{source.title} <span aria-hidden="true">↗</span><span className="sr-only"> — buka di tab baru</span></a></h5>
                       <span className="rounded-full bg-indigo-950/70 px-2 py-1 text-[10px] text-indigo-100">{source.type}</span>
                     </div>
-                    <p className="mt-1 text-[11px] text-ivory/65">{source.author} · {source.date}</p>
+                    <p className="mt-1 text-[11px] text-ivory/65">{source.author} · {source.date}{source.tradition ? ` · ${source.tradition}` : ''}</p>
+                    {source.family && <p className="mt-1 text-[10px] text-indigo-100/75">Ragam: {source.family}</p>}
                     <p className="mt-1 text-[11px] text-ivory/60">Lokator: {source.locator}</p>
                     <p className="mt-2 text-xs leading-relaxed text-ivory/80">{source.note}</p>
                     {source.quotation && <blockquote className="mt-2 border-l-2 border-gold/50 pl-2 text-xs italic leading-relaxed text-goldlight">“{source.quotation}”<span className="mt-1 block text-[10px] not-italic text-ivory/55">{source.quoteContext}</span></blockquote>}
-                    <a href={source.url} target="_self" rel="noopener noreferrer" referrerPolicy="no-referrer" className="mt-2 inline-block break-all text-[11px] text-sky-200 underline focus:outline-none focus:ring-2 focus:ring-gold">Buka sumber ↗ <span className="sr-only">{source.title}; dibuka di tab ini</span></a>
+                    <a href={source.url} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="mt-2 inline-block break-all text-[11px] text-sky-200 underline focus:outline-none focus:ring-2 focus:ring-gold">Buka sumber ↗ <span className="sr-only">{source.title}; dibuka di tab baru</span></a>
                   </article>
                 ))}
               </div>
             </section>
           )}
 
-          <div className="grid gap-3 lg:grid-cols-2">
+          {!selectedThread.sourceNotes?.length && <div className="grid gap-3 lg:grid-cols-2">
             <article className="rounded-xl border border-white/10 bg-black/20 p-3">
               <h4 className="text-sm font-bold text-sky-100">1 · Mulai dari sejarah yang dapat dibuktikan</h4>
               <p className="mt-2 text-xs leading-relaxed text-ivory/80">{literacyGuide?.historicalContext ?? 'Cari sumber primer, versi/edisi, halaman atau locator, tanggal, wilayah, dan konteks penutur. Bedakan sumber sezaman, tradisi lisan, kajian akademik, dan tafsir.'}</p>
@@ -194,7 +195,7 @@ export default function AlmanacObservatory({ threadId, observations, onSelectThr
               <h4 className="text-sm font-bold text-emerald-100">4 · Cara meminimalkan risiko dan mewariskan kesiapan</h4>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-ivory/80">{(literacyGuide?.preventionActions ?? ['Mulai dari tindakan pribadi/keluarga yang aman dan berbasis panduan resmi.', 'Sepakati komunikasi, kontak, kebutuhan khusus, dan titik temu keluarga.', 'Mitigasi bersama komunitas dan ikuti instansi berwenang; jangan menunggu ramalan.']).map(item => <li key={item}>{item}</li>)}</ul>
             </article>
-          </div>
+          </div>}
 
           <article className="rounded-xl border border-violet-300/20 bg-violet-950/20 p-3">
             <h4 className="text-sm font-bold text-violet-100">5 · Catat tanggal dan perhitungan kalender sebagai konteks</h4>

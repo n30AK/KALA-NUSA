@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { ALMANAC_THREADS } from '../../src/data/almanacThreads'
 import { CROSS_GENERATION_LITERACIES, CROSS_GENERATION_LITERACY_COUNT } from '../../src/data/literacyQuestions'
+import { CURATED_LIBRARY_READINGS } from '../../src/data/curatedReadings'
+import { filterCuratedReadings } from '../../src/lib/curatedReadings'
 
 describe('literasi Pertanyaan Lintas Generasi', () => {
   it('empat pertanyaan dasar menautkan sumber berjenis jelas dengan lokator, batas, dan kutipan berlabel', () => {
@@ -22,6 +24,61 @@ describe('literasi Pertanyaan Lintas Generasi', () => {
       }
     }
     expect(foundational.find(thread => thread?.id === 'iron-bird')?.guardrail).toContain('bukan bukti ramalan')
+  })
+
+  it('menyediakan bacaan dan cuplikan bersumber untuk topik arsip konflik lintas konteks daerah', () => {
+    const thread = ALMANAC_THREADS.find(item => item.id === 'literasi-conflict-cooperation-08')
+    expect(thread?.sourceNotes).toHaveLength(15)
+    expect(thread?.guardrail).toContain('bukan arsip primer')
+    expect(thread?.sourceNotes?.map(source => source.tradition)).toEqual(expect.arrayContaining([
+      'Surabaya · Jawa Timur',
+      'Sulawesi Tengah · Kaili',
+      'Sulawesi Utara · Bulutui dan Pulau Nain',
+      'Lampung · masyarakat multikultural',
+      'Kalimantan Barat · Melayu, Dayak, Madura',
+      'Papua · kajian sosial-politik',
+      'Sumatera Barat · Nagari IV Koto Pelembayan (satu kasus)',
+      'Sumatera Utara · Batak Toba',
+      'Bugis Pagatan · Tanah Bumbu, Kalimantan Selatan',
+      'Bali · komunitas transmigran di Konawe Selatan',
+      'Jawa Barat · Kampung Naga, Sunda',
+    ]))
+    for (const source of thread!.sourceNotes!) {
+      expect(source.url).toMatch(/^https:\/\//)
+      expect(source.locator).toBeTruthy()
+      expect(source.note).toBeTruthy()
+      if (source.quotation) expect(source.quoteContext).toBeTruthy()
+    }
+  })
+
+  it('menampilkan seluruh 36 bahan tanpa filter dan mempersempit daftar hanya saat filter aktif', () => {
+    const libraryReadings = [
+      ...CURATED_LIBRARY_READINGS,
+      ...ALMANAC_THREADS.flatMap(thread => (thread.sourceNotes ?? []).map(source => ({ ...source, topicTitle: thread.title }))),
+    ]
+
+    expect(libraryReadings).toHaveLength(36)
+    expect(filterCuratedReadings(libraryReadings)).toHaveLength(36)
+    expect(filterCuratedReadings(libraryReadings, { query: 'Brahmana Siwa' }).map(reading => reading.title)).toEqual(['Brahmana Siwa'])
+    const byFamily = filterCuratedReadings(libraryReadings, { family: 'Kitab / teks keagamaan' })
+    expect(byFamily.length).toBeGreaterThan(0)
+    expect(byFamily.every(reading => reading.family === 'Kitab / teks keagamaan')).toBe(true)
+  })
+
+  it('mengindeks katalog naskah dengan ragam bahan dan metadata yang tidak mengarang isi', () => {
+    expect(CURATED_LIBRARY_READINGS.length).toBeGreaterThanOrEqual(7)
+    const families = new Set(CURATED_LIBRARY_READINGS.map(reading => reading.family))
+    expect(families).toContain('Primbon / petungan')
+    expect(families).toContain('Kitab / teks keagamaan')
+    expect(families).toContain('Serat / manuskrip / sastra')
+    for (const reading of CURATED_LIBRARY_READINGS) {
+      expect(reading.title).toBeTruthy()
+      expect(reading.url).toMatch(/^https:\/\//)
+      expect(reading.locator).toBeTruthy()
+      expect(reading.note).toBeTruthy()
+      expect(reading.family).toBeTruthy()
+      if (reading.quotation) expect(reading.quoteContext).toBeTruthy()
+    }
   })
 
   it('memuat 200 pertanyaan di 20 domain, termasuk kesadaran budaya, politik, sosial dan keamanan', () => {

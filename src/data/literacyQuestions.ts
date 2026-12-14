@@ -9,6 +9,20 @@ export interface LiteracyGuide {
   reflectionAction?: string
 }
 
+export interface CuratedReading {
+  title: string
+  author: string
+  date: string
+  type: string
+  locator: string
+  url: string
+  note: string
+  quotation?: string
+  quoteContext?: string
+  tradition?: string
+  family?: string
+}
+
 export interface CrossGenerationLiteracy {
   id: string
   title: string
@@ -19,6 +33,7 @@ export interface CrossGenerationLiteracy {
   testPlan: string[]
   guardrail: string
   literacyGuide: LiteracyGuide
+  sourceNotes?: CuratedReading[]
 }
 
 interface DomainSpec {
@@ -225,6 +240,149 @@ const domains: DomainSpec[] = [
   },
 ]
 
+// Curated readings attached to the matching generated prompt. Excerpts are copied from abstracts/catalog descriptions;
+// every note states its scope so a regional case is not presented as universal evidence.
+const curatedReadingsByThreadId: Record<string, CuratedReading[]> = {
+  'literasi-conflict-cooperation-08': [
+    {
+      title: 'Banjir, pengendaliannya, dan partisipasi masyarakat di Surabaya, 1950–1976',
+      author: 'Sarkawi B. Husain', date: '2016', type: 'Artikel sejarah · penelitian arsip, surat kabar, dan wawancara',
+      locator: 'Jurnal Masyarakat dan Budaya 18(1), hlm. 65–80 · DOI 10.14203/jmb.v18i1.341',
+      url: 'https://ejournal.brin.go.id/jmb/article/view/8767', tradition: 'Surabaya · Jawa Timur',
+      note: 'Studi kasus banjir Surabaya, bukan sejarah konflik etnis. Abstraknya membandingkan upaya rumah tangga menurut kemampuan ekonomi dan menyebut kerja sama RT/RW; berguna untuk melihat perbedaan daya dan suara dalam satu kejadian lokal.',
+      quotation: 'Kerja sama Rukun Tetangga/Rukun Warga (RT/RW) menjadi sebuah mekanisme lain untuk mengontrol banjir.',
+      quoteContext: 'Cuplikan abstrak artikel BRIN; meringkas temuan pada Surabaya 1950–1976, bukan kutipan dari arsip sezaman.',
+      family: 'Literasi sejarah',
+    },
+    {
+      title: 'Budaya Sintuvu Masyarakat Kaili di Sulawesi Tengah',
+      author: 'Dwi Septiwiharti', date: '2024 (metadata artikel; edisi jurnal Vol. 14 No. 1 mencantumkan 2020)',
+      type: 'Artikel kajian budaya · pustaka dan wawancara lapangan',
+      locator: 'Naditira Widya 14(1), hlm. 47–64 · halaman artikel BRIN',
+      url: 'https://ejournal.brin.go.id/nw/article/view/5661', tradition: 'Sulawesi Tengah · Kaili',
+      note: 'Kajian filosofis tentang sintuvu masyarakat Kaili yang menggunakan pustaka dan wawancara. Klaim tentang Tomalanggai/kerajaan Kaili adalah pembahasan penulis; artikel ini bukan pengganti arsip primer atau suara semua komunitas Kaili.',
+      quotation: 'budaya sintuvu merupakan simbol persatuan dan gotong-royong yang masih relevan hingga sekarang.',
+      quoteContext: 'Cuplikan abstrak penulis; tafsir dalam studi tersebut, bukan pernyataan universal semua orang Kaili.',
+      family: 'Literasi umum / riset',
+    },
+    {
+      title: 'Dinamika Nilai Gotong Royong dalam Pranata Sosial Masyarakat Nelayan: Studi Kasus Masyarakat Bulutui dan Pulau Nain',
+      author: 'Dede Wardiat', date: '2016', type: 'Artikel riset · studi kasus komunitas nelayan',
+      locator: 'Jurnal Masyarakat dan Budaya 18(1), hlm. 133–149 · DOI 10.14203/jmb.v18i1.346',
+      url: 'https://ejournal.brin.go.id/jmb/article/view/8772', tradition: 'Sulawesi Utara · Bulutui dan Pulau Nain',
+      note: 'Menelaah hubungan alat tangkap, kerja sama, dan pranata sosial di dua komunitas nelayan. Abstrak juga memperingatkan bahwa lembaga kerja sama dapat dimanipulasi elite; temuan kasus ini tidak otomatis berlaku di daerah lain.',
+      quotation: 'orientasi terhadap kebutuhan masyarakat setempat harus menjadi titik awal pembangunan kelembagaan.',
+      quoteContext: 'Cuplikan abstrak penulis tentang pengembangan pranata sosial sesuai konteks lokal.',
+      family: 'Literasi umum / riset',
+    },
+    {
+      title: 'Konflik dan Harmoni Sosial: Strategi Memelihara Ketahanan Masyarakat Lokal Multikultural di Lampung',
+      author: 'Hartoyo', date: '2018', type: 'Buku kajian sosial · sinopsis katalog Perpusnas',
+      locator: 'Graha Ilmu, 138 halaman · ISBN 978-602-262-991-7 · akses baca melalui Bintang Pusnas Edu',
+      url: 'https://bintangpusnas.perpusnas.go.id/konten/BK5008/konflik-dan-harmoni-sosial-strategi-memelihara-ketahanan-masyarakat-lokal-mulikultural-di-lampung',
+      tradition: 'Lampung · masyarakat multikultural',
+      note: 'Katalog menjelaskan pembahasan konflik/harmoni pasca-Orde Baru dan konsep muakhi sebagai konteks kajian. Ini ringkasan katalog, bukan cuplikan isi buku; gunakan pratinjau/buku untuk memeriksa argumen dan rujukan lengkap.',
+      family: 'Literasi umum / riset',
+    },
+    {
+      title: 'Inequalities and Indirect Conflict Interventions: Evidence from Poso and Donggala',
+      author: 'Rachael Diprose', date: '2009', type: 'Artikel riset · studi komparatif kohesi sosial dan kekerasan',
+      locator: 'Journal of Indonesian Social Sciences and Humanities 2, 2009 · PDF artikel BRIN',
+      url: 'https://ejournal.brin.go.id/jissh/article/view/8522', tradition: 'Sulawesi Tengah · Poso dan Donggala', family: 'Literasi umum / riset',
+      note: 'Membandingkan dua kabupaten bertetangga; artikel menelaah ketimpangan akses, interaksi lintas kelompok, dan kekerasan. Temuan penulis berlaku pada kasus dan data yang dikaji, bukan aturan umum tentang identitas atau penyebab konflik.',
+      quotation: 'demographic divides are not always an indicator of political divides and the propensity for conflict.',
+      quoteContext: 'Cuplikan abstrak berbahasa Inggris; argumen penulis tentang kasus Poso dan Donggala.',
+    },
+    {
+      title: 'Tragedi Sampit 2001 dan Imbasnya ke Palangka Raya: Dari Konflik ke (Re)konstruksi',
+      author: 'Abdul Rachman Patji', date: 'Edisi jurnal Vol. 5(2) (2003); halaman artikel mencatat 2015',
+      type: 'Artikel sejarah sosial · studi kasus dan respons pemerintah lokal',
+      locator: 'Jurnal Masyarakat dan Budaya 5(2), hlm. 14–34 · DOI 10.14203/jmb.v5i2.249',
+      url: 'https://ejournal.brin.go.id/jmb/article/view/10526', tradition: 'Kalimantan Tengah · Sampit dan Palangka Raya', family: 'Literasi sejarah',
+      note: 'Membahas dampak konflik 2001 di Palangka Raya serta respons pemerintah dan upaya rekonstruksi sosial Dayak. Satu artikel dengan batas perspektifnya; baca bersama laporan, arsip, dan kesaksian lain, tanpa menggeneralisasi Dayak atau Madura.',
+    },
+    {
+      title: 'Etnisitas, Hubungan Sosial dan Konflik di Kalimantan Barat',
+      author: 'John Haba', date: 'Edisi jurnal Vol. 14(1) (2012); halaman artikel mencatat 2015',
+      type: 'Artikel kajian sosial · relasi antarkelompok dan pascakonflik',
+      locator: 'Jurnal Masyarakat dan Budaya 14(1), hlm. 31–52 · DOI 10.14203/jmb.v14i1.86',
+      url: 'https://ejournal.brin.go.id/jmb/article/view/8748', tradition: 'Kalimantan Barat · Melayu, Dayak, Madura', family: 'Literasi sejarah',
+      note: 'Meninjau relasi sosial dan konflik di Kalimantan Barat termasuk Sambas. Teks memakai kategori kelompok yang perlu dibaca sesuai masa dan konteks; satu kajian tidak mewakili semua pengalaman warga.',
+    },
+    {
+      title: 'Penduduk, Otonomi Khusus, dan Fenomena Konflik di Tanah Papua',
+      author: 'La Pona', date: '2008', type: 'Artikel kajian kependudukan dan sosial-politik',
+      locator: 'Jurnal Kependudukan Indonesia 3(1), hlm. 51–68 · DOI 10.14203/jki.v3i1.163',
+      url: 'https://ejournal.brin.go.id/jki/article/view/10760', tradition: 'Papua · kajian sosial-politik', family: 'Literasi umum / riset',
+      note: 'Tulisan dari 2008 tentang migrasi, kemajemukan, dan ketegangan sosial. Papua terdiri dari komunitas dan wilayah yang beragam; gunakan artikel ini sebagai satu perspektif bertanggal, bukan gambaran tunggal Papua masa kini.',
+    },
+    {
+      title: 'Civic Culture dalam Tradisi Nabo Panyugu sebelum Bertani',
+      author: 'Linda, Jagad Aditya Dewantara, dan Thomy Sastra Atmaja', date: '2024',
+      type: 'Artikel etnografi singkat · observasi, wawancara, dan dokumentasi',
+      locator: 'Jurnal Masyarakat dan Budaya 26(3) · DOI 10.55981/2024.14017',
+      url: 'https://ejournal.brin.go.id/jmb/article/download/14017/11012/40914', tradition: 'Kalimantan Barat · Dayak Kanayatn, Senunuk', family: 'Literasi umum / riset',
+      note: 'Studi tentang satu komunitas Dayak Kanayatn di Dusun Senunuk, Landak. Abstrak menguraikan persiapan tradisi, gotong royong, bahaump/musyawarah, dan solidaritas; bukan sumber untuk merangkum semua komunitas Dayak.',
+      quotation: 'gotong royong, Religius, bahaump/musyawarah, kebersamaan, semangat kekeluargaan, solidaritas, dan toleransi.',
+      quoteContext: 'Cuplikan abstrak artikel; ejaan dan daftar nilai mengikuti teks penulis.',
+    },
+    {
+      title: 'Karapasan dan Kasiturusan: Peran Tradisi Lisan Menjaga Relasi Lintas Iman di Tana Toraja',
+      author: 'Theofilus Welem', date: '2023', type: 'Artikel tentang tradisi lisan dan teologi lokal',
+      locator: 'Tambo: Journal of Manuscript and Oral Tradition 1(1), hlm. 27–38 · DOI 10.55981/tambo.2023.1994',
+      url: 'https://ejournal.brin.go.id/tambo/article/view/1994', tradition: 'Sulawesi Selatan · Tana Toraja', family: 'Literasi umum / riset',
+      note: 'Mengkaji istilah dan tradisi lisan Toraja dalam relasi lintas iman. Ini pembacaan akademik atas tradisi; penutur, variasi lokal, dan konteks penggunaan tetap penting.',
+      quotation: 'Karapasan (peace/harmony) and Kasiturusan (community participation).',
+      quoteContext: 'Padanan istilah dalam abstrak berbahasa Inggris; bukan kutipan tradisi lisan primer.',
+    },
+    {
+      title: 'Arah Perkembangan Demokrasi di Perdesaan Pasca Orde Baru',
+      author: 'Heru Cahyono', date: '2012', type: 'Artikel sejarah-politik · perbandingan beberapa desa',
+      locator: 'Masyarakat Indonesia 38(2), bagian studi desa termasuk Nagari IV Koto Pelembayan, Agam',
+      url: 'https://ejournal.brin.go.id/jmi/article/download/8358/6404/22534', tradition: 'Sumatera Barat · Nagari IV Koto Pelembayan (satu kasus)', family: 'Literasi sejarah',
+      note: 'Membandingkan dinamika partisipasi beberapa desa, termasuk satu nagari di Agam. Penulis menekankan variasi antardesa; jangan mengubah satu kasus menjadi sifat seluruh masyarakat Minangkabau.',
+      quotation: 'There are variations in the dynamics and quality of democracy from one village to another.',
+      quoteContext: 'Cuplikan abstrak artikel berbahasa Inggris.',
+    },
+    {
+      title: 'Mengenal Budaya Batak Toba melalui Falsafah Dalihan Na Tolu',
+      author: 'Adison Adrian Sihombing', date: '2018', type: 'Artikel kajian agama dan budaya · telaah kualitatif',
+      locator: 'Jurnal Lektur Keagamaan 16(2), hlm. 347–371 · DOI 10.31291/jlk.v16i2.553',
+      url: 'https://jlka.kemenag.go.id/lektur/en/article/download/553/374', tradition: 'Sumatera Utara · Batak Toba', family: 'Literasi umum / riset',
+      note: 'Membahas Dalihan Na Tolu sebagai tatanan kekerabatan dan menelaah perubahan penerapannya. Cakupannya Batak Toba sebagaimana dibatasi artikel, bukan semua komunitas Batak.',
+      quotation: 'Dalihan Natolu dipahami sebagai identitas dan pedoman hidup yang mengatur sistem kekerabatan.',
+      quoteContext: 'Cuplikan abstrak bahasa Indonesia dari artikel Kementerian Agama.',
+    },
+    {
+      title: 'Strategi Budaya Orang Bugis Pagatan dalam Masyarakat Multikultur',
+      author: 'Andi Muhammad Akhmar, Burhanuddin Arafah, dan Wahyuddin Padirman',
+      date: 'Edisi Kapata Arkeologi 13(1) (2017); halaman artikel mencatat 2025',
+      type: 'Artikel sejarah, sosiolinguistik, dan kajian budaya',
+      locator: 'Kapata Arkeologi 13(1), hlm. 73–82 · DOI 10.24832/kapata.v13i1.392',
+      url: 'https://ejournal.brin.go.id/kapata/article/view/11860', tradition: 'Bugis Pagatan · Tanah Bumbu, Kalimantan Selatan', family: 'Literasi sejarah',
+      note: 'Mengkaji migrasi dan identitas komunitas Bugis Pagatan serta hubungan dengan warga Banjar. Metadata laman artikel dan tahun terbit edisi berbeda; perbedaan itu dicatat, bukan diseragamkan.',
+    },
+    {
+      title: 'Tradisi Ngayah pada Masyarakat Bali di Landono, Konawe Selatan',
+      author: 'Hasni Hasan, Rahman Daus, Putu Sevita, Ahmad Rizky Fauzi, dan La Ode Wahidin', date: '2025',
+      type: 'Artikel tradisi lisan dan kehidupan sosial',
+      locator: 'Tambo: Journal of Manuscript and Oral Tradition 3(1), hlm. 65–77 · DOI 10.55981/tambo.2025.11326',
+      url: 'https://ejournal.brin.go.id/tambo/article/view/11326', tradition: 'Bali · komunitas transmigran di Konawe Selatan', family: 'Literasi umum / riset',
+      note: 'Studi pada komunitas Bali di Landono, Sulawesi Tenggara—bukan Bali sebagai satu wilayah homogen. Artikel menghubungkan ngayah dengan kegiatan adat, keagamaan, dan kepentingan umum di lokasi tersebut.',
+    },
+    {
+      title: 'Kampung Naga Tasikmalaya Menjaga Alam dengan Keyakinan pada Norma dan Tradisi',
+      author: 'Eulis Entin, Denny Adrian Nurhuda, Nunuy Nurjanah, dan Retty Isnendes', date: '2023 (Vol. 6(2)); disetujui 2024',
+      type: 'Artikel etnografi · kajian pustaka, observasi, dan wawancara',
+      locator: 'Jurnal Panalungtik 6(2), hlm. 133–148 · DOI 10.55981/panalungtik.2023.3004',
+      url: 'https://ejournal.brin.go.id/panalungtik/article/download/3004/4068/15873', tradition: 'Jawa Barat · Kampung Naga, Sunda', family: 'Literasi umum / riset',
+      note: 'Mengkaji norma, adat, dan pelestarian alam pada satu komunitas Sunda. Artikel ini bukan uraian tentang semua tradisi Sunda atau bukti khusus konflik; ia memberi konteks mengenai aturan hidup dan penghormatan kepada tamu.',
+      quotation: 'soméah hadé ka sémah',
+      quoteContext: 'Istilah Sunda yang dijelaskan penulis sebagai keramahan dan penghormatan terhadap tamu.',
+    },
+  ],
+}
+
 const questionFrames = [
   (domain: string, topic: string) => `Sumber primer atau arsip apa yang benar-benar mencatat ${topic} dalam konteks ${domain}, dan seberapa pasti tanggal, lokasi, serta penuturnya?`,
   (domain: string, topic: string) => `Gejala atau tanda apa tentang ${topic} yang tercatat sebelum, selama, dan sesudah peristiwa dalam ${domain}; mana catatan sezaman dan mana tafsir belakangan?`,
@@ -253,7 +411,10 @@ export const CROSS_GENERATION_LITERACIES: CrossGenerationLiteracy[] = domains.fl
     'Tentukan indikator dan aturan pembandingan sebelum melihat hasil; simpan juga ketidakcocokan, data kosong, dan kasus pembanding.',
     'Pisahkan kronologi, korelasi, sebab-akibat, pengalaman spiritual, dan keputusan praktis; minta review ahli/komunitas yang relevan.',
   ],
-  guardrail: `Literasi pertanyaan terbuka. KALA NUSA belum menautkan arsip spesifik tentang “${topic}”; teks ini tidak mengklaim sebuah kejadian tertentu pernah terjadi atau bahwa tanda tersebut meramalkan kejadian.`,
+  guardrail: curatedReadingsByThreadId[`literasi-${domain.id}-${String(index + 1).padStart(2, '0')}`]?.length
+    ? `Literasi terbuka tentang “${topic}”. Bacaan terkurasi yang ditautkan adalah konteks sekunder, bukan arsip primer; catatan ini tidak mengklaim bahwa kasus daerah mewakili semua komunitas atau meramalkan kejadian.`
+    : `Literasi pertanyaan terbuka. KALA NUSA belum menautkan bahan bacaan atau arsip spesifik tentang “${topic}”; teks ini tidak mengklaim sebuah kejadian tertentu pernah terjadi atau meramalkan kejadian.`,
+  sourceNotes: curatedReadingsByThreadId[`literasi-${domain.id}-${String(index + 1).padStart(2, '0')}`],
   literacyGuide: {
     historicalContext: `Untuk mengkaji ${topic}, mulai dari arsip primer, catatan resmi/sezaman, kajian arkeologi atau lingkungan, dan sejarah lisan berizin yang benar-benar menunjuk tempat serta periode. Sumber yang belum ditemukan tidak boleh diganti cerita rekaan. Bedakan bukti material, catatan tertulis, tradisi lisan, tafsir, dan visualisasi.`,
     historicalSignals: domain.historicalSignals,
